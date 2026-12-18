@@ -100,20 +100,81 @@ enum GlobalHotKey {
         let mods: Int
     }
 
+    /// A shortcut the user recorded. Carbon needs the hardware key code; `key` is only how it is written.
+    struct Binding: Codable, Equatable {
+        var keyCode: Int
+        var modifiers: Int
+        var key: String
+
+        var title: String {
+            var s = ""
+            if modifiers & controlKey != 0 { s += "⌃" }
+            if modifiers & optionKey != 0 { s += "⌥" }
+            if modifiers & shiftKey != 0 { s += "⇧" }
+            if modifiers & cmdKey != 0 { s += "⌘" }
+            return s + Shortcuts.keyName(key)
+        }
+    }
+
     static let choices: [Choice] = [
         Choice(id: "ctrl-opt-cmd-f", title: "⌃⌥⌘F", key: kVK_ANSI_F, mods: controlKey | optionKey | cmdKey),
         Choice(id: "ctrl-opt-cmd-e", title: "⌃⌥⌘E", key: kVK_ANSI_E, mods: controlKey | optionKey | cmdKey),
         Choice(id: "opt-cmd-e", title: "⌥⌘E", key: kVK_ANSI_E, mods: optionKey | cmdKey),
         Choice(id: "ctrl-opt-space", title: "⌃⌥Space", key: kVK_Space, mods: controlKey | optionKey),
     ]
+    static let customID = "custom"
+    static let recordID = "record-custom"
 
     private static var ref: EventHotKeyRef?
     private static var handler: EventHandlerRef?
 
+    static func carbonModifiers(_ flags: NSEvent.ModifierFlags) -> Int {
+        var m = 0
+        if flags.contains(.control) { m |= controlKey }
+        if flags.contains(.option) { m |= optionKey }
+        if flags.contains(.shift) { m |= shiftKey }
+        if flags.contains(.command) { m |= cmdKey }
+        return m
+    }
+
+    static func choice(for id: String) -> Choice? {
+        if id == customID, let b = AppSettings.globalHotKeyCustom {
+            return Choice(id: id, title: b.title, key: b.keyCode, mods: b.modifiers)
+        }
+        return choices.first { $0.id == id }
+    }
+
+    private static func unregister() {
+        if let ref { UnregisterEventHotKey(ref); self.ref = nil }
+    }
+
+    /// Takes the next keys as the shortcut. The current registration is lifted while recording so
+    /// those keys reach the recorder instead of opening another window.
+    @discardableResult
+    static func chooseCustom() -> Bool {
+        unregister()
+        var restore = true
+        defer { if restore { apply() } }
+        guard let recorded = ShortcutRecorder.recordDetailed(
+            String(localized: "Shortcut that opens rustyfiles from any app"),
+            acceptsPointing: false,
+            strongModifiers: true
+        ), let keyCode = recorded.keyCode else { return false }
+        let modifiers = carbonModifiers(NSEvent.ModifierFlags(rawValue: recorded.combo.mods))
+        restore = false
+        if let c = choices.first(where: { $0.key == keyCode && $0.mods == modifiers }) {
+            AppSettings.globalHotKey = c.id
+            return true
+        }
+        AppSettings.globalHotKeyCustom = Binding(keyCode: keyCode, modifiers: modifiers, key: recorded.combo.key)
+        AppSettings.globalHotKey = customID
+        return true
+    }
+
     /// Registers the chosen shortcut (again, after a change).
     static func apply() {
-        if let ref { UnregisterEventHotKey(ref); self.ref = nil }
-        guard let c = choices.first(where: { $0.id == AppSettings.globalHotKey }) else { return }
+        unregister()
+        guard let c = choice(for: AppSettings.globalHotKey) else { return }
         if handler == nil {
             var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
             InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
@@ -169,13 +230,28 @@ enum MountWatcher {
 }
 
 extension AppSettings {
-    /// The global shortcut's id (GlobalHotKey.choices), "" for none. ⌃⌥⌘F to start with.
+    /// The global shortcut's id (GlobalHotKey.choices or "custom"), "" for none. ⌃⌥⌘F to start with.
     static var globalHotKey: String {
         get { UserDefaults.standard.string(forKey: "globalHotKey") ?? "ctrl-opt-cmd-f" }
         set {
             UserDefaults.standard.set(newValue, forKey: "globalHotKey")
             GlobalHotKey.apply()
             NotificationCenter.default.post(name: .rfSettingsChanged, object: nil, userInfo: ["key": "globalHotKey"])
+        }
+    }
+
+    /// The keys the user recorded for the global shortcut. The selection id decides whether it is used.
+    static var globalHotKeyCustom: GlobalHotKey.Binding? {
+        get {
+            guard let data = UserDefaults.standard.data(forKey: "globalHotKeyCustom") else { return nil }
+            return try? JSONDecoder().decode(GlobalHotKey.Binding.self, from: data)
+        }
+        set {
+            if let newValue, let data = try? JSONEncoder().encode(newValue) {
+                UserDefaults.standard.set(data, forKey: "globalHotKeyCustom")
+            } else {
+                UserDefaults.standard.removeObject(forKey: "globalHotKeyCustom")
+            }
         }
     }
 
