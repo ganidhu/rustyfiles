@@ -225,6 +225,7 @@ enum SettingsFile {
             guard let dict = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else { return }
             for (k, v) in dict where !k.hasPrefix("NS") { UserDefaults.standard.set(v, forKey: k) }
             AppSettings.apply()
+            DownloadsDmgInstaller.shared.settingChanged()
             GlobalHotKey.apply()
             Metrics.fontsChanged()
             NSApp.mainMenu = MainMenu.make()
@@ -490,7 +491,7 @@ extension SettingsContent {
                 })])),
             // Developer tools live here now, as on Windows (cc774b1)
             .section(String(localized: "Developer tools")),
-        ] + devRows()
+        ] + devRows() + dmgInstallerRows()
     }
 }
 

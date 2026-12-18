@@ -101,6 +101,14 @@ enum SelfTest {
                   && !ItemDisplay.isPackageDirectory(named: custom, extraExtensions: []),
               "custom extensions supplement rather than alter the cached system result")
 
+        let dmgMount = root.appendingPathComponent("dmg-mount")
+        try? fm.createDirectory(at: dmgMount.appendingPathComponent("Demo.app"), withIntermediateDirectories: true)
+        try? fm.createSymbolicLink(at: dmgMount.appendingPathComponent("Applications"), withDestinationURL: URL(fileURLWithPath: "/Applications"))
+        try? fm.createSymbolicLink(at: dmgMount.appendingPathComponent("Linked.app"), withDestinationURL: dmgMount.appendingPathComponent("Demo.app"))
+        try? "notes".write(to: dmgMount.appendingPathComponent("Notes.txt"), atomically: true, encoding: .utf8)
+        check((try? DmgInstallOps.apps(in: dmgMount))?.map(\.lastPathComponent) == ["Demo.app"],
+              "a mounted image lists only its visible app bundles")
+
         let tileItem = TileItem()
         tileItem.tile.hoverPoint = NSPoint(x: 10, y: 10)
         tileItem.tile.hovered = true
