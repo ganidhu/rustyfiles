@@ -169,6 +169,25 @@ enum DmgInstallOps {
         }.sorted { $0.lastPathComponent.localizedCaseInsensitiveCompare($1.lastPathComponent) == .orderedAscending }
     }
 
+    /// Copies through a hidden sibling first: quitting halfway leaves that temporary item,
+    /// never a partial app at the real Applications name. Leftovers are removed next time.
+    private static func copyApp(_ src: URL, to dest: URL) throws {
+        let fm = FileManager.default
+        if let items = try? fm.contentsOfDirectory(atPath: applications.path) {
+            for name in items where name.hasPrefix(".rustyfiles-install-") {
+                try? fm.removeItem(at: applications.appendingPathComponent(name))
+            }
+        }
+        let temporary = applications.appendingPathComponent(".rustyfiles-install-\(UUID().uuidString)")
+        do {
+            try fm.copyItem(at: src, to: temporary)
+            try fm.moveItem(at: temporary, to: dest)
+        } catch {
+            try? fm.removeItem(at: temporary)
+            throw Failure(message: String(localized: "Copy failed") + ": " + error.localizedDescription)
+        }
+    }
+
     static func detach(_ mount: URL) throws {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
@@ -214,11 +233,7 @@ enum DmgInstallOps {
             let ext = src.pathExtension
             let plain = applications.appendingPathComponent(src.lastPathComponent)
             let dest = fm.fileExists(atPath: plain.path) ? FileOps.unique(stem, ext: ext, in: applications) : plain
-            do {
-                try fm.copyItem(at: src, to: dest)
-            } catch {
-                throw Failure(message: String(localized: "Copy failed") + ": " + error.localizedDescription)
-            }
+            try copyApp(src, to: dest)
 
             var warnings: [String] = []
             do {
