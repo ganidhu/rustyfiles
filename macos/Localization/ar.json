@@ -1109,5 +1109,7 @@
 "Status": "الحالة",
 "Online-only": "عبر الإنترنت فقط",
 "Available on this device": "متاح على هذا الجهاز",
-"Show Original": "إظهار الأصل"
+"Show Original": "إظهار الأصل",
+"Drives' capacity bars": "أشرطة سعة محركات الأقراص",
+"The thin bar under each drive's name that shows how full it is": "الشريط الرفيع تحت اسم كل محرك أقراص الذي يبين مدى امتلائه"
 }

@@ -1109,5 +1109,7 @@
 "Status": "Stav",
 "Online-only": "Pouze online",
 "Available on this device": "K dispozici v tomto zařízení",
-"Show Original": "Zobrazit originál"
+"Show Original": "Zobrazit originál",
+"Drives' capacity bars": "Pruhy zaplnění jednotek",
+"The thin bar under each drive's name that shows how full it is": "Tenký pruh pod názvem každé jednotky, který ukazuje, jak je zaplněná"
 }

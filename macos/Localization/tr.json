@@ -1110,5 +1110,7 @@
 "Status": "Durum",
 "Online-only": "Yalnızca çevrimiçi",
 "Available on this device": "Bu cihazda kullanılabilir",
-"Show Original": "Orijinali Göster"
+"Show Original": "Orijinali Göster",
+"Drives' capacity bars": "Sürücülerin doluluk çubuğu",
+"The thin bar under each drive's name that shows how full it is": "Her sürücünün adının altında ne kadarının dolu olduğunu gösteren ince çubuk"
 }

@@ -1109,5 +1109,7 @@
 "Status": "Κατάσταση",
 "Online-only": "Μόνο στο διαδίκτυο",
 "Available on this device": "Διαθέσιμο σε αυτήν τη συσκευή",
-"Show Original": "Εμφάνιση πρωτοτύπου"
+"Show Original": "Εμφάνιση πρωτοτύπου",
+"Drives' capacity bars": "Γραμμές χωρητικότητας μονάδων",
+"The thin bar under each drive's name that shows how full it is": "Η λεπτή γραμμή κάτω από το όνομα κάθε μονάδας που δείχνει πόσο γεμάτη είναι"
 }

@@ -1109,5 +1109,7 @@
 "Status": "สถานะ",
 "Online-only": "ออนไลน์เท่านั้น",
 "Available on this device": "พร้อมใช้งานบนอุปกรณ์นี้",
-"Show Original": "แสดงต้นฉบับ"
+"Show Original": "แสดงต้นฉบับ",
+"Drives' capacity bars": "แถบความจุของไดรฟ์",
+"The thin bar under each drive's name that shows how full it is": "แถบบาง ๆ ใต้ชื่อไดรฟ์แต่ละตัวที่บอกว่าเต็มแค่ไหน"
 }

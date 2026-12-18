@@ -1109,5 +1109,7 @@
 "Status": "Statuss",
 "Online-only": "Tikai tiešsaistē",
 "Available on this device": "Pieejams šajā ierīcē",
-"Show Original": "Rādīt oriģinālu"
+"Show Original": "Rādīt oriģinālu",
+"Drives' capacity bars": "Disku aizpildījuma joslas",
+"The thin bar under each drive's name that shows how full it is": "Plānā josla zem katra diska nosaukuma, kas rāda, cik tas ir pilns"
 }
