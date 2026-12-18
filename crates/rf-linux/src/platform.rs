@@ -4555,14 +4555,20 @@ pub mod shell {
     pub fn wt_arguments_for(_profile: &str) -> String { String::new() }
     pub fn wt_folder_misplaced(_args: &[String]) -> bool { false }
     pub fn is_windows_terminal(_program: &str) -> bool { false }
+    fn spawn_detached(command: &mut std::process::Command) -> anyhow::Result<()> {
+        let mut child = command.spawn()?;
+        std::thread::spawn(move || {
+            let _ = child.wait();
+        });
+        Ok(())
+    }
+
     pub fn open(path: &Path) -> anyhow::Result<()> {
-        match std::process::Command::new("xdg-open").arg(path).spawn() {
-            Ok(_) => Ok(()),
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-                std::process::Command::new("gio").arg("open").arg(path).spawn()?;
-                Ok(())
+        match spawn_detached(std::process::Command::new("xdg-open").arg(path)) {
+            Err(e) if e.downcast_ref::<std::io::Error>().is_some_and(|e| e.kind() == std::io::ErrorKind::NotFound) => {
+                spawn_detached(std::process::Command::new("gio").arg("open").arg(path))
             }
-            Err(e) => Err(e.into()),
+            r => r,
         }
     }
     pub fn open_with(_path: &Path) -> anyhow::Result<()> { anyhow::bail!("open_with not implemented on Linux yet") }
