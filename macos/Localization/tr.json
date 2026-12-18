@@ -1110,5 +1110,9 @@
 "Status": "Durum",
 "Online-only": "Yalnızca çevrimiçi",
 "Available on this device": "Bu cihazda kullanılabilir",
-"Show Original": "Orijinali Göster"
+"Show Original": "Orijinali Göster",
+"Intercept Finder activations (experimental)": "Finder etkinleştirmelerini yakala (deneysel)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "Bu kullanıcı için arka planda bir ajan çalıştırır: Finder etkin olduğunda, Dock simgesinden açıldığında da, Finder gizlenir ve rustyfiles öne gelir. Finder denetimine izin verdikten sonra Finder pencerelerini kapatmaya ve klasörlerini rustyfiles içinde açmaya çalışır. Bu etkinleştirmeden sonra olur, bu yüzden Finder kısa süre görünebilir.",
+"Reduce the Finder flash (experimental)": "Finder görünmesini azalt (deneysel)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "rustyfiles öne geldikten kısa süre sonra Finder'ı yeniden gizlemeyi dener. Finder yine de kısa süre görünebilir ve bu yalnızca Finder etkinleştirme ajanı açıkken önemlidir."
 }

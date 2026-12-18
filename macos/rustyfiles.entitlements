@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- The app needs no exceptions to the hardened runtime: it is native code, receives Apple
-     Events without sending any, and declares Ferry's local network use in Info.plist. Given to
-     vpk so it does not sign with its .NET defaults (JIT, unsigned memory, no library checks). -->
+<!-- The app is native code and otherwise needs no exceptions to the hardened runtime. The
+     experimental Finder watcher sends Apple Events to close Finder windows and open their
+     folders instead. Given to vpk so it does not sign with its .NET defaults (JIT, unsigned
+     memory, no library checks). -->
 <plist version="1.0">
-<dict/>
+<dict>
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+</dict>
 </plist>

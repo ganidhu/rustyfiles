@@ -1109,5 +1109,9 @@
 "Status": "状態",
 "Online-only": "オンラインのみ",
 "Available on this device": "このデバイスで利用可能",
-"Show Original": "オリジナルを表示"
+"Show Original": "オリジナルを表示",
+"Intercept Finder activations (experimental)": "Finder のアクティブ化を横取り (実験的)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "このユーザー用のバックグラウンドエージェントを実行します。Finder がアクティブになると、Dock アイコンからの場合も含め、Finder を隠して rustyfiles を前面に出します。Finder の制御を許可すると、Finder ウインドウを閉じてそのフォルダを rustyfiles で開こうとします。これはアクティブ化の後に動くため Finder が一瞬見えることがあります。",
+"Reduce the Finder flash (experimental)": "Finder のちらつきを減らす (実験的)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "rustyfiles が前面に出た直後に Finder をもう一度隠そうとします。Finder が一瞬見えることはあります。また、これは Finder アクティブ化エージェントがオンのときだけ意味があります。"
 }

@@ -1109,5 +1109,9 @@
 "Status": "Status",
 "Online-only": "Slegs aanlyn",
 "Available on this device": "Beskikbaar op hierdie toestel",
-"Show Original": "Wys oorspronklike"
+"Show Original": "Wys oorspronklike",
+"Intercept Finder activations (experimental)": "Vang Finder-aktiverings op (eksperimenteel)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "Hardloop 'n agtergrondagent vir hierdie gebruiker: wanneer Finder aktief word, ook vanaf sy Dock-ikoon, word Finder versteek en kom rustyfiles na vore. Dit probeer Finder-vensters sluit en hul gidse in rustyfiles oopmaak nadat jy Finder-beheer toegelaat het. Dit gebeur ná aktivering, so Finder kan kortliks flits.",
+"Reduce the Finder flash (experimental)": "Verminder die Finder-flits (eksperimenteel)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "Probeer om Finder weer kort ná rustyfiles na vore kom te versteek. Finder kan steeds kortliks flits, en dit maak net saak terwyl die Finder-aktiveringsagent aan is."
 }

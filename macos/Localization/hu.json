@@ -1109,5 +1109,9 @@
 "Status": "Állapot",
 "Online-only": "Csak online",
 "Available on this device": "Elérhető ezen az eszközön",
-"Show Original": "Eredeti megjelenítése"
+"Show Original": "Eredeti megjelenítése",
+"Intercept Finder activations (experimental)": "Finder-aktiválások elfogása (kísérleti)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "Felhasználónkénti háttérügynököt futtat: amikor a Finder aktív lesz, többek között a Dock ikonjáról is, a Finder elrejtésre kerül, és a rustyfiles előtérbe kerül. Megpróbálja bezárni a Finder ablakait és megnyitni a mappáikat a rustyfilesban, miután engedélyezed a Finder vezérlését. Ez az aktiválás után történik, ezért a Finder röviden felvillanhat.",
+"Reduce the Finder flash (experimental)": "Finder felvillanásának csökkentése (kísérleti)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "Megpróbálja ismét elrejteni a Findert nem sokkal azután, hogy a rustyfiles előtérbe kerül. A Finder továbbra is röviden felvillanhat, és ez csak akkor számít, ha a Finder-aktiválási ügynök be van kapcsolva."
 }

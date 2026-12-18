@@ -1109,5 +1109,9 @@
 "Status": "Status",
 "Online-only": "Bare på nett",
 "Available on this device": "Tilgjengelig på denne enheten",
-"Show Original": "Vis original"
+"Show Original": "Vis original",
+"Intercept Finder activations (experimental)": "Fang opp Finder-aktiveringer (eksperimentell)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "Kjører en bakgrunnsagent for denne brukeren: når Finder blir aktiv, også fra Dock-ikonet, skjules Finder og rustyfiles kommer frem. Den prøver å lukke Finder-vinduer og åpne mappene deres i rustyfiles etter at du har tillatt Finder-kontroll. Dette skjer etter aktiveringen, så Finder kan blinke kort.",
+"Reduce the Finder flash (experimental)": "Reduser Finder-blinkingen (eksperimentell)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "Prøver å skjule Finder igjen kort etter at rustyfiles kommer frem. Finder kan fortsatt blinke kort, og dette gjelder bare mens Finder-aktiveringsagenten er på."
 }

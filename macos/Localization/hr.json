@@ -1109,5 +1109,9 @@
 "Status": "Status",
 "Online-only": "Samo na mreži",
 "Available on this device": "Dostupno na ovom uređaju",
-"Show Original": "Prikaži original"
+"Show Original": "Prikaži original",
+"Intercept Finder activations (experimental)": "Presretanje aktivacija Findera (eksperimentalno)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "Pokreće pozadinskog agenta za ovog korisnika: kada Finder postane aktivan, uključujući i s njegove ikone u Docku, Finder se skriva i rustyfiles izlazi naprijed. Pokušava zatvoriti Finderove prozore i otvoriti njihove mape u rustyfilesu nakon što dopustite upravljanje Finderom. To se događa nakon aktivacije, pa Finder može nakratko bljesnuti.",
+"Reduce the Finder flash (experimental)": "Smanji bljesak Findera (eksperimentalno)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "Pokušava ponovno sakriti Finder nedugo nakon što rustyfiles izađe naprijed. Finder i dalje može nakratko bljesnuti, a to je važno samo dok je uključen agent za aktivaciju Findera."
 }

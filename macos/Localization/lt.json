@@ -1109,5 +1109,9 @@
 "Status": "Būsena",
 "Online-only": "Tik internete",
 "Available on this device": "Pasiekiama šiame įrenginyje",
-"Show Original": "Rodyti originalą"
+"Show Original": "Rodyti originalą",
+"Intercept Finder activations (experimental)": "Perimti Finder aktyvacijas (eksperimentinis)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "Paleidžia šio naudotojo fono agentą: kai Finder tampa aktyvus, taip pat ir iš jo Dock piktogramos, Finder paslepiamas ir rustyfiles iškyla į priekį. Jis bando uždaryti Finder langus ir atidaryti jų aplankus rustyfiles po to, kai leidžiate valdyti Finder. Tai vyksta po aktyvacijos, todėl Finder gali trumpam sumirksėti.",
+"Reduce the Finder flash (experimental)": "Sumažinti Finder mirksėjimą (eksperimentinis)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "Bando dar kartą paslėpti Finder netrukus po to, kai rustyfiles iškyla į priekį. Finder vis tiek gali trumpam sumirksėti, o tai svarbu tik tada, kai įjungtas Finder aktyvacijos agentas."
 }

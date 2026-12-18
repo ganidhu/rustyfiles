@@ -1109,5 +1109,9 @@
 "Status": "Trạng thái",
 "Online-only": "Chỉ trực tuyến",
 "Available on this device": "Có sẵn trên thiết bị này",
-"Show Original": "Hiển thị bản gốc"
+"Show Original": "Hiển thị bản gốc",
+"Intercept Finder activations (experimental)": "Bắt hoạt động của Finder (thử nghiệm)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "Chạy một tác nhân nền cho người dùng này: khi Finder trở nên hoạt động, kể cả từ biểu tượng trên Dock của nó, Finder bị ẩn và rustyfiles hiện lên phía trước. Nó cố gắng đóng các cửa sổ Finder và mở thư mục của chúng trong rustyfiles sau khi bạn cho phép điều khiển Finder. Việc này xảy ra sau khi kích hoạt, nên Finder có thể nháy qua trong chốc lát.",
+"Reduce the Finder flash (experimental)": "Giảm nháy Finder (thử nghiệm)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "Cố gắng ẩn Finder lại ngay sau khi rustyfiles hiện lên phía trước. Finder vẫn có thể nháy qua trong chốc lát, và điều này chỉ có tác dụng khi tác nhân kích hoạt Finder đang bật."
 }

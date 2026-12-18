@@ -1109,5 +1109,9 @@
 "Status": "מצב",
 "Online-only": "מקוון בלבד",
 "Available on this device": "זמין במכשיר זה",
-"Show Original": "הצג מקור"
+"Show Original": "הצג מקור",
+"Intercept Finder activations (experimental)": "יירוט הפעלות Finder (ניסיוני)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "מפעיל סוכן רקע למשתמש הזה: כשה-Finder הופך לפעיל, כולל מהסמל שלו ב-Dock, Finder מוסתר ו-rustyfiles עולה לחזית. הוא מנסה לסגור חלונות Finder ולפתוח את התיקיות שלהם ב-rustyfiles אחרי שתאפשר שליטה ב-Finder. זה קורה אחרי ההפעלה, לכן Finder עשוי להבהב לרגע.",
+"Reduce the Finder flash (experimental)": "הפחתת ההבהוב של Finder (ניסיוני)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "מנסה להסתיר את Finder שוב זמן קצר אחרי ש-rustyfiles עולה לחזית. Finder עדיין עשוי להבהב לרגע, וזה רלוונטי רק כשסוכן ההפעלה של Finder פועל."
 }

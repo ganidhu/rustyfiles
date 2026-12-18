@@ -1109,5 +1109,9 @@
 "Status": "स्थिति",
 "Online-only": "केवल ऑनलाइन",
 "Available on this device": "इस डिवाइस पर उपलब्ध",
-"Show Original": "मूल दिखाएँ"
+"Show Original": "मूल दिखाएँ",
+"Intercept Finder activations (experimental)": "Finder की सक्रियण घटनाओं को पकड़ें (प्रयोगात्मक)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "इस उपयोगकर्ता के लिए एक बैकग्राउंड एजेंट चलाता है: जब Finder सक्रिय होता है, उसके Dock आइकन से भी, तो Finder छिपा दिया जाता है और rustyfiles सामने आता है। Finder नियंत्रण की अनुमति देने के बाद यह Finder विंडो बंद करने और उनके फ़ोल्डर rustyfiles में खोलने का प्रयास करता है। यह सक्रियण के बाद होता है, इसलिए Finder क्षण भर के लिए चमक सकता है।",
+"Reduce the Finder flash (experimental)": "Finder की झलक कम करें (प्रयोगात्मक)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "rustyfiles के सामने आने के कुछ ही देर बाद Finder को फिर से छिपाने की कोशिश करता है। Finder फिर भी क्षण भर के लिए चमक सकता है, और यह तभी मायने रखता है जब Finder सक्रियण एजेंट चालू हो।"
 }

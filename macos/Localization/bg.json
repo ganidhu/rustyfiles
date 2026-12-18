@@ -1109,5 +1109,9 @@
 "Status": "Състояние",
 "Online-only": "Само онлайн",
 "Available on this device": "Налично на това устройство",
-"Show Original": "Показване на оригинала"
+"Show Original": "Показване на оригинала",
+"Intercept Finder activations (experimental)": "Прихващане на активирания на Finder (експериментално)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "Стартира фонов агент за потребителя: когато Finder стане активен, включително от иконата му в Dock, Finder се скрива и rustyfiles излиза отпред. Той се опитва да затваря прозорците на Finder и да отваря папките им в rustyfiles, след като разрешите управление на Finder. Това е след активирането, затова Finder може да примигне за миг.",
+"Reduce the Finder flash (experimental)": "Намаляване на примигването на Finder (експериментално)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "Опитва се да скрие Finder отново малко след като rustyfiles излезе отпред. Finder все още може да примигне за миг, а това има значение само докато агентът за активиране на Finder е включен."
 }

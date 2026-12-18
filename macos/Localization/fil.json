@@ -1109,5 +1109,9 @@
 "Status": "Katayuan",
 "Online-only": "Online lang",
 "Available on this device": "Available sa device na ito",
-"Show Original": "Ipakita ang Orihinal"
+"Show Original": "Ipakita ang Orihinal",
+"Intercept Finder activations (experimental)": "Harangin ang mga activation ng Finder (eksperimental)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "Nagpapatakbo ng background agent para sa user na ito: kapag naging aktibo ang Finder, kabilang ang mula sa icon nito sa Dock, itinatago ang Finder at lumalabas ang rustyfiles. Sinusubukan nitong isara ang mga window ng Finder at buksan ang kanilang mga folder sa rustyfiles pagkatapos mong payagan ang kontrol sa Finder. Nangyayari ito pagkatapos ng activation, kaya maaaring sumilay nang sandali ang Finder.",
+"Reduce the Finder flash (experimental)": "Bawasan ang silay ng Finder (eksperimental)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "Sinusubukang itago muli ang Finder ilang sandali matapos lumabas ang rustyfiles. Maaaring sumilay pa rin nang sandali ang Finder, at mahalaga lang ito habang naka-on ang activation agent ng Finder."
 }

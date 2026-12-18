@@ -1109,5 +1109,9 @@
 "Status": "상태",
 "Online-only": "온라인 전용",
 "Available on this device": "이 장치에서 사용 가능",
-"Show Original": "원본 보기"
+"Show Original": "원본 보기",
+"Intercept Finder activations (experimental)": "Finder 활성화 가로채기 (실험적)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "이 사용자용 백그라운드 에이전트를 실행합니다. Finder가 활성화되면 Dock 아이콘에서 시작한 경우도 포함해 Finder를 숨기고 rustyfiles를 앞으로 가져옵니다. Finder 제어를 허용한 후 Finder 윈도를 닫고 해당 폴더를 rustyfiles에서 열려고 시도합니다. 활성화 후에 동작하므로 Finder가 잠깐 보일 수 있습니다.",
+"Reduce the Finder flash (experimental)": "Finder 깜빡임 줄이기 (실험적)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "rustyfiles가 앞으로 나온 직후 Finder를 한 번 더 숨기려고 시도합니다. Finder가 여전히 잠깐 보일 수 있으며, Finder 활성화 에이전트가 켜져 있을 때만 의미가 있습니다."
 }

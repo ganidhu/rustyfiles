@@ -1109,5 +1109,9 @@
 "Status": "ស្ថានភាព",
 "Online-only": "តែលើអ៊ីនធឺណិតប៉ុណ្ណោះ",
 "Available on this device": "មានលើឧបករណ៍នេះ",
-"Show Original": "បង្ហាញច្បាប់ដើម"
+"Show Original": "បង្ហាញច្បាប់ដើម",
+"Intercept Finder activations (experimental)": "ចាប់យកការធ្វើឱ្យ Finder សកម្ម (ពិសោធន៍)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "ដំណើរការភ្នាក់ងារផ្ទៃខាងក្រោយសម្រាប់អ្នកប្រើនេះ៖ នៅពេល Finder សកម្ម រួមទាំងពីរូបតំណាងរបស់វាក្នុង Dock Finder ត្រូវបានលាក់ ហើយ rustyfiles លេចឡើងពីមុខ។ វាព្យាយាមបិទបង្អួច Finder និងបើកថតរបស់ពួកវានៅក្នុង rustyfiles បន្ទាប់ពីអ្នកអនុញ្ញាតការគ្រប់គ្រង Finder។ វាកើតឡើងក្រោយការធ្វើឱ្យសកម្ម ដូច្នេះ Finder អាចលេចធ្លោមួយភ្លែត។",
+"Reduce the Finder flash (experimental)": "កាត់បន្ថយការលេចធ្លោរបស់ Finder (ពិសោធន៍)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "ព្យាយាមលាក់ Finder ម្តងទៀតបន្តិចក្រោយពេល rustyfiles លេចឡើងពីមុខ។ Finder នៅតែអាចលេចធ្លោមួយភ្លែត ហើយវាមានសារៈសំខាន់តែពេលភ្នាក់ងារធ្វើឱ្យ Finder សកម្មបើកប៉ុណ្ណោះ។"
 }

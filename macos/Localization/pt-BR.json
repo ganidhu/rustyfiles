@@ -1109,5 +1109,9 @@
 "Status": "Status",
 "Online-only": "Somente online",
 "Available on this device": "Disponível neste dispositivo",
-"Show Original": "Mostrar Original"
+"Show Original": "Mostrar Original",
+"Intercept Finder activations (experimental)": "Interceptar ativações do Finder (experimental)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "Executa um agente em segundo plano para este usuário: quando o Finder fica ativo, inclusive pelo ícone dele no Dock, o Finder é ocultado e o rustyfiles vem para frente. Ele tenta fechar janelas do Finder e abrir as pastas delas no rustyfiles depois que você permite o controle do Finder. Isso acontece depois da ativação, então o Finder pode piscar brevemente.",
+"Reduce the Finder flash (experimental)": "Reduzir o piscar do Finder (experimental)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "Tenta ocultar o Finder novamente pouco depois de o rustyfiles vir para frente. O Finder ainda pode piscar brevemente, e isso só importa enquanto o agente de ativação do Finder estiver ligado."
 }

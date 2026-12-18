@@ -1109,5 +1109,9 @@
 "Status": "სტატუსი",
 "Online-only": "მხოლოდ ონლაინ",
 "Available on this device": "ხელმისაწვდომია ამ მოწყობილობაზე",
-"Show Original": "ორიგინალის ჩვენება"
+"Show Original": "ორიგინალის ჩვენება",
+"Intercept Finder activations (experimental)": "Finder-ის გააქტიურებების ჩაჭერა (ექსპერიმენტული)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "ამ მომხმარებლისთვის ფონურ აგენტს უშვებს: როცა Finder აქტიურდება, მათ შორის Dock-ის ხატულიდან, Finder იმალება და rustyfiles წინ გამოდის. ის ცდილობს Finder-ის ფანჯრების დახურვას და მათი საქაღალდეების rustyfiles-ში გახსნას მას შემდეგ, რაც Finder-ის კონტროლს დაუშვებთ. ეს აქტივაციის შემდეგ ხდება, ამიტომ Finder შეიძლება მცირე ხნით გამოჩნდეს.",
+"Reduce the Finder flash (experimental)": "Finder-ის ციმციმის შემცირება (ექსპერიმენტული)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "ცდილობს Finder კიდევ ერთხელ დამალოს rustyfiles-ის წინ გამოსვლიდან მალევე. Finder მაინც შეიძლება მცირე ხნით გამოჩნდეს, და ეს მხოლოდ მაშინ მოქმედებს, როცა Finder-ის გააქტიურების აგენტი ჩართულია."
 }

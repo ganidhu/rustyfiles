@@ -1109,5 +1109,9 @@
 "Status": "الحالة",
 "Online-only": "عبر الإنترنت فقط",
 "Available on this device": "متاح على هذا الجهاز",
-"Show Original": "إظهار الأصل"
+"Show Original": "إظهار الأصل",
+"Intercept Finder activations (experimental)": "اعتراض تنشيط Finder (تجريبي)",
+"Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly.": "يشغّل وكيل خلفية لهذا المستخدم: عند تنشيط Finder، بما في ذلك من أيقونته في Dock، يُخفى Finder وتظهر rustyfiles. يحاول إغلاق نوافذ Finder وفتح مجلداتها في rustyfiles بعد أن تسمح بالتحكم في Finder. يحدث هذا بعد التنشيط، لذا قد يظهر Finder لفترة قصيرة.",
+"Reduce the Finder flash (experimental)": "تقليل وميض Finder (تجريبي)",
+"Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on.": "يحاول إخفاء Finder مرة أخرى بعد ظهور rustyfiles بفترة قصيرة. قد يظل Finder يظهر لفترة قصيرة، وهذا يؤثر فقط عندما يكون وكيل تنشيط Finder قيد التشغيل."
 }
