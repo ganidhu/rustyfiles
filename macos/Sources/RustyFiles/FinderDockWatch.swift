@@ -135,9 +135,10 @@ enum FinderDockWatch {
                         urls.append(URL(fileURLWithPath: path))
                     }
                 }
-                guard !urls.isEmpty else { return }
-                DispatchQueue.main.async {
-                    MainActor.assumeIsolated { self?.activateRustyFiles(urls: urls) }
+                let forwarded = urls
+                guard !forwarded.isEmpty else { return }
+                DispatchQueue.main.async { [weak self, forwarded] in
+                    MainActor.assumeIsolated { self?.activateRustyFiles(urls: forwarded) }
                 }
             }
         }
