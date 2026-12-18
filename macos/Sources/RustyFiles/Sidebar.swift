@@ -1,4 +1,5 @@
 import AppKit
+import DiskArbitration
 
 /// The sidebar (workspace.rs `sidebar`): Home, "Pinned" and its folders, the drives, Trash;
 /// Settings below a divider at the bottom. Items are 32 high, rounded 6; the selected one
@@ -27,12 +28,40 @@ final class SidebarView: FlippedView {
         var space: String? = nil
         /// A drive that can be ejected: an eject button at the end of its row (Windows issue 406).
         var ejectable = false
+        /// A mounted disk image (DMG): placed at the bottom of the drives, under a small gap.
+        var diskImage = false
     }
 
     /// A USB stick, a disc, a disk image, a server: what macOS can eject.
     static func isEjectable(_ url: URL) -> Bool {
         let v = try? url.resourceValues(forKeys: [.volumeIsEjectableKey, .volumeIsRemovableKey, .volumeIsLocalKey, .volumeIsInternalKey])
         return v?.volumeIsEjectable == true || v?.volumeIsRemovable == true || v?.volumeIsLocal == false || v?.volumeIsInternal == false
+    }
+
+    /// Whether the volume comes from a mounted disk image (.dmg, .sparseimage, ...), as Disk
+    /// Arbitration reports it. An APFS image's volume can be a synthesized disk, so its whole
+    /// backing disk is asked too.
+    static func isDiskImage(_ url: URL) -> Bool {
+        guard let session = DASessionCreate(kCFAllocatorDefault),
+            let disk = DADiskCreateFromVolumePath(kCFAllocatorDefault, session, url as CFURL)
+        else { return false }
+
+        func isImage(_ disk: DADisk) -> Bool {
+            guard let info = DADiskCopyDescription(disk) as? [NSString: Any] else { return false }
+            return (info[kDADiskDescriptionDeviceModelKey] as? String) == "Disk Image"
+        }
+        if isImage(disk) { return true }
+        guard let bsdName = DADiskGetBSDName(disk).map({ String(cString: $0) }), bsdName.hasPrefix("disk") else { return false }
+        let number = bsdName.dropFirst(4).prefix { $0.isNumber }
+        guard !number.isEmpty else { return false }
+        let whole = "disk" + String(number)
+        guard whole != bsdName, let backing = DADiskCreateFromBSDName(kCFAllocatorDefault, session, whole) else { return false }
+        return isImage(backing)
+    }
+
+    /// Ordinary drives first and mounted disk images at the bottom; each group keeps its order.
+    static func diskImagesLast(_ drives: [Item]) -> [Item] {
+        drives.filter { !$0.diskImage } + drives.filter { $0.diskImage }
     }
 
     /// The folder tree's open folders (paths), kept across starts.
@@ -239,7 +268,7 @@ final class SidebarView: FlippedView {
                     .filter { (try? $0.resourceValues(forKeys: [.volumeIsBrowsableKey]))?.volumeIsBrowsable ?? false }
                 if !volumes.isEmpty {
                     addSection(.drives, String(localized: "Drives")) {
-                        volumes.filter { !AppSettings.hidesPlace($0) }.map { v in
+                        let drives = volumes.filter { !AppSettings.hidesPlace($0) }.map { v -> Item in
                             let values = try? v.resourceValues(forKeys: Set(keys))
                             let icon = values?.volumeIsLocal == false ? "server" : "hard-drive"
                             var item = Item(kind: .drive, title: values?.volumeLocalizedName ?? v.lastPathComponent, icon: icon, url: v)
@@ -250,8 +279,10 @@ final class SidebarView: FlippedView {
                                 item.space = "\(formatSize(bytes: UInt64(used))) / \(formatSize(bytes: UInt64(total)))"
                             }
                             item.ejectable = Self.isEjectable(v)
+                            item.diskImage = Self.isDiskImage(v)
                             return item
                         }
+                        return Self.diskImagesLast(drives)
                     }
                 }
             case .tree:
@@ -386,13 +417,17 @@ final class SidebarListView: HoverView {
 
     private func rects() -> [NSRect] {
         var y: CGFloat = 4
+        var previous: SidebarView.Item?
         return items.map { item in
             let compact = AppSettings.compactSidebar
             var h: CGFloat = item.kind == .header ? (compact ? 6 : 12) + 16 + 4 : (compact ? 24 : 32)
             // a drive's bar, and its numbers under it (Settings › Show drive space in numbers)
             if item.used != nil { h = AppSettings.sidebarDriveSpace ? 54 : 38 }
+            // mounted disk images sit apart from the ordinary drives above them
+            if item.diskImage, previous?.kind == .drive, previous?.diskImage == false { y += 8 }
             let r = NSRect(x: 8, y: y, width: bounds.width - 16, height: h)
             y += h + 2
+            previous = item
             return r
         }
     }

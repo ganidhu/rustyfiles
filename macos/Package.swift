@@ -26,6 +26,7 @@ let package = Package(
                 .linkedFramework("AppKit"),
                 .linkedFramework("Quartz"),
                 .linkedFramework("CoreWLAN"),
+                .linkedFramework("DiskArbitration"),
                 .linkedFramework("CoreFoundation"),
                 .linkedLibrary("iconv"),
             ]
