@@ -1109,5 +1109,7 @@
 "Status": "状態",
 "Online-only": "オンラインのみ",
 "Available on this device": "このデバイスで利用可能",
-"Show Original": "オリジナルを表示"
+"Show Original": "オリジナルを表示",
+"Drives' capacity bars": "ドライブの使用量バー",
+"The thin bar under each drive's name that shows how full it is": "各ドライブ名の下にある、どれだけ使われているかを示す細いバー"
 }

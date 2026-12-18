@@ -1109,5 +1109,7 @@
 "Status": "Estado",
 "Online-only": "Apenas online",
 "Available on this device": "Disponível neste dispositivo",
-"Show Original": "Mostrar original"
+"Show Original": "Mostrar original",
+"Drives' capacity bars": "Barras de capacidade das unidades",
+"The thin bar under each drive's name that shows how full it is": "A barra fina sob o nome de cada unidade que mostra quão cheia está"
 }

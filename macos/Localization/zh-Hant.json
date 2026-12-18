@@ -1109,5 +1109,7 @@
 "Status": "狀態",
 "Online-only": "僅限線上",
 "Available on this device": "在此裝置上可用",
-"Show Original": "顯示原始項目"
+"Show Original": "顯示原始項目",
+"Drives' capacity bars": "磁碟機容量列",
+"The thin bar under each drive's name that shows how full it is": "每個磁碟機名稱下方顯示已用多少的細條"
 }

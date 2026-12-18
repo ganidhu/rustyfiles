@@ -1109,5 +1109,7 @@
 "Status": "Stav",
 "Online-only": "Iba online",
 "Available on this device": "Dostupné v tomto zariadení",
-"Show Original": "Zobraziť originál"
+"Show Original": "Zobraziť originál",
+"Drives' capacity bars": "Pruhy zaplnenia jednotiek",
+"The thin bar under each drive's name that shows how full it is": "Tenký pruh pod názvom každej jednotky, ktorý ukazuje, ako je zaplnená"
 }

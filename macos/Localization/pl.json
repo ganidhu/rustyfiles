@@ -1109,5 +1109,7 @@
 "Status": "Status",
 "Online-only": "Tylko online",
 "Available on this device": "Dostępne na tym urządzeniu",
-"Show Original": "Pokaż oryginał"
+"Show Original": "Pokaż oryginał",
+"Drives' capacity bars": "Paski zapełnienia dysków",
+"The thin bar under each drive's name that shows how full it is": "Cienki pasek pod nazwą każdego dysku, pokazujący, jak bardzo jest zapełniony"
 }

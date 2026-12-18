@@ -1109,5 +1109,7 @@
 "Status": "Status",
 "Online-only": "Bare på nett",
 "Available on this device": "Tilgjengelig på denne enheten",
-"Show Original": "Vis original"
+"Show Original": "Vis original",
+"Drives' capacity bars": "Stasjonenes kapasitetsstolper",
+"The thin bar under each drive's name that shows how full it is": "Den tynne stolpen under hver stasjons navn som viser hvor full den er"
 }

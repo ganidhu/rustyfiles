@@ -1109,5 +1109,7 @@
 "Status": "Tila",
 "Online-only": "Vain verkossa",
 "Available on this device": "Saatavilla tällä laitteella",
-"Show Original": "Näytä alkuperäinen"
+"Show Original": "Näytä alkuperäinen",
+"Drives' capacity bars": "Asemien täyttöpalkit",
+"The thin bar under each drive's name that shows how full it is": "Ohut palkki kunkin aseman nimen alla, joka näyttää, kuinka täynnä se on"
 }

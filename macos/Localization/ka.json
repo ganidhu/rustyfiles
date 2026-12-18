@@ -1109,5 +1109,7 @@
 "Status": "სტატუსი",
 "Online-only": "მხოლოდ ონლაინ",
 "Available on this device": "ხელმისაწვდომია ამ მოწყობილობაზე",
-"Show Original": "ორიგინალის ჩვენება"
+"Show Original": "ორიგინალის ჩვენება",
+"Drives' capacity bars": "დისკების შევსების ზოლები",
+"The thin bar under each drive's name that shows how full it is": "თითოეული დისკის სახელის ქვეშ თხელი ზოლი, რომელიც აჩვენებს, რამდენად სავსეა"
 }

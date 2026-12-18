@@ -1109,5 +1109,7 @@
 "Status": "ស្ថានភាព",
 "Online-only": "តែលើអ៊ីនធឺណិតប៉ុណ្ណោះ",
 "Available on this device": "មានលើឧបករណ៍នេះ",
-"Show Original": "បង្ហាញច្បាប់ដើម"
+"Show Original": "បង្ហាញច្បាប់ដើម",
+"Drives' capacity bars": "របារសមត្ថភាពរបស់ដ្រាយ",
+"The thin bar under each drive's name that shows how full it is": "របារស្ដើងនៅក្រោមឈ្មោះដ្រាយនីមួយៗ ដែលបង្ហាញថាវាពេញប៉ុណ្ណា"
 }

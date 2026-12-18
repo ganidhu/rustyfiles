@@ -1109,5 +1109,7 @@
 "Status": "상태",
 "Online-only": "온라인 전용",
 "Available on this device": "이 장치에서 사용 가능",
-"Show Original": "원본 보기"
+"Show Original": "원본 보기",
+"Drives' capacity bars": "드라이브 용량 막대",
+"The thin bar under each drive's name that shows how full it is": "각 드라이브 이름 아래에 사용 중인 공간의 비율을 얇은 막대로 표시합니다."
 }

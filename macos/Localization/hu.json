@@ -1109,5 +1109,7 @@
 "Status": "Állapot",
 "Online-only": "Csak online",
 "Available on this device": "Elérhető ezen az eszközön",
-"Show Original": "Eredeti megjelenítése"
+"Show Original": "Eredeti megjelenítése",
+"Drives' capacity bars": "Meghajtók telítettségi sávjai",
+"The thin bar under each drive's name that shows how full it is": "A meghajtók neve alatti vékony sáv, amely mutatja, mennyire teli"
 }

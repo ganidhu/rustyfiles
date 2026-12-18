@@ -1109,5 +1109,7 @@
 "Status": "Status",
 "Online-only": "Samo na mreži",
 "Available on this device": "Dostupno na ovom uređaju",
-"Show Original": "Prikaži original"
+"Show Original": "Prikaži original",
+"Drives' capacity bars": "Trake popunjenosti pogona",
+"The thin bar under each drive's name that shows how full it is": "Tanka traka ispod naziva svakog pogona koja pokazuje koliko je pun"
 }
