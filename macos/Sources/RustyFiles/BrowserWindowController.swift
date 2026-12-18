@@ -777,14 +777,24 @@ final class BrowserWindowController: NSWindowController, NSWindowDelegate, NSMen
         root.needsLayout = true
     }
 
-    /// Whether any tab or split pane is already showing this folder. The Finder handoff
-    /// rollback uses it to decide whether the handoff really happened.
-    func hasOpenFolder(path: String) -> Bool {
+    /// Whether any tab or split pane is at this folder, and whether that folder has been
+    /// listed or failed. The Finder handoff rollback uses it to decide what happened.
+    func folderState(path: String) -> (present: Bool, loaded: Bool, failed: Bool) {
         let target = URL(fileURLWithPath: path).standardizedFileURL.path
-        func matches(_ url: URL) -> Bool {
-            url.isFileURL && url.standardizedFileURL.path == target
+        var present = false
+        var loaded = false
+        var failed = false
+        func visit(_ tab: BrowserTab) {
+            guard tab.url.isFileURL, tab.url.standardizedFileURL.path == target else { return }
+            present = true
+            loaded = loaded || tab.folder != nil || tab.loadID == 0
+            failed = failed || tab.error != nil
         }
-        return tabs.contains { matches($0.url) || $0.right.map { matches($0.url) } == true }
+        for tab in tabs {
+            visit(tab)
+            if let right = tab.right { visit(right) }
+        }
+        return (present, loaded, failed)
     }
 
     /// This window for `RustyFiles --state` (StateAPI): its tabs, each one's folder and selection.
@@ -1138,7 +1148,10 @@ final class BrowserWindowController: NSWindowController, NSWindowDelegate, NSMen
                 case .success(let f):
                     t.folder = f
                     t.error = nil
-                    if url.isFileURL { FolderHistory.record(url) }
+                    if url.isFileURL {
+                        FolderHistory.record(url)
+                        FinderDockHandoff.noteOpened(url)
+                    }
                 case .failure(let e):
                     t.folder = nil
                     t.error = Self.describe(e, at: url)

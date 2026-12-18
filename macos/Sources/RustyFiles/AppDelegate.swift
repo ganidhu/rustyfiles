@@ -269,7 +269,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 openWindow(at: url.deletingLastPathComponent(), selecting: url.lastPathComponent)
                 continue
             }
-            FinderDockHandoff.noteOpened(url)
             if let t = target {
                 t.openTab(url, activate: true)
             } else if !AppSettings.externalInNewWindow, let front = frontController {

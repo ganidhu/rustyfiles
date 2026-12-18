@@ -1,6 +1,12 @@
 import AppKit
 import Darwin
 
+enum FinderDockOpenState {
+    case open
+    case closed
+    case pending
+}
+
 /// Settings › Advanced › "Intercept Finder activations (experimental)": the per-user
 /// LaunchAgent that turns Finder's activation into rustyfiles. `NSWorkspace` reports
 /// activation after it happens and is not Dock specific, so this reacts once Finder is
@@ -109,7 +115,7 @@ enum FinderDockWatch {
                     let queued = self.pendingOpenURLs
                     self.pendingOpenURLs = []
                     if !queued.isEmpty {
-                        if launched { self.activateRustyFiles(urls: queued) } else { self.expectOpen(queued, checks: 2) }
+                        if launched { self.activateRustyFiles(urls: queued) } else { self.expectOpen(queued, seconds: 2) }
                     }
                 }
             } else {
@@ -119,7 +125,7 @@ enum FinderDockWatch {
                     DispatchQueue.main.async { [weak self] in
                         MainActor.assumeIsolated {
                             guard let self else { return }
-                            self.expectOpen(urls, checks: failed ? 2 : 6)
+                            self.expectOpen(urls, seconds: failed ? 2 : 12)
                         }
                     }
                 }
@@ -128,22 +134,25 @@ enum FinderDockWatch {
 
         /// After a window is closed, checks that some rustyfiles pane really has its folder.
         /// If not, Finder gets the folder back instead of leaving the user with neither window.
-        private func expectOpen(_ urls: [URL], checks: Int) {
+        private func expectOpen(_ urls: [URL], seconds: TimeInterval) {
             for url in urls {
                 FinderDockWatch.handoffQueue.async { [weak self] in
-                    var opened = false
+                    var state = FinderDockOpenState.pending
+                    let started = Date()
+                    let deadline = started.addingTimeInterval(seconds)
                     // Polling covers the event's delivery too: the regular copy may need a
                     // moment before the handed-off folder appears in one of its windows.
-                    for attempt in 0..<checks {
-                        if FinderDockHandoff.askOpen(url) {
-                            opened = true
-                            break
-                        }
-                        if attempt + 1 < checks { Thread.sleep(forTimeInterval: 1) }
+                    while state == .pending {
+                        state = FinderDockHandoff.askOpen(url)
+                        // A missing tab in the first moment can mean the open event is still
+                        // crossing to the regular copy, not that it failed.
+                        if state == .closed, Date().timeIntervalSince(started) < 1 { state = .pending }
+                        guard state == .pending, Date() < deadline else { break }
+                        Thread.sleep(forTimeInterval: min(1, deadline.timeIntervalSinceNow))
                     }
                     DispatchQueue.main.async { [weak self] in
                         MainActor.assumeIsolated {
-                            guard let self, !opened else { return }
+                            guard let self, state != .open else { return }
                             self.restoreInFinder(url)
                         }
                     }
@@ -278,20 +287,26 @@ enum FinderDockHandoff {
                 }
                 let encoded = String(decoding: bytes, as: UTF8.self)
                 let path = Data(base64Encoded: encoded).flatMap { String(data: $0, encoding: .utf8) } ?? ""
-                let opened = DispatchQueue.main.sync { MainActor.assumeIsolated { isOpen(path: path) } }
-                _ = writeAll(c, bytes: opened ? [49, 10] : [48, 10])
+                let state = DispatchQueue.main.sync { MainActor.assumeIsolated { openState(path: path) } }
+                let reply: [UInt8]
+                switch state {
+                case .open: reply = [49, 10]
+                case .closed: reply = [48, 10]
+                case .pending: reply = [50, 10]
+                }
+                _ = writeAll(c, bytes: reply)
                 close(c)
             }
         }
     }
 
-    /// The regular app calls this once a handed-off folder has been given to a window or tab.
-    /// Remembering it briefly means a person closing that new tab during the check is not
-    /// mistaken for a handoff that never happened.
+    /// The regular app calls this once a folder has been listed successfully. Remembering it
+    /// briefly means a person closing that new tab during the check is not mistaken for a
+    /// handoff that never happened.
     static func noteOpened(_ url: URL) {
         guard AppSettings.finderDockIntercept else { return }
         let now = Date()
-        openedPaths = openedPaths.filter { now.timeIntervalSince($0.value) < 8 }
+        openedPaths = openedPaths.filter { now.timeIntervalSince($0.value) < 15 }
         openedPaths[key(for: url)] = now
     }
 
@@ -300,30 +315,43 @@ enum FinderDockHandoff {
     }
 
     /// The watcher's question, asked on its handoff queue rather than the interface thread.
-    nonisolated static func askOpen(_ url: URL) -> Bool {
-        guard var a = StateAPI.unixAddress(socketPath) else { return false }
+    /// An unreachable or slow answer is pending, not proof that the handoff failed.
+    nonisolated static func askOpen(_ url: URL) -> FinderDockOpenState {
+        guard var a = StateAPI.unixAddress(socketPath) else { return .pending }
         let fd = socket(AF_UNIX, SOCK_STREAM, 0)
-        guard fd >= 0 else { return false }
+        guard fd >= 0 else { return .pending }
         defer { close(fd) }
         var tv = timeval(tv_sec: 1, tv_usec: 0)
         setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))
         var on: Int32 = 1
         setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &on, socklen_t(MemoryLayout<Int32>.size))
         let connected = withUnsafePointer(to: &a) { $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { connect(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) } }
-        guard connected == 0 else { return false }
+        guard connected == 0 else { return .pending }
         let question = Array((Data(url.standardizedFileURL.path.utf8).base64EncodedString() + "\n").utf8)
-        guard writeAll(fd, bytes: question) else { return false }
+        guard writeAll(fd, bytes: question) else { return .pending }
         var answer: UInt8 = 0
-        return read(fd, &answer, 1) == 1 && answer == 49
+        guard read(fd, &answer, 1) == 1 else { return .pending }
+        if answer == 49 { return .open }
+        if answer == 48 { return .closed }
+        return .pending
     }
 
-    @MainActor private static func isOpen(path: String) -> Bool {
-        guard AppSettings.finderDockIntercept, !path.isEmpty else { return false }
-        if AppDelegate.shared.controllers.contains(where: { $0.hasOpenFolder(path: path) }) { return true }
+    @MainActor private static func openState(path: String) -> FinderDockOpenState {
+        guard AppSettings.finderDockIntercept, !path.isEmpty else { return .closed }
+        var present = false
+        var waiting = false
+        for controller in AppDelegate.shared.controllers {
+            let state = controller.folderState(path: path)
+            if state.loaded { return .open }
+            present = present || state.present
+            waiting = waiting || (state.present && !state.failed)
+        }
         let now = Date()
-        openedPaths = openedPaths.filter { now.timeIntervalSince($0.value) < 8 }
+        openedPaths = openedPaths.filter { now.timeIntervalSince($0.value) < 15 }
         let url = URL(fileURLWithPath: path)
-        return openedPaths[key(for: url)] != nil
+        if openedPaths[key(for: url)] != nil { return .open }
+        guard present else { return .closed }
+        return waiting ? .pending : .closed
     }
 
     nonisolated private static func writeAll(_ fd: Int32, bytes: [UInt8]) -> Bool {
