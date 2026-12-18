@@ -480,15 +480,19 @@ final class DownloadsDmgInstaller {
     }
 
     private func ask(_ candidate: Candidate) {
-        if FerryNotifications.shared.allowed {
+        Task { @MainActor in
+            guard self.running else { return }
+            let allowed = await FerryNotifications.shared.refreshAuthorization()
+            guard self.running else { return }
             DmgInstallLog.shared.add(.asked, dmg: candidate.url)
-            let id = UUID()
-            pending[id] = candidate
-            FerryNotifications.shared.askDmgInstall(candidate: candidate, id: id)
-            return
+            if allowed {
+                let id = UUID()
+                self.pending[id] = candidate
+                FerryNotifications.shared.askDmgInstall(candidate: candidate, id: id)
+            } else {
+                self.showAlert(candidate)
+            }
         }
-        DmgInstallLog.shared.add(.asked, dmg: candidate.url)
-        showAlert(candidate)
     }
 
     /// Clicking the notification body opens rustyfiles. It is not a Cancel answer, so the same

@@ -67,6 +67,15 @@ final class FerryNotifications: NSObject, @preconcurrency UNUserNotificationCent
         center.removePendingNotificationRequests(withIdentifiers: [id.uuidString])
     }
 
+    /// Permission can change in System Settings after the first request, so prompts check the
+    /// current settings rather than trusting the first answer forever.
+    func refreshAuthorization() async -> Bool {
+        let settings = await center.notificationSettings()
+        let granted = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
+        allowed = granted
+        return granted
+    }
+
     /// The experimental disk image installer asks before touching a new .dmg in Downloads.
     /// The snapshot travels with the notification: an answer after a restart still knows what was approved.
     func askDmgInstall(candidate: DownloadsDmgInstaller.Candidate, id: UUID) {
