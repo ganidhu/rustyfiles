@@ -4335,6 +4335,12 @@ impl Workspace {
         if !focused || renaming || !folder {
             return;
         }
+        // a custom command's own keys are more specific than Total Commander's default use of them
+        if crate::keymap_editor::keys_of(key).is_some_and(|keys| {
+            cx.global::<crate::settings::Settings>().toolbar_commands.iter().any(|command| command.keys.trim() == keys)
+        }) {
+            return;
+        }
         cx.stop_propagation();
         match k {
             TcKey::Copy | TcKey::Move if dual && cx.global::<crate::settings::Settings>().tc_confirm_ops => {
@@ -7299,19 +7305,22 @@ impl Workspace {
         let mut inline_commands = Vec::new();
         let mut menu_commands = Vec::new();
         for (i, command) in commands.into_iter().enumerate() {
-            let picture = command.icon_path()
-                .and_then(|path| self.images.update(cx, |cache, cx| cache.shell_icon(&path, 32, cx)));
+            let picture = (command.in_menu || command.shows_in_toolbar())
+                .then(|| command.icon_path().and_then(|path| self.images.update(cx, |cache, cx| cache.shell_icon(&path, 32, cx))))
+                .flatten();
             if command.in_menu {
                 let label = command.menu_label().to_owned();
-                let icon = picture.map_or(MenuIcon::Lucide(L::SquareTerminal), MenuIcon::Image);
+                let icon = picture.clone().map_or(MenuIcon::Lucide(L::SquareTerminal), MenuIcon::Image);
                 let view = self.active_tab().downgrade();
+                let menu_command = command.clone();
                 menu_commands.push(Item::action(label, icon, move |window, cx| {
                     if let Some(view) = view.upgrade() {
                         let view = view.read(cx);
-                        crate::quick_commands::run(command.clone(), view.current_dir(), view.selection_paths(), window, cx);
+                        crate::quick_commands::run(menu_command.clone(), view.current_dir(), view.selection_paths(), window, cx);
                     }
                 }));
-            } else {
+            }
+            if command.shows_in_toolbar() {
                 inline_commands.push((i, command, picture));
             }
         }
@@ -11912,6 +11921,14 @@ impl Render for Workspace {
                 if let Some(dir) = this.active_tab().read(cx).location().path().map(Path::to_path_buf) {
                     crate::ctx_menu::open_terminal(dir);
                 }
+            }))
+            .on_action(cx.listener(|this, action: &crate::quick_commands::RunQuickCommand, window, cx| {
+                let Some(command) = cx.global::<crate::settings::Settings>().toolbar_commands.get(action.index).cloned() else { return };
+                let (folder, selection) = {
+                    let view = this.active_tab().read(cx);
+                    (view.current_dir(), view.selection_paths())
+                };
+                crate::quick_commands::run(command, folder, selection, window, cx);
             }))
             .relative()
             .children(backdrop_layers)

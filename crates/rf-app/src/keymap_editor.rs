@@ -15,7 +15,7 @@ impl Global for KeyCapture {}
 const MODIFIER_KEYS: [&str; 6] = ["control", "shift", "alt", "platform", "function", ""];
 
 /// GPUI keystroke string (`ctrl-shift-k`) from a keystroke, or `None` for a modifier-only press.
-fn keys_of(k: &Keystroke) -> Option<String> {
+pub(crate) fn keys_of(k: &Keystroke) -> Option<String> {
     if MODIFIER_KEYS.contains(&k.key.as_str()) {
         return None;
     }
@@ -83,6 +83,7 @@ pub fn init(cx: &mut App) {
         let Some((action, started)) = cx.global::<KeyCapture>().0.clone() else { return };
         let quick_search = action == crate::quick_search::CAPTURE_ACTION;
         let usb_stop = action == crate::usb_hotkey::CAPTURE_ACTION;
+        let quick_command = crate::quick_commands::capture_index(&action);
         if started.elapsed() > std::time::Duration::from_secs(15) {
             // left Settings without pressing anything: give the keyboard back
             cx.global_mut::<KeyCapture>().0 = None;
@@ -108,7 +109,11 @@ pub fn init(cx: &mut App) {
         }
         // Delete or Backspace alone: the command keeps no shortcut at all (not for a global hotkey's)
         let clear = !quick_search && !usb_stop && matches!(ev.keystroke.key.as_str(), "delete" | "backspace") && !ev.keystroke.modifiers.modified();
-        let Some(keys) = (if clear { Some(cleared_key(&action)) } else { keys_of(&ev.keystroke) }) else { return };
+        let Some(keys) = (if clear {
+            Some(if quick_command.is_some() { String::new() } else { cleared_key(&action) })
+        } else {
+            keys_of(&ev.keystroke)
+        }) else { return };
         cx.global_mut::<KeyCapture>().0 = None;
         if quick_search {
             // the quick search's global shortcut: a setting, not an action binding
@@ -121,6 +126,17 @@ pub fn init(cx: &mut App) {
             // the USB stop global shortcut: a setting too, like the quick search's
             crate::settings::update(cx, |s| s.usb_stop_hotkey_keys = keys.clone());
             crate::usb_hotkey::resync(cx);
+            window.refresh();
+            return;
+        }
+        if let Some(index) = quick_command {
+            // a custom command carries its keys with it (unlike a built-in command's override in `[keybindings]`)
+            crate::settings::update(cx, |s| {
+                if let Some(command) = s.toolbar_commands.get_mut(index) {
+                    command.keys = keys.clone();
+                }
+            });
+            crate::actions::rebind(cx);
             window.refresh();
             return;
         }
@@ -244,6 +260,16 @@ pub fn canon(shown: &str) -> String {
         .join("+")
 }
 
+/// Recorded keys ("ctrl-shift-k") in the form shortcut comparisons use.
+pub fn comparison_recorded(keys: &str) -> String {
+    typed_form(&canon(&pretty(keys)), &|digit| rf_win::keys::shifted_char(0x30 + digit as u16))
+}
+
+/// Keys as the built-in list shows them ("Ctrl+Shift+K") in the same comparison form.
+pub fn comparison_shown(keys: &str) -> String {
+    typed_form(&canon(keys), &|digit| rf_win::keys::shifted_char(0x30 + digit as u16))
+}
+
 /// Commands whose keys another command has too: action name → the other command's label.
 /// `entries` is (label, built-in keys as shown, action name); a custom shortcut replaces the
 /// built-in one in the comparison.
@@ -308,6 +334,12 @@ mod tests {
         assert_eq!(pretty(&keys), "—");
         assert!(super::is_cleared(&keys));
         assert!(!super::is_cleared("f4"));
+    }
+
+    #[test]
+    fn recorded_and_shown_keys_compare_in_the_same_form() {
+        assert_eq!(super::comparison_recorded("ctrl-alt-t"), super::comparison_shown("Ctrl+Alt+T"));
+        assert_eq!(super::comparison_recorded("alt-left"), super::comparison_shown("Alt+←"));
     }
 
     #[test]

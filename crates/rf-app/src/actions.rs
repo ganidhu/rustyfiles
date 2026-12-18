@@ -181,6 +181,7 @@ pub fn rebind(cx: &mut App) {
     cx.bind_keys(others);
     bind(cx);
     bind_user(cx);
+    bind_quick_commands(cx);
     let end = cx.key_bindings().borrow().bindings().len();
     cx.set_global(Bound(start..end));
 }
@@ -201,6 +202,23 @@ fn bind_user(cx: &mut App) {
                 Err(e) => log::warn!("keybinding {keys:?}: {e}"),
             },
             Err(e) => log::warn!("keybinding {keys:?} -> {action:?}: {e}"),
+        }
+    }
+    cx.bind_keys(bindings);
+}
+
+/// The keys of the user's own toolbar commands, bound after every command shortcut so they may use any keys.
+fn bind_quick_commands(cx: &mut App) {
+    let commands = cx.global::<crate::settings::Settings>().toolbar_commands.clone();
+    let mut bindings = Vec::new();
+    for (index, command) in commands.into_iter().enumerate() {
+        let keys = command.keys.trim();
+        if keys.is_empty() {
+            continue;
+        }
+        match user_binding(keys, Box::new(crate::quick_commands::RunQuickCommand { index }), cx) {
+            Ok(b) => bindings.push(b),
+            Err(e) => log::warn!("quick command keybinding {keys:?}: {e}"),
         }
     }
     cx.bind_keys(bindings);

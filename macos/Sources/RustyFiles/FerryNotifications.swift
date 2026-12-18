@@ -15,6 +15,7 @@ final class FerryNotifications: NSObject, @preconcurrency UNUserNotificationCent
 
     private enum ID {
         static let offer = "ferry.offer", pairing = "ferry.pairing", arrived = "ferry.arrived"
+        static let dmg = "dmg.install"
         static let yes = "yes", no = "no"
     }
 
@@ -26,10 +27,13 @@ final class FerryNotifications: NSObject, @preconcurrency UNUserNotificationCent
         let deny = UNNotificationAction(identifier: ID.no, title: String(localized: "Deny"), options: [.destructive])
         let pair = UNNotificationAction(identifier: ID.yes, title: String(localized: "Pair"), options: [])
         let cancel = UNNotificationAction(identifier: ID.no, title: String(localized: "Cancel"), options: [])
+        let install = UNNotificationAction(identifier: ID.yes, title: String(localized: "Install"), options: [])
+        let notNow = UNNotificationAction(identifier: ID.no, title: String(localized: "Cancel"), options: [.destructive])
         center.setNotificationCategories([
             UNNotificationCategory(identifier: ID.offer, actions: [accept, deny], intentIdentifiers: [], options: [.customDismissAction]),
             UNNotificationCategory(identifier: ID.pairing, actions: [pair, cancel], intentIdentifiers: [], options: [.customDismissAction]),
             UNNotificationCategory(identifier: ID.arrived, actions: [], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: ID.dmg, actions: [install, notNow], intentIdentifiers: [], options: [.customDismissAction]),
         ])
         center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
             Task { @MainActor in FerryNotifications.shared.allowed = granted }
@@ -63,6 +67,32 @@ final class FerryNotifications: NSObject, @preconcurrency UNUserNotificationCent
         center.removePendingNotificationRequests(withIdentifiers: [id.uuidString])
     }
 
+    /// Permission can change in System Settings after the first request, so prompts check the
+    /// current settings rather than trusting the first answer forever.
+    func refreshAuthorization() async -> Bool {
+        let settings = await center.notificationSettings()
+        let granted = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
+        allowed = granted
+        return granted
+    }
+
+    /// The experimental disk image installer asks before touching a new .dmg in Downloads.
+    /// The snapshot travels with the notification: an answer after a restart still knows what was approved.
+    func askDmgInstall(candidate: DownloadsDmgInstaller.Candidate, id: UUID) {
+        let content = UNMutableNotificationContent()
+        content.userInfo = [
+            "dmg": id.uuidString,
+            "dmgPath": candidate.url.path,
+            "dmgSize": NSNumber(value: candidate.size),
+            "dmgModified": NSNumber(value: candidate.modified?.timeIntervalSince1970 ?? 0),
+        ]
+        content.categoryIdentifier = ID.dmg
+        content.interruptionLevel = .timeSensitive
+        content.title = String(localized: "Install “\(candidate.url.lastPathComponent)”?")
+        content.body = String(localized: "A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.")
+        center.add(UNNotificationRequest(identifier: id.uuidString, content: content, trigger: nil))
+    }
+
     func arrived(from name: String, paths: [String]) {
         guard allowed else { return }
         let content = UNMutableNotificationContent()
@@ -87,7 +117,19 @@ final class FerryNotifications: NSObject, @preconcurrency UNUserNotificationCent
         _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         let info = response.notification.request.content.userInfo
-        if let raw = info["question"] as? String, let id = UUID(uuidString: raw) {
+        if let raw = info["dmg"] as? String, let id = UUID(uuidString: raw) {
+            let path = info["dmgPath"] as? String
+            let size = (info["dmgSize"] as? NSNumber)?.int64Value
+            let modified = (info["dmgModified"] as? NSNumber)?.doubleValue
+            switch response.actionIdentifier {
+            case ID.yes: DownloadsDmgInstaller.shared.answer(id, approved: true, path: path, size: size, modified: modified)
+            case ID.no, UNNotificationDismissActionIdentifier:
+                DownloadsDmgInstaller.shared.answer(id, approved: false, path: path, size: size, modified: modified)
+            case UNNotificationDefaultActionIdentifier:
+                DownloadsDmgInstaller.shared.reopen(id, path: path, size: size, modified: modified)
+            default: break
+            }
+        } else if let raw = info["question"] as? String, let id = UUID(uuidString: raw) {
             switch response.actionIdentifier {
             case ID.yes: FerryQuestions.shared.answer(id, true)
             case ID.no: FerryQuestions.shared.answer(id, false)

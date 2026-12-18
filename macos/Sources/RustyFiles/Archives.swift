@@ -96,27 +96,37 @@ enum DiskImages {
 
     /// Mounts `url` and returns where it is mounted. Blocks: call it off the main thread.
     /// `diskutil image attach` is the current tool; `hdiutil attach` (deprecated in macOS 27)
-    /// stands in where it is missing.
-    static func attach(_ url: URL) throws -> URL {
+    /// stands in where it is missing. Opening an image through the interface answers a licence
+    /// prompt as Finder does; an automatic install must not do that for the user.
+    static func attach(_ url: URL, readOnly: Bool = false, browse: Bool = true, answerLicence: Bool = true) throws -> URL {
+        var diskutil = ["image", "attach", "--plist"]
+        if readOnly { diskutil.append("--readOnly") }
+        if !browse { diskutil += ["--mountOptions", "nobrowse"] }
+        diskutil.append(url.path)
+        var hdiutil = ["attach", "-plist", "-noautoopen"]
+        if readOnly { hdiutil.append("-readonly") }
+        if !browse { hdiutil.append("-nobrowse") }
+        hdiutil.append(url.path)
         do {
-            return try run("/usr/sbin/diskutil", ["image", "attach", "--plist", url.path], url)
+            return try run("/usr/sbin/diskutil", diskutil, url, answerLicence: answerLicence)
         } catch {
-            return try run("/usr/bin/hdiutil", ["attach", "-plist", "-noautoopen", url.path], url)
+            return try run("/usr/bin/hdiutil", hdiutil, url, answerLicence: answerLicence)
         }
     }
 
-    private static func run(_ tool: String, _ args: [String], _ url: URL) throws -> URL {
+    private static func run(_ tool: String, _ args: [String], _ url: URL, answerLicence: Bool) throws -> URL {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: tool)
         p.arguments = args
         let out = Pipe(), err = Pipe()
         p.standardOutput = out
         p.standardError = err
-        // a licence agreement would be shown on the terminal: answer it by agreeing, as Finder does
+        // A licence agreement would be shown on the terminal. Only an interactive open answers
+        // it; with no answer the pipe closes and the attach is cancelled instead.
         let input = Pipe()
         p.standardInput = input
         try p.run()
-        input.fileHandleForWriting.write("Y\n".data(using: .utf8)!)
+        if answerLicence { input.fileHandleForWriting.write("Y\n".data(using: .utf8)!) }
         try? input.fileHandleForWriting.close()
         let data = out.fileHandleForReading.readDataToEndOfFile()
         let errText = String(data: err.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""

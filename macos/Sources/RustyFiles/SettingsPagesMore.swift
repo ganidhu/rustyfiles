@@ -352,6 +352,12 @@ enum Shortcuts {
 @MainActor
 final class ShortcutRecorder: NSView {
     private(set) var combo: Shortcuts.Combo?
+    /// The hardware key for a keyboard shortcut, when one was pressed (a mouse or swipe shortcut has none).
+    private(set) var keyCode: Int?
+    /// A global hotkey cannot be a mouse button or swipe.
+    var acceptsPointing = true
+    /// A global hotkey for a printable key needs Command, Option or Control: Shift alone is ordinary typing.
+    var strongModifiers = false
     private let label = NSTextField(labelWithString: String(localized: "Press the keys…"))
 
     override init(frame: NSRect) {
@@ -375,29 +381,53 @@ final class ShortcutRecorder: NSView {
     override func keyDown(with event: NSEvent) { take(event) }
 
     func takePointingShortcut(_ binding: Shortcuts.Combo) {
+        guard acceptsPointing else { return }
         combo = binding
+        keyCode = nil
         label.stringValue = binding.label
+    }
+
+    static func isFunctionKey(_ chars: String) -> Bool {
+        chars.unicodeScalars.first.map { Int($0.value) >= NSF1FunctionKey && Int($0.value) <= NSF35FunctionKey } ?? false
     }
 
     private func take(_ event: NSEvent) {
         let mods = event.modifierFlags.intersection(Shortcuts.modifiers)
         guard let chars = event.charactersIgnoringModifiers?.lowercased(), !chars.isEmpty else { return }
         // a plain letter would type in every text field: one modifier at least, unless F-key
-        let isFn = chars.unicodeScalars.first.map { Int($0.value) >= NSF1FunctionKey && Int($0.value) <= NSF35FunctionKey } ?? false
+        let isFn = Self.isFunctionKey(chars)
         guard !mods.isEmpty || isFn else {
+            combo = nil
+            keyCode = nil
+            label.stringValue = String(localized: "Add ⌘, ⌥ or ⌃")
+            return
+        }
+        if strongModifiers && !isFn && mods.intersection([.command, .option, .control]).isEmpty {
+            combo = nil
+            keyCode = nil
             label.stringValue = String(localized: "Add ⌘, ⌥ or ⌃")
             return
         }
         combo = Shortcuts.Combo(key: chars, mods: mods.rawValue)
+        keyCode = Int(event.keyCode)
         label.stringValue = combo!.label
     }
 
     static func record(_ title: String) -> Shortcuts.Combo? {
+        recordDetailed(title)?.combo
+    }
+
+    /// The recorded menu combo, and its hardware key when the shortcut was a keyboard one.
+    static func recordDetailed(_ title: String, acceptsPointing: Bool = true, strongModifiers: Bool = false) -> (combo: Shortcuts.Combo, keyCode: Int?)? {
         let a = NSAlert()
         a.messageText = String(localized: "New shortcut for “\(title)”")
         let rec = ShortcutRecorder()
+        rec.acceptsPointing = acceptsPointing
+        rec.strongModifiers = strongModifiers
         a.accessoryView = rec
-        a.informativeText = String(localized: "Press a keyboard shortcut or click a mouse side button.")
+        if acceptsPointing {
+            a.informativeText = String(localized: "Press a keyboard shortcut or click a mouse side button.")
+        }
         a.addButton(withTitle: String(localized: "Save"))
         a.addButton(withTitle: String(localized: "Cancel"))
         a.window.initialFirstResponder = rec
@@ -405,8 +435,8 @@ final class ShortcutRecorder: NSView {
         defer { Shortcuts.activeRecorder = nil }
         // the buttons must not take Return / Escape while recording: they are clicked
         a.buttons.forEach { $0.keyEquivalent = "" }
-        guard a.runModal() == .alertFirstButtonReturn else { return nil }
-        return rec.combo
+        guard a.runModal() == .alertFirstButtonReturn, let combo = rec.combo else { return nil }
+        return (combo, rec.keyCode)
     }
 }
 

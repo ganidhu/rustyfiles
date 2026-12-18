@@ -36,6 +36,14 @@ enum SelfTest {
                 && SidebarSectionOrderView.moving(sidebarOrder, from: 1, before: 0).first == .pinned
                 && SidebarSectionOrderView.moving(sidebarOrder, from: 1, before: 2) == sidebarOrder,
               "a sidebar drop can move a section to either end or leave it in place")
+        let driveRows = [
+            SidebarView.Item(kind: .drive, title: "Macintosh HD", icon: "hard-drive", url: URL(fileURLWithPath: "/")),
+            SidebarView.Item(kind: .drive, title: "Mounted", icon: "hard-drive", url: URL(fileURLWithPath: "/Volumes/Mounted"), diskImage: true),
+            SidebarView.Item(kind: .drive, title: "USB", icon: "hard-drive", url: URL(fileURLWithPath: "/Volumes/USB")),
+            SidebarView.Item(kind: .drive, title: "Second", icon: "hard-drive", url: URL(fileURLWithPath: "/Volumes/Second"), diskImage: true),
+        ]
+        check(SidebarView.diskImagesLast(driveRows).map(\.title) == ["Macintosh HD", "USB", "Mounted", "Second"],
+              "mounted disk images go after the other drives and keep their order")
 
         do {
             let folder = try Folder.open(path: a.path, column: .name, ascending: true, foldersFirst: true, showHidden: false)
@@ -92,6 +100,14 @@ enum SelfTest {
                   && ItemDisplay.isPackageDirectory(named: custom, extraExtensions: ["rfselftestbundle"])
                   && !ItemDisplay.isPackageDirectory(named: custom, extraExtensions: []),
               "custom extensions supplement rather than alter the cached system result")
+
+        let dmgMount = root.appendingPathComponent("dmg-mount")
+        try? fm.createDirectory(at: dmgMount.appendingPathComponent("Demo.app"), withIntermediateDirectories: true)
+        try? fm.createSymbolicLink(at: dmgMount.appendingPathComponent("Applications"), withDestinationURL: URL(fileURLWithPath: "/Applications"))
+        try? fm.createSymbolicLink(at: dmgMount.appendingPathComponent("Linked.app"), withDestinationURL: dmgMount.appendingPathComponent("Demo.app"))
+        try? "notes".write(to: dmgMount.appendingPathComponent("Notes.txt"), atomically: true, encoding: .utf8)
+        check((try? DmgInstallOps.apps(in: dmgMount))?.map(\.lastPathComponent) == ["Demo.app"],
+              "a mounted image lists only its visible app bundles")
 
         let tileItem = TileItem()
         tileItem.tile.hoverPoint = NSPoint(x: 10, y: 10)
