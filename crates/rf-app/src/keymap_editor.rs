@@ -15,7 +15,7 @@ impl Global for KeyCapture {}
 const MODIFIER_KEYS: [&str; 6] = ["control", "shift", "alt", "platform", "function", ""];
 
 /// GPUI keystroke string (`ctrl-shift-k`) from a keystroke, or `None` for a modifier-only press.
-fn keys_of(k: &Keystroke) -> Option<String> {
+pub(crate) fn keys_of(k: &Keystroke) -> Option<String> {
     if MODIFIER_KEYS.contains(&k.key.as_str()) {
         return None;
     }

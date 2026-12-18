@@ -4335,6 +4335,12 @@ impl Workspace {
         if !focused || renaming || !folder {
             return;
         }
+        // a custom command's own keys are more specific than Total Commander's default use of them
+        if crate::keymap_editor::keys_of(key).is_some_and(|keys| {
+            cx.global::<crate::settings::Settings>().toolbar_commands.iter().any(|command| command.keys.trim() == keys)
+        }) {
+            return;
+        }
         cx.stop_propagation();
         match k {
             TcKey::Copy | TcKey::Move if dual && cx.global::<crate::settings::Settings>().tc_confirm_ops => {
