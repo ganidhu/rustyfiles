@@ -487,12 +487,31 @@ final class DownloadsDmgInstaller {
             FerryNotifications.shared.askDmgInstall(candidate: candidate, id: id)
             return
         }
+        DmgInstallLog.shared.add(.asked, dmg: candidate.url)
+        showAlert(candidate)
+    }
+
+    /// Clicking the notification body opens rustyfiles. It is not a Cancel answer, so the same
+    /// question is shown in the app instead of being lost.
+    func reopen(_ id: UUID, path: String? = nil, size: Int64? = nil, modified: TimeInterval? = nil) {
+        guard AppSettings.installDMGsFromDownloads else { return }
+        FerryNotifications.shared.withdraw(id)
+        var candidate = pending.removeValue(forKey: id)
+        if candidate == nil, let path, let size {
+            candidate = Candidate(
+                url: URL(fileURLWithPath: path), size: size,
+                modified: modified.flatMap { $0 == 0 ? nil : Date(timeIntervalSince1970: $0) })
+        }
+        guard let candidate else { return }
+        showAlert(candidate)
+    }
+
+    private func showAlert(_ candidate: Candidate) {
         guard !alertShowing else {
             if !alertQueue.contains(candidate) { alertQueue.append(candidate) }
             return
         }
         alertShowing = true
-        DmgInstallLog.shared.add(.asked, dmg: candidate.url)
 
         // Notifications are off or unavailable: ask in a sheet/alert instead, never install silently.
         let alert = NSAlert()

@@ -114,8 +114,10 @@ final class FerryNotifications: NSObject, @preconcurrency UNUserNotificationCent
             let modified = (info["dmgModified"] as? NSNumber)?.doubleValue
             switch response.actionIdentifier {
             case ID.yes: DownloadsDmgInstaller.shared.answer(id, approved: true, path: path, size: size, modified: modified)
-            case ID.no, UNNotificationDismissActionIdentifier, UNNotificationDefaultActionIdentifier:
+            case ID.no, UNNotificationDismissActionIdentifier:
                 DownloadsDmgInstaller.shared.answer(id, approved: false, path: path, size: size, modified: modified)
+            case UNNotificationDefaultActionIdentifier:
+                DownloadsDmgInstaller.shared.reopen(id, path: path, size: size, modified: modified)
             default: break
             }
         } else if let raw = info["question"] as? String, let id = UUID(uuidString: raw) {
