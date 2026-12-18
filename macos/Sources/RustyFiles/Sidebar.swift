@@ -555,6 +555,8 @@ final class SidebarListView: HoverView {
     }
 
     override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        // Rows can have moved since the last drag update, so choose the target at the drop point.
+        _ = dragOperation(sender)
         defer {
             dropIndex = nil
             fileDrag = false
