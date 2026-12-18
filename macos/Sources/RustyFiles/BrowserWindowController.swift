@@ -777,6 +777,16 @@ final class BrowserWindowController: NSWindowController, NSWindowDelegate, NSMen
         root.needsLayout = true
     }
 
+    /// Whether any tab or split pane is already showing this folder. The Finder handoff
+    /// rollback uses it to decide whether the handoff really happened.
+    func hasOpenFolder(path: String) -> Bool {
+        let target = URL(fileURLWithPath: path).standardizedFileURL.path
+        func matches(_ url: URL) -> Bool {
+            url.isFileURL && url.standardizedFileURL.path == target
+        }
+        return tabs.contains { matches($0.url) || $0.right.map { matches($0.url) } == true }
+    }
+
     /// This window for `RustyFiles --state` (StateAPI): its tabs, each one's folder and selection.
     func scriptState() -> [String: Any] {
         func pane(_ t: BrowserTab) -> (path: Any, kind: String, selection: [String]) {

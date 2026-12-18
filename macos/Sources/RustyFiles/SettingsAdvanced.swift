@@ -170,6 +170,7 @@ extension AppSettings {
         set {
             store(newValue, "finderDockIntercept")
             FinderDockWatchAgent.sync()
+            FinderDockHandoff.apply()
         }
     }
 
@@ -243,6 +244,7 @@ enum SettingsFile {
             for (k, v) in dict where !k.hasPrefix("NS") { UserDefaults.standard.set(v, forKey: k) }
             AppSettings.apply()
             FinderDockWatchAgent.sync()
+            FinderDockHandoff.apply()
             Metrics.fontsChanged()
             NSApp.mainMenu = MainMenu.make()
             NotificationCenter.default.post(name: .rfSettingsChanged, object: nil, userInfo: ["key": "import"])
