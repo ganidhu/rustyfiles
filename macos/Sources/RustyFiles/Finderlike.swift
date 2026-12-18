@@ -172,10 +172,12 @@ enum GlobalHotKey {
         return true
     }
 
-    /// Registers the chosen shortcut (again, after a change).
-    static func apply() {
+    /// Registers the chosen shortcut (again, after a change). The result is noErr when there is
+    /// no shortcut, or when it registered.
+    @discardableResult
+    static func apply() -> OSStatus {
         unregister()
-        guard let c = choice(for: AppSettings.globalHotKey) else { return }
+        guard let c = choice(for: AppSettings.globalHotKey) else { return noErr }
         if handler == nil {
             var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
             InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
@@ -186,6 +188,7 @@ enum GlobalHotKey {
         let id = EventHotKeyID(signature: OSType(0x5246_484B), id: 1)  // "RFHK"
         let status = RegisterEventHotKey(UInt32(c.key), UInt32(c.mods), id, GetApplicationEventTarget(), 0, &ref)
         if status != noErr { Log.write("global shortcut \(c.title) not registered (\(status)): another app may have it") }
+        return status
     }
 
     /// Like Win+E: a new window at Home, in front.
@@ -235,8 +238,13 @@ extension AppSettings {
     static var globalHotKey: String {
         get { UserDefaults.standard.string(forKey: "globalHotKey") ?? "ctrl-opt-cmd-f" }
         set {
+            let old = globalHotKey
             UserDefaults.standard.set(newValue, forKey: "globalHotKey")
-            GlobalHotKey.apply()
+            if GlobalHotKey.apply() != noErr {
+                // A combination the system will not take must not leave both shortcuts dead.
+                UserDefaults.standard.set(old, forKey: "globalHotKey")
+                GlobalHotKey.apply()
+            }
             NotificationCenter.default.post(name: .rfSettingsChanged, object: nil, userInfo: ["key": "globalHotKey"])
         }
     }
