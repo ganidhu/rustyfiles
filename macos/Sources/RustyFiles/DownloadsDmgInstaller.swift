@@ -169,21 +169,30 @@ enum DmgInstallOps {
         }.sorted { $0.lastPathComponent.localizedCaseInsensitiveCompare($1.lastPathComponent) == .orderedAscending }
     }
 
-    /// Copies through a hidden sibling first: quitting halfway leaves that temporary item,
-    /// never a partial app at the real Applications name. Leftovers are removed next time.
+    /// Copies through a hidden staging folder first: quitting halfway leaves that folder, never
+    /// a partial app at the real Applications name. Its marker identifies leftovers as ours.
     private static func copyApp(_ src: URL, to dest: URL) throws {
         let fm = FileManager.default
+        let markerName = ".rustyfiles-dmg-installer"
+        let markerText = "rustyfiles-dmg-installer\n"
         if let items = try? fm.contentsOfDirectory(atPath: applications.path) {
             for name in items where name.hasPrefix(".rustyfiles-install-") {
-                try? fm.removeItem(at: applications.appendingPathComponent(name))
+                let folder = applications.appendingPathComponent(name, isDirectory: true)
+                let marker = folder.appendingPathComponent(markerName)
+                guard let data = try? Data(contentsOf: marker), String(data: data, encoding: .utf8) == markerText else { continue }
+                try? fm.removeItem(at: folder)
             }
         }
-        let temporary = applications.appendingPathComponent(".rustyfiles-install-\(UUID().uuidString)")
+        let staging = applications.appendingPathComponent(".rustyfiles-install-\(UUID().uuidString)", isDirectory: true)
+        let temporary = staging.appendingPathComponent("app")
         do {
+            try fm.createDirectory(at: staging, withIntermediateDirectories: false)
+            try Data(markerText.utf8).write(to: staging.appendingPathComponent(markerName))
             try fm.copyItem(at: src, to: temporary)
             try fm.moveItem(at: temporary, to: dest)
+            try? fm.removeItem(at: staging)
         } catch {
-            try? fm.removeItem(at: temporary)
+            try? fm.removeItem(at: staging)
             throw Failure(message: String(localized: "Copy failed") + ": " + error.localizedDescription)
         }
     }
