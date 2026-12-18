@@ -5311,10 +5311,143 @@ fn shortcut_grid(p: &Palette, entries: Vec<(&'static str, &'static str, String)>
     grid
 }
 
+/// The custom commands' rows in the shortcut editor. A command's own keys are kept with it (`QuickCommand::keys`), so the
+/// same command can start from the toolbar, the menu, or the keyboard.
+fn custom_command_grid(
+    p: &Palette,
+    commands: &[crate::quick_commands::QuickCommand],
+    entries: &[(&'static str, &'static str, String)],
+    capturing: Option<&str>,
+    cx: &App,
+) -> Div {
+    // The effective key of every built-in command (its user's override when there is one) and of every custom command. A
+    // clash is only drawn on the custom rows: built-ins may share keys across contexts, as `keymap_editor::conflicts` says.
+    let mut owners: Vec<(String, String, String)> = Vec::new();
+    for (label, keys, action) in entries {
+        let (keys, recorded) = match crate::keymap_editor::custom_keys(action, cx) {
+            Some(k) if !crate::keymap_editor::is_cleared(&k) => (k, true),
+            Some(_) => continue,
+            None if keys.is_empty() => continue,
+            None => ((*keys).to_string(), false),
+        };
+        let form = if recorded { crate::keymap_editor::comparison_recorded(&keys) } else { crate::keymap_editor::comparison_shown(&keys) };
+        owners.push((form, crate::i18n::t(label).to_string(), format!("action:{action}")));
+    }
+    for (i, command) in commands.iter().enumerate() {
+        if !command.keys.trim().is_empty() {
+            owners.push((crate::keymap_editor::comparison_recorded(command.keys.trim()), command.name().to_string(), format!("command:{i}")));
+        }
+    }
+
+    let mut grid = div().px_4().py_3().flex().flex_wrap().gap_x_6().gap_y_0p5();
+    if commands.is_empty() {
+        return grid.child(div().h(px(32.)).flex().items_center().text_sm().text_color(p.text_secondary).child(crate::i18n::tx("No custom commands yet.", "No custom commands yet.")));
+    }
+    for (i, command) in commands.iter().enumerate() {
+        let capture = crate::quick_commands::capture_action(i);
+        let waiting = capturing == Some(capture.as_str());
+        let keys = command.keys.trim();
+        let shown: SharedString = if waiting {
+            t!("Tuşlara basın…").into()
+        } else if keys.is_empty() {
+            "—".into()
+        } else {
+            crate::keymap_editor::pretty(keys).into()
+        };
+        let id = format!("command:{i}");
+        let clash = (!keys.is_empty() && !waiting).then(|| {
+            let form = crate::keymap_editor::comparison_recorded(keys);
+            owners.iter().find(|(other_form, _, other_id)| other_form == &form && other_id != &id).map(|(_, label, _)| {
+                format!("{} {}", t!("Aynı kısayol:"), label)
+            })
+        }).flatten();
+        let name = command.name().to_string();
+        let target = if command.arguments.trim().is_empty() {
+            command.program.clone()
+        } else {
+            format!("{} {}", command.program, command.arguments)
+        };
+        note_setting(&name, Some(&target));
+        let capture_click = capture.clone();
+        let remove_command = command.clone();
+        let keys_control = h_flex()
+            .id(("qkb-keys", i))
+            .gap_1()
+            .items_center()
+            .child(
+                div()
+                    .px_2()
+                    .py_0p5()
+                    .rounded(px(4.))
+                    .border_1()
+                    .border_color(if clash.is_some() { p.danger } else { p.border })
+                    .text_xs()
+                    .text_color(if clash.is_some() {
+                        p.danger
+                    } else if waiting || !keys.is_empty() {
+                        p.accent
+                    } else {
+                        p.text_secondary
+                    })
+                    .child(shown),
+            )
+            .when_some(clash.filter(|_| !waiting), |d, tip| {
+                d.tooltip(move |w, cx| gpui_kit::component::tooltip::Tooltip::new(tip.clone()).build(w, cx))
+            });
+        let row = h_flex()
+            .id(("qkb", i))
+            .w(px(380.))
+            .min_h(px(40.))
+            .px_2()
+            .rounded(theme::RADIUS_SM)
+            .items_center()
+            .text_sm()
+            .child(
+                h_flex()
+                    .id(("qkb-capture", i))
+                    .flex_1()
+                    .min_w_0()
+                    .gap_3()
+                    .items_center()
+                    .cursor_pointer()
+                    .rounded(theme::RADIUS_SM)
+                    .hover(|s| s.bg(p.pressed))
+                    .when(waiting, |d| d.bg(p.selection))
+                    .on_click(move |_, window, cx| {
+                        crate::keymap_editor::start(capture_click.clone(), cx);
+                        window.refresh();
+                    })
+                    .child(
+                        v_flex()
+                            .flex_1()
+                            .min_w_0()
+                            .child(div().overflow_hidden().text_ellipsis().whitespace_nowrap().child(name.clone()))
+                            .child(div().text_xs().text_color(p.text_tertiary).overflow_hidden().text_ellipsis().whitespace_nowrap().child(target)),
+                    )
+                    .child(keys_control),
+            )
+            .child(icon_button(("qkb-edit", i), p, L::Pencil, crate::i18n::tx("Düzenle", "Edit"), move |window, cx| {
+                crate::quick_commands::edit(Some(i), window, cx);
+            }))
+            .child(icon_button(("qkb-remove", i), p, L::Trash, crate::i18n::tx("Kaldır", "Remove"), move |window, cx| {
+                settings::update(cx, |s| {
+                    if s.toolbar_commands.get(i) == Some(&remove_command) {
+                        s.toolbar_commands.remove(i);
+                    }
+                });
+                crate::actions::rebind(cx);
+                window.refresh();
+            }));
+        grid = grid.child(found_mark(&name, p, row));
+    }
+    grid
+}
+
 fn actions(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     let capturing = crate::keymap_editor::capturing(cx);
     let entries = crate::command_palette::shortcut_entries();
-    let grid = shortcut_grid(p, entries, capturing.as_deref(), &|a| crate::keymap_editor::custom_keys(a, cx));
+    let grid = shortcut_grid(p, entries.clone(), capturing.as_deref(), &|a| crate::keymap_editor::custom_keys(a, cx));
+    let custom_grid = custom_command_grid(p, &s.toolbar_commands, &entries, capturing.as_deref(), cx);
     vec![
         card(
             p,
@@ -5333,6 +5466,22 @@ fn actions(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
             ))
             .child(div().h(px(1.)).bg(p.divider))
             .child(grid)
+            .into_any_element(),
+        shell(p)
+            .child(card_body(
+                p,
+                L::SquareTerminal,
+                crate::i18n::tx("Custom command shortcuts", "Custom command shortcuts").into(),
+                Some(crate::i18n::tx(
+                    "Add a command that opens any program, file, folder, drive, or address, then click its row and press its keys.",
+                    "Add a command that opens any program, file, folder, drive, or address, then click its row and press its keys.",
+                ).into()),
+                Some(button("add-quick-command-shortcut", p, crate::i18n::tx("Komut ekle", "Add command"), |window, cx| {
+                    crate::quick_commands::edit_for_shortcut(window, cx);
+                })),
+            ))
+            .child(div().h(px(1.)).bg(p.divider))
+            .child(custom_grid)
             .into_any_element(),
     ]
 }
