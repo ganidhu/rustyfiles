@@ -138,8 +138,9 @@ enum GlobalHotKey {
     }
 
     static func choice(for id: String) -> Choice? {
-        if id == customID, let b = AppSettings.globalHotKeyCustom {
-            return Choice(id: id, title: b.title, key: b.keyCode, mods: b.modifiers)
+        if id == customID, let b = AppSettings.globalHotKeyCustom,
+            let key = UInt32(exactly: b.keyCode), let mods = UInt32(exactly: b.modifiers) {
+            return Choice(id: id, title: b.title, key: Int(key), mods: Int(mods))
         }
         return choices.first { $0.id == id }
     }
