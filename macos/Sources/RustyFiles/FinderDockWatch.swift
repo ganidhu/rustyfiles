@@ -33,6 +33,8 @@ enum FinderDockWatch {
         private var retryPending = false
         private var launchInFlight = false
         private var pendingOpenURLs: [URL] = []
+        private var forwardingInFlight = false
+        private var forwardAgain = false
 
         @objc func didActivate(_ note: Notification) {
             // A bootout failure or a manual --finder-watch run must not keep intercepting
@@ -106,41 +108,54 @@ enum FinderDockWatch {
 
         /// Closes Finder's windows and forwards their target folders. Finder automation needs the
         /// user's macOS consent; without it this best-effort experiment just leaves the windows alone.
+        /// NSAppleScript is main-thread only. That is safe here: this process is the headless
+        /// watcher, so waiting for Finder cannot freeze the regular app's interface.
         private func forwardFinderWindows() {
-            DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-                let source = """
-                tell application "Finder"
-                    set folderPaths to {}
-                    repeat with finderWindow in windows
-                        try
-                            set folderPath to POSIX path of (target of finderWindow as alias)
-                            close finderWindow
-                            copy folderPath to end of folderPaths
-                        end try
-                    end repeat
-                    return folderPaths
-                end tell
-                """
-                var error: NSDictionary?
-                guard let script = NSAppleScript(source: source) else { return }
-                let result = script.executeAndReturnError(&error)
-                if let error {
-                    Log.write("Finder watch: Finder windows not forwarded: \(error)")
-                    return
-                }
-                var urls: [URL] = []
-                guard result.numberOfItems > 0 else { return }
-                for index in 1...result.numberOfItems {
-                    if let path = result.atIndex(index)?.stringValue {
-                        urls.append(URL(fileURLWithPath: path))
+            // Executing a script lets the main run loop reenter; do not nest another copy,
+            // but run once more afterward for a window that appeared during the first script.
+            guard !forwardingInFlight else {
+                forwardAgain = true
+                return
+            }
+            forwardingInFlight = true
+            defer {
+                forwardingInFlight = false
+                if forwardAgain {
+                    forwardAgain = false
+                    DispatchQueue.main.async { [weak self] in
+                        MainActor.assumeIsolated { self?.forwardFinderWindows() }
                     }
                 }
-                let forwarded = urls
-                guard !forwarded.isEmpty else { return }
-                DispatchQueue.main.async { [weak self, forwarded] in
-                    MainActor.assumeIsolated { self?.activateRustyFiles(urls: forwarded) }
+            }
+            let source = """
+            tell application "Finder"
+                set folderPaths to {}
+                repeat with finderWindow in windows
+                    try
+                        set folderPath to POSIX path of (target of finderWindow as alias)
+                        close finderWindow
+                        copy folderPath to end of folderPaths
+                    end try
+                end repeat
+                return folderPaths
+            end tell
+            """
+            var error: NSDictionary?
+            guard let script = NSAppleScript(source: source) else { return }
+            let result = script.executeAndReturnError(&error)
+            if let error {
+                Log.write("Finder watch: Finder windows not forwarded: \(error)")
+                return
+            }
+            var urls: [URL] = []
+            guard result.numberOfItems > 0 else { return }
+            for index in 1...result.numberOfItems {
+                if let path = result.atIndex(index)?.stringValue {
+                    urls.append(URL(fileURLWithPath: path))
                 }
             }
+            guard !urls.isEmpty else { return }
+            activateRustyFiles(urls: urls)
         }
     }
 }
