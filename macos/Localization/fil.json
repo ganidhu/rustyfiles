@@ -1109,5 +1109,22 @@
 "Status": "Katayuan",
 "Online-only": "Online lang",
 "Available on this device": "Available sa device na ito",
-"Show Original": "Ipakita ang Orihinal"
+"Show Original": "Ipakita ang Orihinal",
+"Install disk images from Downloads": "I-install ang mga disk image mula sa Downloads",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Experimental: pinapanood ang folder ng Downloads para sa mga bagong disk image. I-install lang ang bawat isa pagkatapos mong aprubahan: imo-mount ng rustyfiles ang image, kopyahin ang app sa loob sa Applications, i-unmount ang image at ilipat ang DMG sa Trash.",
+"Disk image installs": "Mga install ng disk image",
+"Nothing installed yet.": "Wala pang na-install.",
+"Install “%@”?": "I-install ang “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "May bagong disk image sa Downloads. Aprubahan upang kopyahin ang app sa loob sa Applications, i-unmount ang image at ilipat ang DMG sa Trash.",
+"Asked": "Tinanong",
+"Not approved": "Hindi inaprubahan",
+"Installed": "Na-install",
+"Failed": "Nabigo",
+"The disk image has no app to install.": "Walang app na mai-install sa disk image.",
+"The disk image has more than one app: %@": "May higit sa isang app ang disk image: %@",
+"Mount failed": "Nabigong i-mount",
+"Copy failed": "Nabigong kopyahin",
+"Unmount failed": "Nabigong i-unmount",
+"Trash failed": "Nabigong ilipat sa Trash",
+"The disk image changed before it could be installed.": "Nagbago ang disk image bago pa ito mai-install."
 }

@@ -1109,5 +1109,22 @@
 "Status": "状态",
 "Online-only": "仅联机",
 "Available on this device": "在此设备上可用",
-"Show Original": "显示原身"
+"Show Original": "显示原身",
+"Install disk images from Downloads": "从下载文件夹安装磁盘映像",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "实验性功能：监视下载文件夹中的新磁盘映像。只有在你批准后才会安装：rustyfiles 会挂载映像，将里面的应用复制到 Applications，卸载映像，并把 DMG 移到废纸篓。",
+"Disk image installs": "磁盘映像安装记录",
+"Nothing installed yet.": "尚未安装任何内容。",
+"Install “%@”?": "要安装“%@”吗？",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "下载文件夹中有新的磁盘映像。批准后将把里面的应用复制到 Applications，卸载映像，并把 DMG 移到废纸篓。",
+"Asked": "已询问",
+"Not approved": "未批准",
+"Installed": "已安装",
+"Failed": "失败",
+"The disk image has no app to install.": "磁盘映像中没有可安装的应用。",
+"The disk image has more than one app: %@": "磁盘映像中有多个应用：%@",
+"Mount failed": "挂载失败",
+"Copy failed": "复制失败",
+"Unmount failed": "卸载失败",
+"Trash failed": "移到废纸篓失败",
+"The disk image changed before it could be installed.": "磁盘映像在安装前发生了更改。"
 }

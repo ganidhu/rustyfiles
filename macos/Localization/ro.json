@@ -1109,5 +1109,22 @@
 "Status": "Stare",
 "Online-only": "Doar online",
 "Available on this device": "Disponibil pe acest dispozitiv",
-"Show Original": "Afișează originalul"
+"Show Original": "Afișează originalul",
+"Install disk images from Downloads": "Instalează imagini de disc din Descărcări",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Experimental: urmărește folderul Descărcări pentru imagini de disc noi. Fiecare se instalează doar după ce aprobi: rustyfiles montează imaginea, copiază aplicația din interior în Applications, demontează imaginea și mută DMG-ul în Coșul de gunoi.",
+"Disk image installs": "Instalări de imagini de disc",
+"Nothing installed yet.": "Încă nu s-a instalat nimic.",
+"Install “%@”?": "Instalezi “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Există o imagine de disc nouă în Descărcări. Aprobă pentru a copia aplicația din interior în Applications, a demonta imaginea și a muta DMG-ul în Coșul de gunoi.",
+"Asked": "Întrebat",
+"Not approved": "Neaprobat",
+"Installed": "Instalat",
+"Failed": "Eșuat",
+"The disk image has no app to install.": "Imaginea de disc nu conține nicio aplicație de instalat.",
+"The disk image has more than one app: %@": "Imaginea de disc conține mai multe aplicații: %@",
+"Mount failed": "Montarea a eșuat",
+"Copy failed": "Copierea a eșuat",
+"Unmount failed": "Demontarea a eșuat",
+"Trash failed": "Mutarea în Coșul de gunoi a eșuat",
+"The disk image changed before it could be installed.": "Imaginea de disc s-a modificat înainte de a putea fi instalată."
 }

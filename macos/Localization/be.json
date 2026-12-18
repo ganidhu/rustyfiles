@@ -1109,5 +1109,22 @@
 "Status": "Статус",
 "Online-only": "Толькі ў сетцы",
 "Available on this device": "Даступна на гэтай прыладзе",
-"Show Original": "Паказаць арыгінал"
+"Show Original": "Паказаць арыгінал",
+"Install disk images from Downloads": "Усталяваць вобразы дыскаў з Загрузак",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Эксперыментальна: сачыць за папкай Загрузкі на новыя вобразы дыскаў. Кожны ўсталёўваецца толькі пасля вашага дазволу: rustyfiles мантуе вобраз, капіюе праграму ўнутры ў Applications, адмантоўвае вобраз і перамяшчае DMG у Сметніцу.",
+"Disk image installs": "Усталяванні вобразаў дыскаў",
+"Nothing installed yet.": "Пакуль нічога не ўсталявана.",
+"Install “%@”?": "Усталяваць “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "У Загрузках з'явіўся новы вобраз дыска. Дазвольце, каб скапіяваць праграму ўнутры ў Applications, адмантаваць вобраз і перамясціць DMG у Сметніцу.",
+"Asked": "Спытана",
+"Not approved": "Не дазволена",
+"Installed": "Усталявана",
+"Failed": "Памылка",
+"The disk image has no app to install.": "У вобразе дыска няма праграмы для ўсталявання.",
+"The disk image has more than one app: %@": "У вобразе дыска больш за адну праграму: %@",
+"Mount failed": "Не ўдалося манціраваць",
+"Copy failed": "Не ўдалося скапіяваць",
+"Unmount failed": "Не ўдалося адманціраваць",
+"Trash failed": "Не ўдалося перамясціць у Сметніцу",
+"The disk image changed before it could be installed.": "Вобраз дыска змяніўся, перш чым яго ўдалося ўсталяваць."
 }

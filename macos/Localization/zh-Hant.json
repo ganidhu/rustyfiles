@@ -1109,5 +1109,22 @@
 "Status": "狀態",
 "Online-only": "僅限線上",
 "Available on this device": "在此裝置上可用",
-"Show Original": "顯示原始項目"
+"Show Original": "顯示原始項目",
+"Install disk images from Downloads": "從下載項目安裝磁碟映像檔",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "實驗性：監視下載項目檔案夾中的新磁碟映像檔。只有在你同意後才會安裝：rustyfiles 會裝載映像檔，將裡面的 App 複製到 Applications，卸載映像檔，並把 DMG 移到垃圾桶。",
+"Disk image installs": "磁碟映像檔安裝記錄",
+"Nothing installed yet.": "尚未安裝任何項目。",
+"Install “%@”?": "要安裝「%@」嗎？",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "下載項目中有新的磁碟映像檔。同意後會將裡面的 App 複製到 Applications，卸載映像檔，並把 DMG 移到垃圾桶。",
+"Asked": "已詢問",
+"Not approved": "未同意",
+"Installed": "已安裝",
+"Failed": "失敗",
+"The disk image has no app to install.": "磁碟映像檔中沒有可安裝的 App。",
+"The disk image has more than one app: %@": "磁碟映像檔中有多個 App：%@",
+"Mount failed": "裝載失敗",
+"Copy failed": "複製失敗",
+"Unmount failed": "卸載失敗",
+"Trash failed": "移到垃圾桶失敗",
+"The disk image changed before it could be installed.": "磁碟映像檔在安裝前已變更。"
 }

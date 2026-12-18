@@ -136,8 +136,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         NSApp.mainMenu = MainMenu.make()
         DefaultFileManager.listenForReveal()
-        // Settings › File organizer: automatic rules watch their folders
-        if ProcessInfo.processInfo.environment["RF_NOFERRY"] == nil { Organizer.watch() }
+        // Development copies (RF_NOFERRY) leave the real folders and applications alone.
+        if ProcessInfo.processInfo.environment["RF_NOFERRY"] == nil {
+            Organizer.watch()
+            DownloadsDmgInstaller.shared.startIfEnabled()
+        }
         if controllers.isEmpty {
             // RF_START (development): a folder to open, or a file to open its folder with it selected
             let env = ProcessInfo.processInfo.environment["RF_START"]

@@ -1109,5 +1109,22 @@
 "Status": "სტატუსი",
 "Online-only": "მხოლოდ ონლაინ",
 "Available on this device": "ხელმისაწვდომია ამ მოწყობილობაზე",
-"Show Original": "ორიგინალის ჩვენება"
+"Show Original": "ორიგინალის ჩვენება",
+"Install disk images from Downloads": "დისკის გამოსახულებების დაყენება Downloads-დან",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "ექსპერიმენტული: აკვირდება Downloads საქაღალდეს ახალი დისკის გამოსახულებებისთვის. თითოეული დამონტაჟდება მხოლოდ თქვენი დადასტურების შემდეგ: rustyfiles ამაგრებს გამოსახულებას, აკოპირებს მასში არსებულ აპს Applications-ში, ხსნის გამოსახულებას და გადააქვს DMG ნაგავში.",
+"Disk image installs": "დისკის გამოსახულებების დაყენებები",
+"Nothing installed yet.": "ჯერ არაფერი დაყენებულა.",
+"Install “%@”?": "დაყენდეს “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Downloads-ში ახალი დისკის გამოსახულებაა. დაადასტურეთ, რომ მასში არსებული აპი დაკოპირდეს Applications-ში, გამოსახულება მოიხსნას და DMG ნაგავში გადავიდეს.",
+"Asked": "იკითხა",
+"Not approved": "არ დადასტურდა",
+"Installed": "დაყენებულია",
+"Failed": "წარუმატებელი",
+"The disk image has no app to install.": "დისკის გამოსახულებაში არ არის აპი დასაყენებლად.",
+"The disk image has more than one app: %@": "დისკის გამოსახულებაში ერთზე მეტი აპია: %@",
+"Mount failed": "მიმაგრება ვერ მოხერხდა",
+"Copy failed": "კოპირება ვერ მოხერხდა",
+"Unmount failed": "მოხსნა ვერ მოხერხდა",
+"Trash failed": "ნაგავში გადატანა ვერ მოხერხდა",
+"The disk image changed before it could be installed.": "დისკის გამოსახულება შეიცვალა, სანამ მისი დაყენება მოხერხდებოდა."
 }

@@ -1109,5 +1109,22 @@
 "Status": "स्थिति",
 "Online-only": "केवल ऑनलाइन",
 "Available on this device": "इस डिवाइस पर उपलब्ध",
-"Show Original": "मूल दिखाएँ"
+"Show Original": "मूल दिखाएँ",
+"Install disk images from Downloads": "Downloads से डिस्क इमेज इंस्टॉल करें",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "प्रयोगात्मक: नई डिस्क इमेज के लिए Downloads फ़ोल्डर पर नज़र रखता है। हर इमेज आपकी मंज़ूरी के बाद ही इंस्टॉल होती है: rustyfiles इमेज को माउंट करता है, उसके अंदर की ऐप को Applications में कॉपी करता है, इमेज को अनमाउंट करता है और DMG को ट्रैश में भेजता है।",
+"Disk image installs": "डिस्क इमेज इंस्टॉल",
+"Nothing installed yet.": "अभी तक कुछ इंस्टॉल नहीं हुआ।",
+"Install “%@”?": "“%@” इंस्टॉल करें?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Downloads में एक नई डिस्क इमेज है। उसके अंदर की ऐप को Applications में कॉपी करने, इमेज को अनमाउंट करने और DMG को ट्रैश में भेजने के लिए मंज़ूरी दें।",
+"Asked": "पूछा गया",
+"Not approved": "मंज़ूरी नहीं दी गई",
+"Installed": "इंस्टॉल हुआ",
+"Failed": "विफल",
+"The disk image has no app to install.": "डिस्क इमेज में इंस्टॉल करने के लिए कोई ऐप नहीं है।",
+"The disk image has more than one app: %@": "डिस्क इमेज में एक से ज़्यादा ऐप हैं: %@",
+"Mount failed": "माउंट विफल",
+"Copy failed": "कॉपी विफल",
+"Unmount failed": "अनमाउंट विफल",
+"Trash failed": "ट्रैश में भेजना विफल",
+"The disk image changed before it could be installed.": "डिस्क इमेज इंस्टॉल होने से पहले बदल गई।"
 }

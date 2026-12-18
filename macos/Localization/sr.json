@@ -1109,5 +1109,22 @@
 "Status": "Стање",
 "Online-only": "Само на мрежи",
 "Available on this device": "Доступно на овом уређају",
-"Show Original": "Прикажи оригинал"
+"Show Original": "Прикажи оригинал",
+"Install disk images from Downloads": "Инсталирај слике диска из Преузимања",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Експериментално: надзире фасциклу Преузимања за нове слике диска. Свака се инсталира само након твоје потврде: rustyfiles монтира слику, копира апликацију унутра у Applications, демонтира слику и премешта DMG у Смеће.",
+"Disk image installs": "Инсталације слика диска",
+"Nothing installed yet.": "Још ништа није инсталирано.",
+"Install “%@”?": "Инсталирати „%@“?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "У Преузимањима је нова слика диска. Потврди за копирање апликације унутра у Applications, демонтирање слике и премештање DMG-а у Смеће.",
+"Asked": "Питано",
+"Not approved": "Није одобрено",
+"Installed": "Инсталирано",
+"Failed": "Неуспешно",
+"The disk image has no app to install.": "Слика диска нема апликацију за инсталацију.",
+"The disk image has more than one app: %@": "Слика диска садржи више од једне апликације: %@",
+"Mount failed": "Монтирање није успело",
+"Copy failed": "Копирање није успело",
+"Unmount failed": "Демонтирање није успело",
+"Trash failed": "Премештање у Смеће није успело",
+"The disk image changed before it could be installed.": "Слика диска се променила пре него што је могла да се инсталира."
 }

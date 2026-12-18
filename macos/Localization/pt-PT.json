@@ -1109,5 +1109,22 @@
 "Status": "Estado",
 "Online-only": "Apenas online",
 "Available on this device": "Disponível neste dispositivo",
-"Show Original": "Mostrar original"
+"Show Original": "Mostrar original",
+"Install disk images from Downloads": "Instalar imagens de disco de Downloads",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Experimental: vigia a pasta Downloads para novas imagens de disco. Cada uma só é instalada depois de aprovar: o rustyfiles monta a imagem, copia a app lá dentro para Applications, desmonta a imagem e move o DMG para o Lixo.",
+"Disk image installs": "Instalações de imagens de disco",
+"Nothing installed yet.": "Ainda não foi instalado nada.",
+"Install “%@”?": "Instalar “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Há uma nova imagem de disco em Downloads. Aprove para copiar a app lá dentro para Applications, desmontar a imagem e mover o DMG para o Lixo.",
+"Asked": "Perguntado",
+"Not approved": "Não aprovado",
+"Installed": "Instalado",
+"Failed": "Falhou",
+"The disk image has no app to install.": "A imagem de disco não tem nenhuma app para instalar.",
+"The disk image has more than one app: %@": "A imagem de disco tem mais do que uma app: %@",
+"Mount failed": "Falha ao montar",
+"Copy failed": "Falha ao copiar",
+"Unmount failed": "Falha ao desmontar",
+"Trash failed": "Falha ao mover para o Lixo",
+"The disk image changed before it could be installed.": "A imagem de disco foi alterada antes que pudesse ser instalada."
 }

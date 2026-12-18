@@ -1109,5 +1109,22 @@
 "Status": "Statuss",
 "Online-only": "Tikai tiešsaistē",
 "Available on this device": "Pieejams šajā ierīcē",
-"Show Original": "Rādīt oriģinālu"
+"Show Original": "Rādīt oriģinālu",
+"Install disk images from Downloads": "Instalēt diska attēlus no Lejupielādes",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Eksperimentāli: uzrauga Lejupielādes mapi jauniem diska attēliem. Katrs tiek instalēts tikai pēc jūsu apstiprinājuma: rustyfiles pievieno attēlu, kopē tajā esošo lietotni uz Applications, atvieno attēlu un pārvieto DMG uz Misikasti.",
+"Disk image installs": "Diska attēlu instalācijas",
+"Nothing installed yet.": "Vēl nekas nav instalēts.",
+"Install “%@”?": "Instalēt “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Lejupielādēs ir jauns diska attēls. Apstipriniet, lai lietotne tiktu kopēta uz Applications, attēls atvienots un DMG pārvietots uz Misikasti.",
+"Asked": "Jautāts",
+"Not approved": "Nav apstiprināts",
+"Installed": "Instalēts",
+"Failed": "Neizdevās",
+"The disk image has no app to install.": "Diska attēlā nav lietotnes, ko instalēt.",
+"The disk image has more than one app: %@": "Diska attēlā ir vairāk nekā viena lietotne: %@",
+"Mount failed": "Neizdevās pievienot",
+"Copy failed": "Neizdevās kopēt",
+"Unmount failed": "Neizdevās atvienot",
+"Trash failed": "Neizdevās pārvietot uz Misikasti",
+"The disk image changed before it could be installed.": "Diska attēls mainījās, pirms to varēja instalēt."
 }

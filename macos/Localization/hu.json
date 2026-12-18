@@ -1109,5 +1109,22 @@
 "Status": "Állapot",
 "Online-only": "Csak online",
 "Available on this device": "Elérhető ezen az eszközön",
-"Show Original": "Eredeti megjelenítése"
+"Show Original": "Eredeti megjelenítése",
+"Install disk images from Downloads": "Lemezképek telepítése a Letöltések mappából",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Kísérleti: figyeli a Letöltések mappát új lemezképek után. Mindegyik csak a jóváhagyásod után települ: a rustyfiles csatolja a képet, átmásolja a benne lévő appot az Applications mappába, leválasztja a képet és a DMG-t a Kukába helyezi.",
+"Disk image installs": "Lemezkép-telepítések",
+"Nothing installed yet.": "Még semmi sem települt.",
+"Install “%@”?": "Telepíted ezt: “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Új lemezkép érkezett a Letöltések mappába. Hagyd jóvá, hogy a benne lévő app az Applications mappába másolódjon, a kép leválasztódjon és a DMG a Kukába kerüljön.",
+"Asked": "Rákérdezve",
+"Not approved": "Nincs jóváhagyva",
+"Installed": "Telepítve",
+"Failed": "Sikertelen",
+"The disk image has no app to install.": "A lemezkép nem tartalmaz telepíthető appot.",
+"The disk image has more than one app: %@": "A lemezkép több appot tartalmaz: %@",
+"Mount failed": "A csatolás sikertelen",
+"Copy failed": "A másolás sikertelen",
+"Unmount failed": "A leválasztás sikertelen",
+"Trash failed": "A Kukába helyezés sikertelen",
+"The disk image changed before it could be installed.": "A lemezkép megváltozott, mielőtt telepíthető lett volna."
 }

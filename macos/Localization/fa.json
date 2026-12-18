@@ -1109,5 +1109,22 @@
 "Status": "وضعیت",
 "Online-only": "فقط آنلاین",
 "Available on this device": "در دسترس در این دستگاه",
-"Show Original": "نمایش اصل"
+"Show Original": "نمایش اصل",
+"Install disk images from Downloads": "نصب تصاویر دیسک از دانلودها",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "آزمایشی: پوشه دانلودها را برای تصاویر دیسک جدید بررسی می‌کند. هر تصویر فقط پس از تأیید شما نصب می‌شود: rustyfiles تصویر را سوار می‌کند، برنامه داخل آن را به Applications کپی می‌کند، تصویر را از سوار بودن خارج می‌کند و DMG را به سطل زباله منتقل می‌کند.",
+"Disk image installs": "نصب‌های تصویر دیسک",
+"Nothing installed yet.": "هنوز چیزی نصب نشده است.",
+"Install “%@”?": "نصب “%@”؟",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "یک تصویر دیسک جدید در دانلودها است. تأیید کنید تا برنامه داخل آن به Applications کپی شود، تصویر خارج شود و DMG به سطل زباله منتقل شود.",
+"Asked": "پرسیده شد",
+"Not approved": "تأیید نشد",
+"Installed": "نصب شد",
+"Failed": "ناموفق",
+"The disk image has no app to install.": "تصویر دیسک هیچ برنامه‌ای برای نصب ندارد.",
+"The disk image has more than one app: %@": "تصویر دیسک بیش از یک برنامه دارد: %@",
+"Mount failed": "سوار کردن ناموفق بود",
+"Copy failed": "کپی کردن ناموفق بود",
+"Unmount failed": "خارج کردن ناموفق بود",
+"Trash failed": "انتقال به سطل زباله ناموفق بود",
+"The disk image changed before it could be installed.": "تصویر دیسک پیش از آن‌که بتوان آن را نصب کرد تغییر کرد."
 }

@@ -1109,5 +1109,22 @@
 "Status": "Status",
 "Online-only": "Dalam talian sahaja",
 "Available on this device": "Tersedia pada peranti ini",
-"Show Original": "Tunjukkan Asal"
+"Show Original": "Tunjukkan Asal",
+"Install disk images from Downloads": "Pasang imej cakera daripada Downloads",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Eksperimen: memantau folder Downloads untuk imej cakera baharu. Setiap satu dipasang hanya selepas anda meluluskan: rustyfiles melekapkan imej, menyalin app di dalamnya ke Applications, menyahlekap imej dan memindahkan DMG ke Tong Sampah.",
+"Disk image installs": "Pemasangan imej cakera",
+"Nothing installed yet.": "Belum ada apa-apa dipasang.",
+"Install “%@”?": "Pasang “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Ada imej cakera baharu dalam Downloads. Luluskan untuk menyalin app di dalamnya ke Applications, menyahlekap imej dan memindahkan DMG ke Tong Sampah.",
+"Asked": "Ditanya",
+"Not approved": "Tidak diluluskan",
+"Installed": "Dipasang",
+"Failed": "Gagal",
+"The disk image has no app to install.": "Imej cakera tiada app untuk dipasang.",
+"The disk image has more than one app: %@": "Imej cakera mempunyai lebih daripada satu app: %@",
+"Mount failed": "Gagal melekap",
+"Copy failed": "Gagal menyalin",
+"Unmount failed": "Gagal menyahlekap",
+"Trash failed": "Gagal memindahkan ke Tong Sampah",
+"The disk image changed before it could be installed.": "Imej cakera berubah sebelum ia dapat dipasang."
 }

@@ -1109,5 +1109,22 @@
 "Status": "Status",
 "Online-only": "Bare på nett",
 "Available on this device": "Tilgjengelig på denne enheten",
-"Show Original": "Vis original"
+"Show Original": "Vis original",
+"Install disk images from Downloads": "Installer diskbilder fra Nedlastinger",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Eksperimentelt: overvåker Nedlastinger-mappen for nye diskbilder. Hvert enkelt installeres bare etter at du godkjenner det: rustyfiles monterer bildet, kopierer appen inni til Applications, avmonterer bildet og flytter DMG-en til Papirkurven.",
+"Disk image installs": "Installasjoner av diskbilder",
+"Nothing installed yet.": "Ingenting er installert ennå.",
+"Install “%@”?": "Installere “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Det er et nytt diskbilde i Nedlastinger. Godkjenn for å kopiere appen inni til Applications, avmontere bildet og flytte DMG-en til Papirkurven.",
+"Asked": "Spurt",
+"Not approved": "Ikke godkjent",
+"Installed": "Installert",
+"Failed": "Mislyktes",
+"The disk image has no app to install.": "Diskbildet har ingen app å installere.",
+"The disk image has more than one app: %@": "Diskbildet har mer enn én app: %@",
+"Mount failed": "Montering mislyktes",
+"Copy failed": "Kopiering mislyktes",
+"Unmount failed": "Avmontering mislyktes",
+"Trash failed": "Flytting til Papirkurven mislyktes",
+"The disk image changed before it could be installed.": "Diskbildet endret seg før det kunne installeres."
 }

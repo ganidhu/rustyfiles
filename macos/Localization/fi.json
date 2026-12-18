@@ -1109,5 +1109,22 @@
 "Status": "Tila",
 "Online-only": "Vain verkossa",
 "Available on this device": "Saatavilla tällä laitteella",
-"Show Original": "Näytä alkuperäinen"
+"Show Original": "Näytä alkuperäinen",
+"Install disk images from Downloads": "Asenna levykuvat Latauksista",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Kokeellinen: tarkkailee Lataukset-kansiota uusien levykuvien varalta. Jokainen asennetaan vasta hyväksyntäsi jälkeen: rustyfiles liittää kuvan, kopioi sen sisällä olevan sovelluksen Applications-kansioon, irrottaa kuvan ja siirtää DMG:n Roskakoriin.",
+"Disk image installs": "Levykuvien asennukset",
+"Nothing installed yet.": "Mitään ei ole vielä asennettu.",
+"Install “%@”?": "Asennetaanko “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Latauksissa on uusi levykuva. Hyväksy, niin sovellus kopioidaan Applications-kansioon, kuva irrotetaan ja DMG siirretään Roskakoriin.",
+"Asked": "Kysytty",
+"Not approved": "Ei hyväksytty",
+"Installed": "Asennettu",
+"Failed": "Epäonnistui",
+"The disk image has no app to install.": "Levykuvassa ei ole asennettavaa sovellusta.",
+"The disk image has more than one app: %@": "Levykuvassa on useampi kuin yksi sovellus: %@",
+"Mount failed": "Liittäminen epäonnistui",
+"Copy failed": "Kopiointi epäonnistui",
+"Unmount failed": "Irrottaminen epäonnistui",
+"Trash failed": "Siirto Roskakoriin epäonnistui",
+"The disk image changed before it could be installed.": "Levykuva muuttui ennen kuin se voitiin asentaa."
 }

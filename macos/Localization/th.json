@@ -1109,5 +1109,22 @@
 "Status": "สถานะ",
 "Online-only": "ออนไลน์เท่านั้น",
 "Available on this device": "พร้อมใช้งานบนอุปกรณ์นี้",
-"Show Original": "แสดงต้นฉบับ"
+"Show Original": "แสดงต้นฉบับ",
+"Install disk images from Downloads": "ติดตั้งไฟล์อิมเมจดิสก์จาก Downloads",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "ทดลอง: เฝ้าดูโฟลเดอร์ Downloads เพื่อหาไฟล์อิมเมจดิสก์ใหม่ แต่ละไฟล์จะติดตั้งเฉพาะหลังจากคุณอนุมัติ: rustyfiles จะเมานต์อิมเมจ คัดลอกแอปภายในไปยัง Applications ยกเลิกการเมานต์อิมเมจ และย้าย DMG ไปยังถังขยะ",
+"Disk image installs": "การติดตั้งอิมเมจดิสก์",
+"Nothing installed yet.": "ยังไม่ได้ติดตั้งอะไร",
+"Install “%@”?": "ติดตั้ง “%@” หรือไม่?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "มีอิมเมจดิสก์ใหม่ใน Downloads อนุมัติเพื่อคัดลอกแอปภายในไปยัง Applications ยกเลิกการเมานต์อิมเมจ และย้าย DMG ไปยังถังขยะ",
+"Asked": "ถามแล้ว",
+"Not approved": "ไม่อนุมัติ",
+"Installed": "ติดตั้งแล้ว",
+"Failed": "ล้มเหลว",
+"The disk image has no app to install.": "อิมเมจดิสก์ไม่มีแอปให้ติดตั้ง",
+"The disk image has more than one app: %@": "อิมเมจดิสก์มีแอปมากกว่าหนึ่ง: %@",
+"Mount failed": "เมานต์ล้มเหลว",
+"Copy failed": "คัดลอกล้มเหลว",
+"Unmount failed": "ยกเลิกการเมานต์ล้มเหลว",
+"Trash failed": "ย้ายไปถังขยะล้มเหลว",
+"The disk image changed before it could be installed.": "อิมเมจดิสก์เปลี่ยนแปลงก่อนที่จะสามารถติดตั้งได้"
 }

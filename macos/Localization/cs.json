@@ -1109,5 +1109,22 @@
 "Status": "Stav",
 "Online-only": "Pouze online",
 "Available on this device": "K dispozici v tomto zařízení",
-"Show Original": "Zobrazit originál"
+"Show Original": "Zobrazit originál",
+"Install disk images from Downloads": "Instalovat obrazy disků ze složky Stažené",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Experimentální: sleduje složku Stažené a hledá nové obrazy disků. Každý se nainstaluje jen po vašem schválení: rustyfiles připojí obraz, zkopíruje aplikaci uvnitř do Applications, odpojí obraz a přesune DMG do Koše.",
+"Disk image installs": "Instalace obrazů disků",
+"Nothing installed yet.": "Zatím nebylo nic nainstalováno.",
+"Install “%@”?": "Nainstalovat “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Ve složce Stažené je nový obraz disku. Schvalte zkopírování aplikace uvnitř do Applications, odpojení obrazu a přesunutí DMG do Koše.",
+"Asked": "Dotázáno",
+"Not approved": "Neschváleno",
+"Installed": "Nainstalováno",
+"Failed": "Selhalo",
+"The disk image has no app to install.": "Obraz disku neobsahuje žádnou aplikaci k instalaci.",
+"The disk image has more than one app: %@": "Obraz disku obsahuje více než jednu aplikaci: %@",
+"Mount failed": "Připojení selhalo",
+"Copy failed": "Kopírování selhalo",
+"Unmount failed": "Odpojení selhalo",
+"Trash failed": "Přesun do Koše selhal",
+"The disk image changed before it could be installed.": "Obraz disku se změnil, než mohl být nainstalován."
 }

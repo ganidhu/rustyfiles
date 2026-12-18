@@ -1109,5 +1109,22 @@
 "Status": "Stav",
 "Online-only": "Iba online",
 "Available on this device": "Dostupné v tomto zariadení",
-"Show Original": "Zobraziť originál"
+"Show Original": "Zobraziť originál",
+"Install disk images from Downloads": "Inštalovať obrazy diskov zo priečinka Stiahnuté",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Experimentálne: sleduje priečinok Stiahnuté a hľadá nové obrazy diskov. Každý sa nainštaluje až po vašom schválení: rustyfiles pripojí obraz, skopíruje aplikáciu vnútri do Applications, odpojí obraz a presunie DMG do Koša.",
+"Disk image installs": "Inštalácie obrazov diskov",
+"Nothing installed yet.": "Zatiaľ sa nič nenainštalovalo.",
+"Install “%@”?": "Nainštalovať „%@“?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "V priečinku Stiahnuté je nový obraz disku. Schváľte skopírovanie aplikácie vnútri do Applications, odpojenie obrazu a presunutie DMG do Koša.",
+"Asked": "Opýtané",
+"Not approved": "Neschválené",
+"Installed": "Nainštalované",
+"Failed": "Zlyhalo",
+"The disk image has no app to install.": "Obraz disku neobsahuje žiadnu aplikáciu na inštaláciu.",
+"The disk image has more than one app: %@": "Obraz disku obsahuje viac ako jednu aplikáciu: %@",
+"Mount failed": "Pripojenie zlyhalo",
+"Copy failed": "Kopírovanie zlyhalo",
+"Unmount failed": "Odpojenie zlyhalo",
+"Trash failed": "Presun do Koša zlyhal",
+"The disk image changed before it could be installed.": "Obraz disku sa zmenil, než sa mohol nainštalovať."
 }

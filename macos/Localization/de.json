@@ -1109,5 +1109,22 @@
 "Status": "Status",
 "Online-only": "Nur online",
 "Available on this device": "Auf diesem Gerät verfügbar",
-"Show Original": "Original zeigen"
+"Show Original": "Original zeigen",
+"Install disk images from Downloads": "Disk-Images aus Downloads installieren",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Experimentell: überwacht den Ordner Downloads auf neue Disk-Images. Jedes wird erst nach deiner Zustimmung installiert: rustyfiles hängt das Image ein, kopiert die App darin nach Applications, hängt es aus und verschiebt die DMG in den Papierkorb.",
+"Disk image installs": "Disk-Image-Installationen",
+"Nothing installed yet.": "Noch nichts installiert.",
+"Install “%@”?": "“%@” installieren?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "In Downloads liegt ein neues Disk-Image. Stimme zu, um die App darin nach Applications zu kopieren, das Image auszuhängen und die DMG in den Papierkorb zu verschieben.",
+"Asked": "Gefragt",
+"Not approved": "Nicht zugestimmt",
+"Installed": "Installiert",
+"Failed": "Fehlgeschlagen",
+"The disk image has no app to install.": "Das Disk-Image enthält keine App zum Installieren.",
+"The disk image has more than one app: %@": "Das Disk-Image enthält mehr als eine App: %@",
+"Mount failed": "Einbinden fehlgeschlagen",
+"Copy failed": "Kopieren fehlgeschlagen",
+"Unmount failed": "Aushängen fehlgeschlagen",
+"Trash failed": "Verschieben in den Papierkorb fehlgeschlagen",
+"The disk image changed before it could be installed.": "Das Disk-Image wurde geändert, bevor es installiert werden konnte."
 }

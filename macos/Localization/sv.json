@@ -1109,5 +1109,22 @@
 "Status": "Status",
 "Online-only": "Endast online",
 "Available on this device": "Tillgänglig på den här enheten",
-"Show Original": "Visa original"
+"Show Original": "Visa original",
+"Install disk images from Downloads": "Installera skivavbildningar från Hämtade filer",
+"Experimental: watches the Downloads folder for new disk images. Each one is installed only after you approve it: rustyfiles mounts the image, copies the app inside to Applications, unmounts it and moves the DMG to the Trash.": "Experimentellt: övervakar mappen Hämtade filer efter nya skivavbildningar. Varje avbildning installeras först efter att du godkänner den: rustyfiles monterar avbildningen, kopierar appen inuti till Applications, avmonterar avbildningen och flyttar DMG-filen till Papperskorgen.",
+"Disk image installs": "Installationer av skivavbildningar",
+"Nothing installed yet.": "Ingenting är installerat ännu.",
+"Install “%@”?": "Installera “%@”?",
+"A new disk image is in Downloads. Approve to copy the app inside to Applications, unmount the image and move the DMG to the Trash.": "Det finns en ny skivavbildning i Hämtade filer. Godkänn för att kopiera appen inuti till Applications, avmontera avbildningen och flytta DMG-filen till Papperskorgen.",
+"Asked": "Frågat",
+"Not approved": "Inte godkänt",
+"Installed": "Installerat",
+"Failed": "Misslyckades",
+"The disk image has no app to install.": "Skivavbildningen innehåller ingen app att installera.",
+"The disk image has more than one app: %@": "Skivavbildningen innehåller mer än en app: %@",
+"Mount failed": "Montering misslyckades",
+"Copy failed": "Kopiering misslyckades",
+"Unmount failed": "Avmontering misslyckades",
+"Trash failed": "Flytt till Papperskorgen misslyckades",
+"The disk image changed before it could be installed.": "Skivavbildningen ändrades innan den kunde installeras."
 }
