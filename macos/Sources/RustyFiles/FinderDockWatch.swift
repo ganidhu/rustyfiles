@@ -5,6 +5,7 @@ enum FinderDockOpenState {
     case open
     case closed
     case pending
+    case unknown
 }
 
 /// Settings › Advanced › "Intercept Finder activations (experimental)": the per-user
@@ -141,18 +142,21 @@ enum FinderDockWatch {
                     let started = Date()
                     let deadline = started.addingTimeInterval(seconds)
                     // Polling covers the event's delivery too: the regular copy may need a
-                    // moment before the handed-off folder appears in one of its windows.
-                    while state == .pending {
+                    // moment before the handed-off folder appears in one of its windows. A
+                    // tab whose listing is still in progress is not a failed handoff, even
+                    // when it is slow, so pending answers are not rolled back.
+                    while state == .pending || state == .unknown {
                         state = FinderDockHandoff.askOpen(url)
                         // A missing tab in the first moment can mean the open event is still
                         // crossing to the regular copy, not that it failed.
                         if state == .closed, Date().timeIntervalSince(started) < 1 { state = .pending }
-                        guard state == .pending, Date() < deadline else { break }
-                        Thread.sleep(forTimeInterval: min(1, deadline.timeIntervalSinceNow))
+                        if state == .unknown, Date() >= deadline { break }
+                        guard state == .pending || state == .unknown else { break }
+                        Thread.sleep(forTimeInterval: state == .unknown ? min(1, deadline.timeIntervalSinceNow) : 1)
                     }
                     DispatchQueue.main.async { [weak self] in
                         MainActor.assumeIsolated {
-                            guard let self, state != .open else { return }
+                            guard let self, state == .closed || state == .unknown else { return }
                             self.restoreInFinder(url)
                         }
                     }
@@ -315,25 +319,26 @@ enum FinderDockHandoff {
     }
 
     /// The watcher's question, asked on its handoff queue rather than the interface thread.
-    /// An unreachable or slow answer is pending, not proof that the handoff failed.
+    /// An unreachable or slow answer is unknown, not proof that the handoff failed.
     nonisolated static func askOpen(_ url: URL) -> FinderDockOpenState {
-        guard var a = StateAPI.unixAddress(socketPath) else { return .pending }
+        guard var a = StateAPI.unixAddress(socketPath) else { return .unknown }
         let fd = socket(AF_UNIX, SOCK_STREAM, 0)
-        guard fd >= 0 else { return .pending }
+        guard fd >= 0 else { return .unknown }
         defer { close(fd) }
         var tv = timeval(tv_sec: 1, tv_usec: 0)
         setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))
         var on: Int32 = 1
         setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &on, socklen_t(MemoryLayout<Int32>.size))
         let connected = withUnsafePointer(to: &a) { $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { connect(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) } }
-        guard connected == 0 else { return .pending }
+        guard connected == 0 else { return .unknown }
         let question = Array((Data(url.standardizedFileURL.path.utf8).base64EncodedString() + "\n").utf8)
-        guard writeAll(fd, bytes: question) else { return .pending }
+        guard writeAll(fd, bytes: question) else { return .unknown }
         var answer: UInt8 = 0
-        guard read(fd, &answer, 1) == 1 else { return .pending }
+        guard read(fd, &answer, 1) == 1 else { return .unknown }
         if answer == 49 { return .open }
         if answer == 48 { return .closed }
-        return .pending
+        if answer == 50 { return .pending }
+        return .unknown
     }
 
     @MainActor private static func openState(path: String) -> FinderDockOpenState {
