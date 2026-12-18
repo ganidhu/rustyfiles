@@ -208,11 +208,15 @@ enum MountWatcher {
     static func start() {
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didMountNotification, object: nil, queue: .main) { note in
             guard let url = note.userInfo?[NSWorkspace.volumeURLUserInfoKey] as? URL else { return }
-            MainActor.assumeIsolated { mounted(url) }
+            MainActor.assumeIsolated {
+                SidebarView.resetDiskImages()
+                mounted(url)
+            }
         }
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didUnmountNotification, object: nil, queue: .main) { note in
             guard let url = note.userInfo?[NSWorkspace.volumeURLUserInfoKey] as? URL else { return }
             MainActor.assumeIsolated {
+                SidebarView.resetDiskImages()
                 for controller in AppDelegate.shared.controllers { controller.volumeDidUnmount(url) }
             }
         }

@@ -40,14 +40,14 @@ final class SidebarView: FlippedView {
 
     /// Whether the volume comes from a mounted disk image (.dmg, .sparseimage, ...), as Disk
     /// Arbitration reports it. A partitioned image's volume can be a slice, so its whole
-    /// disk is asked too.
-    nonisolated static func isDiskImage(_ url: URL) -> Bool {
+    /// disk is asked too. Nil means Disk Arbitration did not answer, not a definite no.
+    nonisolated static func isDiskImage(_ url: URL) -> Bool? {
         guard let session = DASessionCreate(kCFAllocatorDefault),
             let disk = DADiskCreateFromVolumePath(kCFAllocatorDefault, session, url as CFURL)
-        else { return false }
+        else { return nil }
 
-        func isImage(_ disk: DADisk) -> Bool {
-            guard let info = DADiskCopyDescription(disk) as? [NSString: Any] else { return false }
+        func isImage(_ disk: DADisk) -> Bool? {
+            guard let info = DADiskCopyDescription(disk) as? [NSString: Any] else { return nil }
             if (info[kDADiskDescriptionDeviceModelKey] as? String) == "Disk Image" { return true }
             if (info[kDADiskDescriptionDeviceProtocolKey] as? String) == "Disk Image" { return true }
             let paths = [
@@ -56,12 +56,14 @@ final class SidebarView: FlippedView {
             ].compactMap { $0 }.joined(separator: "/")
             return paths.contains("IOHDIXController") || paths.contains("AppleDiskImagesController")
         }
-        if isImage(disk) { return true }
-        guard let bsdName = DADiskGetBSDName(disk).map({ String(cString: $0) }), bsdName.hasPrefix("disk") else { return false }
+        let direct = isImage(disk)
+        if direct == true { return true }
+        guard let bsdName = DADiskGetBSDName(disk).map({ String(cString: $0) }), bsdName.hasPrefix("disk") else { return nil }
         let number = bsdName.dropFirst(4).prefix { $0.isNumber }
-        guard !number.isEmpty else { return false }
+        guard !number.isEmpty else { return nil }
         let whole = "disk" + String(number)
-        guard whole != bsdName, let backing = DADiskCreateFromBSDName(kCFAllocatorDefault, session, whole) else { return false }
+        if whole == bsdName { return direct }
+        guard let backing = DADiskCreateFromBSDName(kCFAllocatorDefault, session, whole) else { return nil }
         return isImage(backing)
     }
 
@@ -74,7 +76,7 @@ final class SidebarView: FlippedView {
     /// Disk Arbitration can wait on the system, so its answer is collected in the background.
     /// A missing answer is only unknown for that first pass; the row is reordered when it arrives.
     private static func cachedDiskImage(_ url: URL) -> Bool {
-        let key = url.standardizedFileURL.path
+        let key = url.path
         if let answer = diskImageAnswers[key] { return answer }
         guard !diskImagePending.contains(key) else { return false }
         diskImagePending.insert(key)
@@ -85,15 +87,18 @@ final class SidebarView: FlippedView {
                 MainActor.assumeIsolated {
                     guard generation == diskImageGeneration else { return }
                     diskImagePending.remove(key)
+                    guard let answer else { return }
                     diskImageAnswers[key] = answer
-                    NotificationCenter.default.post(name: diskImagesChanged, object: nil)
+                    if answer {
+                        NotificationCenter.default.post(name: diskImagesChanged, object: nil, userInfo: ["path": key])
+                    }
                 }
             }
         }
         return false
     }
 
-    private static func resetDiskImages() {
+    static func resetDiskImages() {
         diskImageGeneration += 1
         diskImageAnswers.removeAll()
         diskImagePending.removeAll()
@@ -264,7 +269,24 @@ final class SidebarView: FlippedView {
 
     @objc private func pinsChanged() { reload() }
 
-    @objc private func diskImagesUpdated() { reload() }
+    @objc private func diskImagesUpdated(_ note: Notification) {
+        guard let path = note.userInfo?["path"] as? String else { return }
+        var rows = list.items
+        var found = false
+        for i in rows.indices where rows[i].kind == .drive && rows[i].url?.path == path {
+            rows[i].diskImage = true
+            found = true
+        }
+        guard found else { return }
+        let drives = SidebarView.diskImagesLast(rows.filter { $0.kind == .drive })
+        var drive = 0
+        for i in rows.indices where rows[i].kind == .drive {
+            rows[i] = drives[drive]
+            drive += 1
+        }
+        list.items = rows
+        needsLayout = true
+    }
 
     /// A pinned folder's icon: the known folders have their own (on macOS icons), as in Finder.
     static func placeIcon(_ url: URL) -> String {
