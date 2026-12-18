@@ -41,7 +41,7 @@ final class SidebarView: FlippedView {
     /// Whether the volume comes from a mounted disk image (.dmg, .sparseimage, ...), as Disk
     /// Arbitration reports it. A partitioned image's volume can be a slice, so its whole
     /// disk is asked too.
-    static func isDiskImage(_ url: URL) -> Bool {
+    nonisolated static func isDiskImage(_ url: URL) -> Bool {
         guard let session = DASessionCreate(kCFAllocatorDefault),
             let disk = DADiskCreateFromVolumePath(kCFAllocatorDefault, session, url as CFURL)
         else { return false }
@@ -63,6 +63,40 @@ final class SidebarView: FlippedView {
         let whole = "disk" + String(number)
         guard whole != bsdName, let backing = DADiskCreateFromBSDName(kCFAllocatorDefault, session, whole) else { return false }
         return isImage(backing)
+    }
+
+    private static let diskImagesChanged = Notification.Name("rfSidebarDiskImagesChanged")
+    private static let diskImageQueue = DispatchQueue(label: "rustyfiles.sidebar-disk-images", attributes: .concurrent)
+    private static var diskImageAnswers: [String: Bool] = [:]
+    private static var diskImagePending: Set<String> = []
+    private static var diskImageGeneration = 0
+
+    /// Disk Arbitration can wait on the system, so its answer is collected in the background.
+    /// A missing answer is only unknown for that first pass; the row is reordered when it arrives.
+    private static func cachedDiskImage(_ url: URL) -> Bool {
+        let key = url.standardizedFileURL.path
+        if let answer = diskImageAnswers[key] { return answer }
+        guard !diskImagePending.contains(key) else { return false }
+        diskImagePending.insert(key)
+        let generation = diskImageGeneration
+        diskImageQueue.async {
+            let answer = isDiskImage(url)
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    guard generation == diskImageGeneration else { return }
+                    diskImagePending.remove(key)
+                    diskImageAnswers[key] = answer
+                    NotificationCenter.default.post(name: diskImagesChanged, object: nil)
+                }
+            }
+        }
+        return false
+    }
+
+    private static func resetDiskImages() {
+        diskImageGeneration += 1
+        diskImageAnswers.removeAll()
+        diskImagePending.removeAll()
     }
 
     /// Ordinary drives first and mounted disk images at the bottom; each group keeps its order.
@@ -211,7 +245,8 @@ final class SidebarView: FlippedView {
             center.addObserver(self, selector: #selector(volumesChanged), name: name, object: nil)
         }
         NotificationCenter.default.addObserver(self, selector: #selector(refreshEjectIndicators), name: Self.ejectStateChanged, object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(volumesChanged), name: .rfPinsChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(pinsChanged), name: .rfPinsChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(diskImagesUpdated), name: Self.diskImagesChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged(_:)), name: .rfSettingsChanged, object: nil)
     }
 
@@ -222,7 +257,14 @@ final class SidebarView: FlippedView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError() }
 
-    @objc private func volumesChanged() { reload() }
+    @objc private func volumesChanged() {
+        Self.resetDiskImages()
+        reload()
+    }
+
+    @objc private func pinsChanged() { reload() }
+
+    @objc private func diskImagesUpdated() { reload() }
 
     /// A pinned folder's icon: the known folders have their own (on macOS icons), as in Finder.
     static func placeIcon(_ url: URL) -> String {
@@ -285,7 +327,7 @@ final class SidebarView: FlippedView {
                                 item.space = "\(formatSize(bytes: UInt64(used))) / \(formatSize(bytes: UInt64(total)))"
                             }
                             item.ejectable = Self.isEjectable(v)
-                            item.diskImage = Self.isDiskImage(v)
+                            item.diskImage = Self.cachedDiskImage(v)
                             return item
                         }
                         return Self.diskImagesLast(drives)
