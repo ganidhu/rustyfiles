@@ -39,8 +39,8 @@ final class SidebarView: FlippedView {
     }
 
     /// Whether the volume comes from a mounted disk image (.dmg, .sparseimage, ...), as Disk
-    /// Arbitration reports it. An APFS image's volume can be a synthesized disk, so its whole
-    /// backing disk is asked too.
+    /// Arbitration reports it. A partitioned image's volume can be a slice, so its whole
+    /// disk is asked too.
     static func isDiskImage(_ url: URL) -> Bool {
         guard let session = DASessionCreate(kCFAllocatorDefault),
             let disk = DADiskCreateFromVolumePath(kCFAllocatorDefault, session, url as CFURL)
@@ -48,7 +48,13 @@ final class SidebarView: FlippedView {
 
         func isImage(_ disk: DADisk) -> Bool {
             guard let info = DADiskCopyDescription(disk) as? [NSString: Any] else { return false }
-            return (info[kDADiskDescriptionDeviceModelKey] as? String) == "Disk Image"
+            if (info[kDADiskDescriptionDeviceModelKey] as? String) == "Disk Image" { return true }
+            if (info[kDADiskDescriptionDeviceProtocolKey] as? String) == "Disk Image" { return true }
+            let paths = [
+                info[kDADiskDescriptionDevicePathKey] as? String,
+                info[kDADiskDescriptionMediaPathKey] as? String,
+            ].compactMap { $0 }.joined(separator: "/")
+            return paths.contains("IOHDIXController") || paths.contains("AppleDiskImagesController")
         }
         if isImage(disk) { return true }
         guard let bsdName = DADiskGetBSDName(disk).map({ String(cString: $0) }), bsdName.hasPrefix("disk") else { return false }
