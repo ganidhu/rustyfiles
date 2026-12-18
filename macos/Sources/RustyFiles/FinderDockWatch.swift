@@ -309,7 +309,7 @@ enum FinderDockHandoff {
                 switch state {
                 case .open: reply = [49, 10]
                 case .closed: reply = [48, 10]
-                case .pending: reply = [50, 10]
+                case .pending, .unknown: reply = [50, 10]
                 }
                 _ = writeAll(c, bytes: reply)
                 close(c)
