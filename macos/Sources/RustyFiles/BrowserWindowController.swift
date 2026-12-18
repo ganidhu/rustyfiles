@@ -785,9 +785,10 @@ final class BrowserWindowController: NSWindowController, NSWindowDelegate, NSMen
         var loaded = false
         var failed = false
         func visit(_ tab: BrowserTab) {
-            guard tab.url.isFileURL, tab.url.standardizedFileURL.path == target else { return }
+            // A restored background tab with no listing yet is a placeholder, not an open folder.
+            guard tab.loadID > 0, tab.url.isFileURL, tab.url.standardizedFileURL.path == target else { return }
             present = true
-            loaded = loaded || tab.folder != nil || tab.loadID == 0
+            loaded = loaded || tab.folder != nil
             failed = failed || tab.error != nil
         }
         for tab in tabs {
