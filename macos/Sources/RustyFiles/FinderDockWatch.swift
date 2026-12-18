@@ -48,20 +48,23 @@ enum FinderDockWatch {
             nextAllowed = now + 0.5
             _ = app.hide()
             activateRustyFiles()
-            forwardFinderWindows()
-            guard !retryPending else { return }
-            retryPending = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
-                MainActor.assumeIsolated {
-                    guard let self else { return }
-                    self.retryPending = false
-                    guard let front = NSWorkspace.shared.frontmostApplication,
-                        front.bundleIdentifier == FinderDockWatch.finderBundleID
-                    else { return }
-                    if AppSettings.finderFlashReduction { _ = front.hide() }
-                    self.activateRustyFiles()
+            if !retryPending {
+                retryPending = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
+                    MainActor.assumeIsolated {
+                        guard let self else { return }
+                        self.retryPending = false
+                        guard let front = NSWorkspace.shared.frontmostApplication,
+                            front.bundleIdentifier == FinderDockWatch.finderBundleID
+                        else { return }
+                        if AppSettings.finderFlashReduction { _ = front.hide() }
+                        self.activateRustyFiles()
+                    }
                 }
             }
+            // The timer is armed first because NSAppleScript reenters this run loop while it
+            // waits for automation consent.
+            forwardFinderWindows()
         }
 
         /// The watcher is the same app bundle: bring an existing regular instance forward,
