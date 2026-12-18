@@ -45,6 +45,7 @@ enum FinderDockWatch {
         private var forwardAgain = false
         private var restoresInFlight = 0
         private var restoreSuppressedUntil = 0.0
+        private var rollbackActivationPending = false
 
         @objc func didActivate(_ note: Notification) {
             // A bootout failure or a manual --finder-watch run must not keep intercepting
@@ -54,9 +55,18 @@ enum FinderDockWatch {
                 app.bundleIdentifier == FinderDockWatch.finderBundleID
             else { return }
             let now = ProcessInfo.processInfo.systemUptime
-            // Reopening a failed handoff activates Finder too; that activation is the rollback,
-            // not a new request to intercept it.
-            guard restoresInFlight == 0, now >= restoreSuppressedUntil else { return }
+            // Reopening a failed handoff activates Finder too. Ignore that one activation,
+            // then intercept normally again instead of suppressing everything that follows.
+            if now < restoreSuppressedUntil {
+                if rollbackActivationPending {
+                    rollbackActivationPending = false
+                    return
+                }
+                if restoresInFlight > 0 { return }
+            } else {
+                restoresInFlight = 0
+                rollbackActivationPending = false
+            }
             guard now >= nextAllowed else { return }
             nextAllowed = now + 0.5
             _ = app.hide()
@@ -168,6 +178,9 @@ enum FinderDockWatch {
             let now = ProcessInfo.processInfo.systemUptime
             restoresInFlight += 1
             restoreSuppressedUntil = max(restoreSuppressedUntil, now + 5)
+            if NSWorkspace.shared.frontmostApplication?.bundleIdentifier != FinderDockWatch.finderBundleID {
+                rollbackActivationPending = true
+            }
             let finder = URL(fileURLWithPath: "/System/Library/CoreServices/Finder.app", isDirectory: true)
             let config = NSWorkspace.OpenConfiguration()
             config.activates = true
