@@ -1109,5 +1109,7 @@
 "Status": "وضعیت",
 "Online-only": "فقط آنلاین",
 "Available on this device": "در دسترس در این دستگاه",
-"Show Original": "نمایش اصل"
+"Show Original": "نمایش اصل",
+"Drives' capacity bars": "نوارهای ظرفیت درایوها",
+"The thin bar under each drive's name that shows how full it is": "نوار باریک زیر نام هر درایو که نشان می‌دهد چقدر پر است"
 }

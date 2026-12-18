@@ -1109,5 +1109,7 @@
 "Status": "状态",
 "Online-only": "仅联机",
 "Available on this device": "在此设备上可用",
-"Show Original": "显示原身"
+"Show Original": "显示原身",
+"Drives' capacity bars": "驱动器容量条",
+"The thin bar under each drive's name that shows how full it is": "每个驱动器名称下方显示已用多少的细条"
 }

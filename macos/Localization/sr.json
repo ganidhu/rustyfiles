@@ -1109,5 +1109,7 @@
 "Status": "Стање",
 "Online-only": "Само на мрежи",
 "Available on this device": "Доступно на овом уређају",
-"Show Original": "Прикажи оригинал"
+"Show Original": "Прикажи оригинал",
+"Drives' capacity bars": "Траке попуњености диск јединица",
+"The thin bar under each drive's name that shows how full it is": "Танка трака испод назива сваке диск јединице која показује колико је пуна"
 }

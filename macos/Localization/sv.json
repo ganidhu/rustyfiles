@@ -1109,5 +1109,7 @@
 "Status": "Status",
 "Online-only": "Endast online",
 "Available on this device": "Tillgänglig på den här enheten",
-"Show Original": "Visa original"
+"Show Original": "Visa original",
+"Drives' capacity bars": "Enheternas kapacitetsstaplar",
+"The thin bar under each drive's name that shows how full it is": "Den tunna stapeln under varje enhets namn som visar hur full den är"
 }

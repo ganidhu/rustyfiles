@@ -181,7 +181,7 @@ final class SidebarView: FlippedView {
     }
 
     @objc private func settingsChanged(_ note: Notification) {
-        if ["addons", "sidebarSectionOrder", "sidebarHidden", "sidebarFolded", "sidebarTree", "tagList", "hiddenPlaces", "sidebarDriveSpace", "compactSidebar", "sidebarTextPercent"].contains(AppSettings.changedKey(note)) { reload() }
+        if ["addons", "sidebarSectionOrder", "sidebarHidden", "sidebarFolded", "sidebarTree", "tagList", "hiddenPlaces", "sidebarDriveBars", "sidebarDriveSpace", "compactSidebar", "sidebarTextPercent"].contains(AppSettings.changedKey(note)) { reload() }
     }
 
     @available(*, unavailable)
@@ -384,13 +384,20 @@ final class SidebarListView: HoverView {
         return pct == 100 ? Metrics.textSm : NSFontManager.shared.convert(Metrics.textSm, toSize: (Metrics.textSm.pointSize * CGFloat(pct) / 100).rounded())
     }
 
+    /// A drive's second line: its bar, its numbers, or both. Off, the row is like the other places.
+    private static func showsDriveDetails(_ item: SidebarView.Item) -> Bool {
+        item.used != nil && (AppSettings.sidebarDriveBars || AppSettings.sidebarDriveSpace)
+    }
+
     private func rects() -> [NSRect] {
         var y: CGFloat = 4
         return items.map { item in
             let compact = AppSettings.compactSidebar
             var h: CGFloat = item.kind == .header ? (compact ? 6 : 12) + 16 + 4 : (compact ? 24 : 32)
             // a drive's bar, and its numbers under it (Settings › Show drive space in numbers)
-            if item.used != nil { h = AppSettings.sidebarDriveSpace ? 54 : 38 }
+            if Self.showsDriveDetails(item) {
+                h = AppSettings.sidebarDriveSpace ? (AppSettings.sidebarDriveBars ? 54 : 48) : 38
+            }
             let r = NSRect(x: 8, y: y, width: bounds.width - 16, height: h)
             y += h + 2
             return r
@@ -593,15 +600,19 @@ final class SidebarListView: HoverView {
                 let hotEject = hoverPoint.map { ejectRect(i).contains($0) } ?? false
                 Draw.icon("eject", in: ejectRect(i), size: 14, color: hotEject ? p.text : p.textTertiary)
             }
-            if let used = item.used {
-                // the name, a 2 px bar 5 under it, the numbers 2 under that (workspace.rs sidebar drives)
+            if let used = item.used, Self.showsDriveDetails(item) {
+                // the name, then a 2 px bar, the numbers, or both (workspace.rs sidebar drives)
                 let x = r.minX + 8 + 16 + 8, w = r.width - 40 - ejectW
                 Draw.text(item.title, in: NSRect(x: x, y: r.minY + 6, width: w, height: 20), font: Self.itemFont, color: p.text)
-                let bar = NSRect(x: x, y: r.minY + 6 + 20 + 3, width: w, height: 2)
-                Draw.roundedRect(bar, radius: 1, fill: p.pressed)
-                Draw.roundedRect(NSRect(x: bar.minX, y: bar.minY, width: bar.width * CGFloat(min(max(used, 0), 1)), height: 2), radius: 1, fill: used > 0.9 ? p.danger : p.accent)
+                var numbersY = r.minY + 6 + 20 + 2
+                if AppSettings.sidebarDriveBars {
+                    let bar = NSRect(x: x, y: r.minY + 6 + 20 + 3, width: w, height: 2)
+                    Draw.roundedRect(bar, radius: 1, fill: p.pressed)
+                    Draw.roundedRect(NSRect(x: bar.minX, y: bar.minY, width: bar.width * CGFloat(min(max(used, 0), 1)), height: 2), radius: 1, fill: used > 0.9 ? p.danger : p.accent)
+                    numbersY = bar.maxY + 2
+                }
                 if AppSettings.sidebarDriveSpace, let space = item.space {
-                    Draw.text(space, in: NSRect(x: x, y: bar.maxY + 2, width: w, height: 16), font: Metrics.textXs, color: p.textTertiary)
+                    Draw.text(space, in: NSRect(x: x, y: numbersY, width: w, height: 16), font: Metrics.textXs, color: p.textTertiary)
                 }
                 continue
             }
@@ -612,7 +623,7 @@ final class SidebarListView: HoverView {
     /// Where an ejectable drive's eject button is: at the end of its row, centred on the name.
     private func ejectRect(_ i: Int, row: NSRect? = nil) -> NSRect {
         let r = row ?? rects()[i]
-        let midY = items[i].used != nil ? r.minY + 6 + 10 : r.midY
+        let midY = Self.showsDriveDetails(items[i]) ? r.minY + 6 + 10 : r.midY
         return NSRect(x: r.maxX - 8 - 16, y: midY - 8, width: 16, height: 16)
     }
 

@@ -1109,5 +1109,7 @@
 "Status": "Būsena",
 "Online-only": "Tik internete",
 "Available on this device": "Pasiekiama šiame įrenginyje",
-"Show Original": "Rodyti originalą"
+"Show Original": "Rodyti originalą",
+"Drives' capacity bars": "Diskų užpildymo juostos",
+"The thin bar under each drive's name that shows how full it is": "Plona juosta po kiekvieno disko pavadinimu, rodanti, kiek jis užpildytas"
 }

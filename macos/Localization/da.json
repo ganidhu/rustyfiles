@@ -1109,5 +1109,7 @@
 "Status": "Status",
 "Online-only": "Kun online",
 "Available on this device": "Tilgængelig på denne enhed",
-"Show Original": "Vis original"
+"Show Original": "Vis original",
+"Drives' capacity bars": "Drevenes kapacitetsbjælker",
+"The thin bar under each drive's name that shows how full it is": "Den tynde bjælke under hvert drevs navn, der viser, hvor fyldt det er"
 }

@@ -1109,5 +1109,7 @@
 "Status": "Статус",
 "Online-only": "Только в облаке",
 "Available on this device": "Доступно на этом устройстве",
-"Show Original": "Показать оригинал"
+"Show Original": "Показать оригинал",
+"Drives' capacity bars": "Полосы заполненности дисков",
+"The thin bar under each drive's name that shows how full it is": "Тонкая полоса под названием каждого диска, показывающая, насколько он заполнен"
 }

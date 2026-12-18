@@ -1109,5 +1109,7 @@
 "Status": "Stare",
 "Online-only": "Doar online",
 "Available on this device": "Disponibil pe acest dispozitiv",
-"Show Original": "Afișează originalul"
+"Show Original": "Afișează originalul",
+"Drives' capacity bars": "Barele de ocupare ale unităților",
+"The thin bar under each drive's name that shows how full it is": "Bara subțire de sub numele fiecărei unități, care arată cât de plină este"
 }

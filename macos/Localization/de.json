@@ -1109,5 +1109,7 @@
 "Status": "Status",
 "Online-only": "Nur online",
 "Available on this device": "Auf diesem Gerät verfügbar",
-"Show Original": "Original zeigen"
+"Show Original": "Original zeigen",
+"Drives' capacity bars": "Füllstandsbalken der Laufwerke",
+"The thin bar under each drive's name that shows how full it is": "Der dünne Balken unter dem Namen jedes Laufwerks, der zeigt, wie voll es ist"
 }

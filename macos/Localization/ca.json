@@ -1109,5 +1109,7 @@
 "Status": "Estat",
 "Online-only": "Només en línia",
 "Available on this device": "Disponible en aquest dispositiu",
-"Show Original": "Mostra l’original"
+"Show Original": "Mostra l’original",
+"Drives' capacity bars": "Barres de capacitat de les unitats",
+"The thin bar under each drive's name that shows how full it is": "La barra fina sota el nom de cada unitat que mostra com és de plena"
 }

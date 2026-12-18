@@ -100,6 +100,12 @@ extension AppSettings {
         set { store(newValue, "sidebarTextPercent") }
     }
 
+    /// Each drive in the sidebar has its capacity bar under its name (Windows' sidebar_drive_bars).
+    static var sidebarDriveBars: Bool {
+        get { flag("sidebarDriveBars", true) }
+        set { store(newValue, "sidebarDriveBars") }
+    }
+
     static var sidebarDriveSpace: Bool {
         get { flag("sidebarDriveSpace", false) }
         set { store(newValue, "sidebarDriveSpace") }
@@ -428,6 +434,9 @@ extension SettingsContent {
                           ("112", String(localized: "Large")), ("125", String(localized: "Very large"))],
                 get: { String(AppSettings.sidebarTextPercent) }, set: { AppSettings.sidebarTextPercent = Int($0) ?? 100 })))
         if AppSettings.showsSection(.drives) {
+            rows.append(.card(
+                title: String(localized: "Drives' capacity bars"), detail: String(localized: "The thin bar under each drive's name that shows how full it is"), icon: nil,
+                control: .toggle(get: { AppSettings.sidebarDriveBars }, set: { AppSettings.sidebarDriveBars = $0 })))
             rows.append(.card(
                 title: String(localized: "Show drive space in numbers"), detail: String(localized: "Used and total space under each drive's bar"), icon: nil,
                 control: .toggle(get: { AppSettings.sidebarDriveSpace }, set: { AppSettings.sidebarDriveSpace = $0 })))
