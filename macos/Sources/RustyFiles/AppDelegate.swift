@@ -35,6 +35,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             setCoreTexts(texts: texts)
         }
         AppSettings.apply()
+        FinderDockWatchAgent.sync()
+        FinderDockHandoff.apply()
         // RF_NOFERRY (development): a second copy of the app must not join the network as this Mac
         if ProcessInfo.processInfo.environment["RF_NOFERRY"] == nil { FerryService.shared.startIfEnabled() }
         // RF_SELFTEST (development): copies, moves, undoes and redoes in a scratch folder, prints, quits

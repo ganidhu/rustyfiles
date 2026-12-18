@@ -162,6 +162,24 @@ extension AppSettings {
         get { d.bool(forKey: "flattenOption") }
         set { store(newValue, "flattenOption") }
     }
+
+    /// Settings › Advanced › Intercept Finder activations (experimental): install or remove
+    /// the per-user watcher that hides Finder and brings rustyfiles forward after activation.
+    static var finderDockIntercept: Bool {
+        get { d.bool(forKey: "finderDockIntercept") }
+        set {
+            store(newValue, "finderDockIntercept")
+            FinderDockWatchAgent.sync()
+            FinderDockHandoff.apply()
+        }
+    }
+
+    /// Settings › Advanced › Reduce the Finder flash (experimental): asks the watcher to hide
+    /// Finder again shortly after activation. Best effort, and only matters with the agent on.
+    static var finderFlashReduction: Bool {
+        get { d.bool(forKey: "finderFlashReduction") }
+        set { store(newValue, "finderFlashReduction") }
+    }
 }
 
 @MainActor
@@ -227,6 +245,8 @@ enum SettingsFile {
             AppSettings.apply()
             DownloadsDmgInstaller.shared.settingChanged()
             GlobalHotKey.apply()
+            FinderDockWatchAgent.sync()
+            FinderDockHandoff.apply()
             Metrics.fontsChanged()
             NSApp.mainMenu = MainMenu.make()
             NotificationCenter.default.post(name: .rfSettingsChanged, object: nil, userInfo: ["key": "import"])
@@ -396,6 +416,16 @@ extension SettingsContent {
                 control: .buttons(DefaultFileManager.isDefault
                     ? [(String(localized: "Give it back to Finder"), { DefaultFileManager.giveBack() })]
                     : [(String(localized: "Make rustyfiles the default"), { DefaultFileManager.claim() })])),
+            .card(
+                title: String(localized: "Intercept Finder activations (experimental)"),
+                detail: String(localized: "Runs a per-user background agent: when Finder becomes active, including from its Dock icon, Finder is hidden and rustyfiles comes forward. It tries to close Finder windows and open their folders in rustyfiles after you allow Finder control. This is after activation, so Finder may flash briefly."),
+                icon: "app-window-mac",
+                control: .toggle(get: { AppSettings.finderDockIntercept }, set: { AppSettings.finderDockIntercept = $0 })),
+            .card(
+                title: String(localized: "Reduce the Finder flash (experimental)"),
+                detail: String(localized: "Tries to hide Finder again shortly after rustyfiles comes forward. Finder may still flash briefly, and this only matters while the Finder activation agent is on."),
+                icon: "zap",
+                control: .toggle(get: { AppSettings.finderFlashReduction }, set: { AppSettings.finderFlashReduction = $0 })),
             .card(
                 title: String(localized: "Shortcut that opens rustyfiles from any app"),
                 detail: String(localized: "Like Win+E on Windows: a new window at Home, whatever app is in front."), icon: "keyboard",

@@ -168,6 +168,8 @@
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>rustyfiles asks Finder for its open folders so it can close those windows and open the folders itself.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_rustyfiles._udp</string>

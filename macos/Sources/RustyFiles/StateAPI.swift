@@ -23,7 +23,7 @@ enum StateAPI {
         return path.utf8.count < 100 ? path : (NSTemporaryDirectory() as NSString).appendingPathComponent("rustyfiles-state.sock")
     }
 
-    private nonisolated static func address(_ path: String) -> sockaddr_un? {
+    nonisolated static func unixAddress(_ path: String) -> sockaddr_un? {
         var a = sockaddr_un()
         a.sun_family = sa_family_t(AF_UNIX)
         let bytes = Array(path.utf8)
@@ -43,7 +43,7 @@ enum StateAPI {
             FileHandle.standardError.write(Data((s + "\n").utf8))
             return 1
         }
-        guard var a = address(socketPath) else { return fail("rustyfiles: the state socket's path is too long") }
+        guard var a = unixAddress(socketPath) else { return fail("rustyfiles: the state socket's path is too long") }
         let fd = socket(AF_UNIX, SOCK_STREAM, 0)
         guard fd >= 0 else { return fail("rustyfiles: no socket") }
         defer { close(fd) }
@@ -82,7 +82,7 @@ enum StateAPI {
         }
         guard AppSettings.scriptState, !serving else { return }
         let path = socketPath
-        guard var a = address(path) else { return Log.write("state API: the socket's path is too long") }
+        guard var a = unixAddress(path) else { return Log.write("state API: the socket's path is too long") }
         let fd = socket(AF_UNIX, SOCK_STREAM, 0)
         guard fd >= 0 else { return }
         unlink(path)
