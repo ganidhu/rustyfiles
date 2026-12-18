@@ -192,6 +192,7 @@ s.recent_hidden = old.recent_hidden.clone();
                     s.ferry_auto_accept_trusted = old.ferry_auto_accept_trusted;
                 }
             });
+            crate::actions::rebind(cx);
             true
         }
     }
