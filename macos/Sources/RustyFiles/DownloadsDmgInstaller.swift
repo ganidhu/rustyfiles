@@ -361,7 +361,10 @@ final class DownloadsDmgInstaller {
     nonisolated private static func candidate(at url: URL) -> Candidate? {
         guard url.pathExtension.lowercased() == "dmg", !hasPartialSidecar(url) else { return nil }
         let keys: Set<URLResourceKey> = [.fileSizeKey, .contentModificationDateKey, .isRegularFileKey, .isSymbolicLinkKey]
-        guard let values = try? url.resourceValues(forKeys: keys),
+        // The prompt's URL came from a directory listing whose resource values may have been
+        // prefetched. Approval is validated against a fresh URL, not those cached values.
+        let fresh = URL(fileURLWithPath: url.path)
+        guard let values = try? fresh.resourceValues(forKeys: keys),
             values.isRegularFile == true, values.isSymbolicLink != true
         else { return nil }
         let size = Int64(values.fileSize ?? 0)
