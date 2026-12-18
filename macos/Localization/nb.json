@@ -1126,5 +1126,7 @@
 "Copy failed": "Kopiering mislyktes",
 "Unmount failed": "Avmontering mislyktes",
 "Trash failed": "Flytting til Papirkurven mislyktes",
-"The disk image changed before it could be installed.": "Diskbildet endret seg før det kunne installeres."
+"The disk image changed before it could be installed.": "Diskbildet endret seg før det kunne installeres.",
+"Drives' capacity bars": "Stasjonenes kapasitetsstolper",
+"The thin bar under each drive's name that shows how full it is": "Den tynne stolpen under hver stasjons navn som viser hvor full den er"
 }

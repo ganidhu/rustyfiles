@@ -1126,5 +1126,7 @@
 "Copy failed": "Kopieren fehlgeschlagen",
 "Unmount failed": "Aushängen fehlgeschlagen",
 "Trash failed": "Verschieben in den Papierkorb fehlgeschlagen",
-"The disk image changed before it could be installed.": "Das Disk-Image wurde geändert, bevor es installiert werden konnte."
+"The disk image changed before it could be installed.": "Das Disk-Image wurde geändert, bevor es installiert werden konnte.",
+"Drives' capacity bars": "Füllstandsbalken der Laufwerke",
+"The thin bar under each drive's name that shows how full it is": "Der dünne Balken unter dem Namen jedes Laufwerks, der zeigt, wie voll es ist"
 }

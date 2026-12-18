@@ -1126,5 +1126,7 @@
 "Copy failed": "Kopiering misslyckades",
 "Unmount failed": "Avmontering misslyckades",
 "Trash failed": "Flytt till Papperskorgen misslyckades",
-"The disk image changed before it could be installed.": "Skivavbildningen ändrades innan den kunde installeras."
+"The disk image changed before it could be installed.": "Skivavbildningen ändrades innan den kunde installeras.",
+"Drives' capacity bars": "Enheternas kapacitetsstaplar",
+"The thin bar under each drive's name that shows how full it is": "Den tunna stapeln under varje enhets namn som visar hur full den är"
 }

@@ -1126,5 +1126,7 @@
 "Copy failed": "Échec de la copie",
 "Unmount failed": "Échec du démontage",
 "Trash failed": "Échec du déplacement vers la Corbeille",
-"The disk image changed before it could be installed.": "L'image disque a changé avant de pouvoir être installée."
+"The disk image changed before it could be installed.": "L'image disque a changé avant de pouvoir être installée.",
+"Drives' capacity bars": "Barres de capacité des lecteurs",
+"The thin bar under each drive's name that shows how full it is": "La fine barre sous le nom de chaque lecteur qui montre son remplissage"
 }

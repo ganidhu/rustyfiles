@@ -1126,5 +1126,7 @@
 "Copy failed": "Nabigong kopyahin",
 "Unmount failed": "Nabigong i-unmount",
 "Trash failed": "Nabigong ilipat sa Trash",
-"The disk image changed before it could be installed.": "Nagbago ang disk image bago pa ito mai-install."
+"The disk image changed before it could be installed.": "Nagbago ang disk image bago pa ito mai-install.",
+"Drives' capacity bars": "Mga capacity bar ng mga drive",
+"The thin bar under each drive's name that shows how full it is": "Ang manipis na bar sa ilalim ng pangalan ng bawat drive na nagpapakita kung gaano ito kapuno"
 }

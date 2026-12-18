@@ -1126,5 +1126,7 @@
 "Copy failed": "Copy failed",
 "Unmount failed": "Unmount failed",
 "Trash failed": "Trash failed",
-"The disk image changed before it could be installed.": "The disk image changed before it could be installed."
+"The disk image changed before it could be installed.": "The disk image changed before it could be installed.",
+"Drives' capacity bars": "Drives' capacity bars",
+"The thin bar under each drive's name that shows how full it is": "The thin bar under each drive's name that shows how full it is"
 }

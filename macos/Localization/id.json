@@ -1126,5 +1126,7 @@
 "Copy failed": "Gagal menyalin",
 "Unmount failed": "Gagal melepas",
 "Trash failed": "Gagal memindahkan ke Sampah",
-"The disk image changed before it could be installed.": "Image disk berubah sebelum dapat diinstal."
+"The disk image changed before it could be installed.": "Image disk berubah sebelum dapat diinstal.",
+"Drives' capacity bars": "Bilah kapasitas drive",
+"The thin bar under each drive's name that shows how full it is": "Bilah tipis di bawah nama setiap drive yang menunjukkan seberapa penuh drive itu"
 }

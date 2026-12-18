@@ -1126,5 +1126,7 @@
 "Copy failed": "Kopiering mislykkedes",
 "Unmount failed": "Afmontering mislykkedes",
 "Trash failed": "Flytning til Skraldespanden mislykkedes",
-"The disk image changed before it could be installed.": "Diskbilledet ændrede sig, før det kunne installeres."
+"The disk image changed before it could be installed.": "Diskbilledet ændrede sig, før det kunne installeres.",
+"Drives' capacity bars": "Drevenes kapacitetsbjælker",
+"The thin bar under each drive's name that shows how full it is": "Den tynde bjælke under hvert drevs navn, der viser, hvor fyldt det er"
 }

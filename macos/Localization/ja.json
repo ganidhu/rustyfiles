@@ -1126,5 +1126,7 @@
 "Copy failed": "コピーに失敗しました",
 "Unmount failed": "マウント解除に失敗しました",
 "Trash failed": "ゴミ箱への移動に失敗しました",
-"The disk image changed before it could be installed.": "ディスクイメージがインストールされる前に変更されました。"
+"The disk image changed before it could be installed.": "ディスクイメージがインストールされる前に変更されました。",
+"Drives' capacity bars": "ドライブの使用量バー",
+"The thin bar under each drive's name that shows how full it is": "各ドライブ名の下にある、どれだけ使われているかを示す細いバー"
 }

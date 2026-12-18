@@ -1126,5 +1126,7 @@
 "Copy failed": "Не удалось скопировать",
 "Unmount failed": "Не удалось размонтировать",
 "Trash failed": "Не удалось переместить в Корзину",
-"The disk image changed before it could be installed.": "Образ диска изменился до того, как его удалось установить."
+"The disk image changed before it could be installed.": "Образ диска изменился до того, как его удалось установить.",
+"Drives' capacity bars": "Полосы заполненности дисков",
+"The thin bar under each drive's name that shows how full it is": "Тонкая полоса под названием каждого диска, показывающая, насколько он заполнен"
 }

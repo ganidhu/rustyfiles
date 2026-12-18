@@ -1126,5 +1126,7 @@
 "Copy failed": "Kopiranje nije uspjelo",
 "Unmount failed": "Odmontiranje nije uspjelo",
 "Trash failed": "Premještanje u Smeće nije uspjelo",
-"The disk image changed before it could be installed.": "Slika diska se promijenila prije nego što se mogla instalirati."
+"The disk image changed before it could be installed.": "Slika diska se promijenila prije nego što se mogla instalirati.",
+"Drives' capacity bars": "Trake popunjenosti pogona",
+"The thin bar under each drive's name that shows how full it is": "Tanka traka ispod naziva svakog pogona koja pokazuje koliko je pun"
 }

@@ -1126,5 +1126,7 @@
 "Copy failed": "Sao chép thất bại",
 "Unmount failed": "Tháo gắn thất bại",
 "Trash failed": "Chuyển vào Thùng rác thất bại",
-"The disk image changed before it could be installed.": "Ảnh đĩa đã thay đổi trước khi có thể được cài đặt."
+"The disk image changed before it could be installed.": "Ảnh đĩa đã thay đổi trước khi có thể được cài đặt.",
+"Drives' capacity bars": "Thanh dung lượng ổ đĩa",
+"The thin bar under each drive's name that shows how full it is": "Thanh mỏng dưới tên mỗi ổ đĩa cho biết ổ đầy đến đâu"
 }

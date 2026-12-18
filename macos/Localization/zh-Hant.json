@@ -1126,5 +1126,7 @@
 "Copy failed": "複製失敗",
 "Unmount failed": "卸載失敗",
 "Trash failed": "移到垃圾桶失敗",
-"The disk image changed before it could be installed.": "磁碟映像檔在安裝前已變更。"
+"The disk image changed before it could be installed.": "磁碟映像檔在安裝前已變更。",
+"Drives' capacity bars": "磁碟機容量列",
+"The thin bar under each drive's name that shows how full it is": "每個磁碟機名稱下方顯示已用多少的細條"
 }

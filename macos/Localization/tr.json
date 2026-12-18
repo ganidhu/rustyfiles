@@ -1127,5 +1127,7 @@
 "Copy failed": "Kopyalama başarısız",
 "Unmount failed": "Bağlantıyı kesme başarısız",
 "Trash failed": "Çöpe taşıma başarısız",
-"The disk image changed before it could be installed.": "Disk görüntüsü yüklenmeden önce değişti."
+"The disk image changed before it could be installed.": "Disk görüntüsü yüklenmeden önce değişti.",
+"Drives' capacity bars": "Sürücülerin doluluk çubuğu",
+"The thin bar under each drive's name that shows how full it is": "Her sürücünün adının altında ne kadarının dolu olduğunu gösteren ince çubuk"
 }

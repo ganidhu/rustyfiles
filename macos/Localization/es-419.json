@@ -1126,5 +1126,7 @@
 "Copy failed": "Error al copiar",
 "Unmount failed": "Error al desmontar",
 "Trash failed": "Error al mover a la Papelera",
-"The disk image changed before it could be installed.": "La imagen de disco cambió antes de que se pudiera instalar."
+"The disk image changed before it could be installed.": "La imagen de disco cambió antes de que se pudiera instalar.",
+"Drives' capacity bars": "Barras de capacidad de las unidades",
+"The thin bar under each drive's name that shows how full it is": "La barra fina bajo el nombre de cada unidad que muestra qué tan llena está"
 }

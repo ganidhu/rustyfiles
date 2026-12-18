@@ -1126,5 +1126,7 @@
 "Copy failed": "Neizdevās kopēt",
 "Unmount failed": "Neizdevās atvienot",
 "Trash failed": "Neizdevās pārvietot uz Misikasti",
-"The disk image changed before it could be installed.": "Diska attēls mainījās, pirms to varēja instalēt."
+"The disk image changed before it could be installed.": "Diska attēls mainījās, pirms to varēja instalēt.",
+"Drives' capacity bars": "Disku aizpildījuma joslas",
+"The thin bar under each drive's name that shows how full it is": "Plānā josla zem katra diska nosaukuma, kas rāda, cik tas ir pilns"
 }

@@ -1126,5 +1126,7 @@
 "Copy failed": "Копирането е неуспешно",
 "Unmount failed": "Демонтирането е неуспешно",
 "Trash failed": "Преместването в Кошчето е неуспешно",
-"The disk image changed before it could be installed.": "Дисковият образ се промени, преди да може да бъде инсталиран."
+"The disk image changed before it could be installed.": "Дисковият образ се промени, преди да може да бъде инсталиран.",
+"Drives' capacity bars": "Ленти за заетост на дисковете",
+"The thin bar under each drive's name that shows how full it is": "Тънката лента под името на всеки диск, която показва колко е запълнен"
 }

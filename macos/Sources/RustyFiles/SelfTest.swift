@@ -36,6 +36,14 @@ enum SelfTest {
                 && SidebarSectionOrderView.moving(sidebarOrder, from: 1, before: 0).first == .pinned
                 && SidebarSectionOrderView.moving(sidebarOrder, from: 1, before: 2) == sidebarOrder,
               "a sidebar drop can move a section to either end or leave it in place")
+        let driveRows = [
+            SidebarView.Item(kind: .drive, title: "Macintosh HD", icon: "hard-drive", url: URL(fileURLWithPath: "/")),
+            SidebarView.Item(kind: .drive, title: "Mounted", icon: "hard-drive", url: URL(fileURLWithPath: "/Volumes/Mounted"), diskImage: true),
+            SidebarView.Item(kind: .drive, title: "USB", icon: "hard-drive", url: URL(fileURLWithPath: "/Volumes/USB")),
+            SidebarView.Item(kind: .drive, title: "Second", icon: "hard-drive", url: URL(fileURLWithPath: "/Volumes/Second"), diskImage: true),
+        ]
+        check(SidebarView.diskImagesLast(driveRows).map(\.title) == ["Macintosh HD", "USB", "Mounted", "Second"],
+              "mounted disk images go after the other drives and keep their order")
 
         do {
             let folder = try Folder.open(path: a.path, column: .name, ascending: true, foldersFirst: true, showHidden: false)

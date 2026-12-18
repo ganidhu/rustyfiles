@@ -1126,5 +1126,7 @@
 "Copy failed": "Копирање није успело",
 "Unmount failed": "Демонтирање није успело",
 "Trash failed": "Премештање у Смеће није успело",
-"The disk image changed before it could be installed.": "Слика диска се променила пре него што је могла да се инсталира."
+"The disk image changed before it could be installed.": "Слика диска се променила пре него што је могла да се инсталира.",
+"Drives' capacity bars": "Траке попуњености диск јединица",
+"The thin bar under each drive's name that shows how full it is": "Танка трака испод назива сваке диск јединице која показује колико је пуна"
 }

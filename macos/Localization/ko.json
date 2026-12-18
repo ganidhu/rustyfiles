@@ -1126,5 +1126,7 @@
 "Copy failed": "복사 실패",
 "Unmount failed": "마운트 해제 실패",
 "Trash failed": "휴지통 이동 실패",
-"The disk image changed before it could be installed.": "디스크 이미지가 설치되기 전에 변경되었습니다."
+"The disk image changed before it could be installed.": "디스크 이미지가 설치되기 전에 변경되었습니다.",
+"Drives' capacity bars": "드라이브 용량 막대",
+"The thin bar under each drive's name that shows how full it is": "각 드라이브 이름 아래에 사용 중인 공간의 비율을 얇은 막대로 표시합니다."
 }

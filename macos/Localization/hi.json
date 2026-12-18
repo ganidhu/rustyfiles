@@ -1126,5 +1126,7 @@
 "Copy failed": "कॉपी विफल",
 "Unmount failed": "अनमाउंट विफल",
 "Trash failed": "ट्रैश में भेजना विफल",
-"The disk image changed before it could be installed.": "डिस्क इमेज इंस्टॉल होने से पहले बदल गई।"
+"The disk image changed before it could be installed.": "डिस्क इमेज इंस्टॉल होने से पहले बदल गई।",
+"Drives' capacity bars": "ड्राइवों की क्षमता पट्टियाँ",
+"The thin bar under each drive's name that shows how full it is": "हर ड्राइव के नाम के नीचे की पतली पट्टी जो दिखाती है कि वह कितनी भरी है"
 }

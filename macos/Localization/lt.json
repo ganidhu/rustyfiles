@@ -1126,5 +1126,7 @@
 "Copy failed": "Nepavyko nukopijuoti",
 "Unmount failed": "Nepavyko atjungti",
 "Trash failed": "Nepavyko perkelti į Šiukšlinę",
-"The disk image changed before it could be installed.": "Disko atvaizdas pasikeitė, prieš jį įdiegiant."
+"The disk image changed before it could be installed.": "Disko atvaizdas pasikeitė, prieš jį įdiegiant.",
+"Drives' capacity bars": "Diskų užpildymo juostos",
+"The thin bar under each drive's name that shows how full it is": "Plona juosta po kiekvieno disko pavadinimu, rodanti, kiek jis užpildytas"
 }

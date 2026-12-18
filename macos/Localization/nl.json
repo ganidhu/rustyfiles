@@ -1126,5 +1126,7 @@
 "Copy failed": "Kopiëren mislukt",
 "Unmount failed": "Loskoppelen mislukt",
 "Trash failed": "Verplaatsen naar Prullenmand mislukt",
-"The disk image changed before it could be installed.": "Het schijfimage is gewijzigd voordat het kon worden geïnstalleerd."
+"The disk image changed before it could be installed.": "Het schijfimage is gewijzigd voordat het kon worden geïnstalleerd.",
+"Drives' capacity bars": "Capaciteitsbalken van stations",
+"The thin bar under each drive's name that shows how full it is": "De dunne balk onder de naam van elk station die laat zien hoe vol het is"
 }

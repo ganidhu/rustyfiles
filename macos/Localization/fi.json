@@ -1126,5 +1126,7 @@
 "Copy failed": "Kopiointi epäonnistui",
 "Unmount failed": "Irrottaminen epäonnistui",
 "Trash failed": "Siirto Roskakoriin epäonnistui",
-"The disk image changed before it could be installed.": "Levykuva muuttui ennen kuin se voitiin asentaa."
+"The disk image changed before it could be installed.": "Levykuva muuttui ennen kuin se voitiin asentaa.",
+"Drives' capacity bars": "Asemien täyttöpalkit",
+"The thin bar under each drive's name that shows how full it is": "Ohut palkki kunkin aseman nimen alla, joka näyttää, kuinka täynnä se on"
 }

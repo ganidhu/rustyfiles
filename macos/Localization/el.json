@@ -1126,5 +1126,7 @@
 "Copy failed": "Η αντιγραφή απέτυχε",
 "Unmount failed": "Η αποπροσάρτηση απέτυχε",
 "Trash failed": "Η μετακίνηση στον Κάδο απέτυχε",
-"The disk image changed before it could be installed.": "Η εικόνα δίσκου άλλαξε πριν προλάβει να εγκατασταθεί."
+"The disk image changed before it could be installed.": "Η εικόνα δίσκου άλλαξε πριν προλάβει να εγκατασταθεί.",
+"Drives' capacity bars": "Γραμμές χωρητικότητας μονάδων",
+"The thin bar under each drive's name that shows how full it is": "Η λεπτή γραμμή κάτω από το όνομα κάθε μονάδας που δείχνει πόσο γεμάτη είναι"
 }

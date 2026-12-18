@@ -1126,5 +1126,7 @@
 "Copy failed": "Kopiowanie nie powiodło się",
 "Unmount failed": "Odmontowanie nie powiodło się",
 "Trash failed": "Przeniesienie do Kosza nie powiodło się",
-"The disk image changed before it could be installed.": "Obraz dysku zmienił się, zanim można go było zainstalować."
+"The disk image changed before it could be installed.": "Obraz dysku zmienił się, zanim można go było zainstalować.",
+"Drives' capacity bars": "Paski zapełnienia dysków",
+"The thin bar under each drive's name that shows how full it is": "Cienki pasek pod nazwą każdego dysku, pokazujący, jak bardzo jest zapełniony"
 }

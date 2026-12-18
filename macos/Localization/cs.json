@@ -1126,5 +1126,7 @@
 "Copy failed": "Kopírování selhalo",
 "Unmount failed": "Odpojení selhalo",
 "Trash failed": "Přesun do Koše selhal",
-"The disk image changed before it could be installed.": "Obraz disku se změnil, než mohl být nainstalován."
+"The disk image changed before it could be installed.": "Obraz disku se změnil, než mohl být nainstalován.",
+"Drives' capacity bars": "Pruhy zaplnění jednotek",
+"The thin bar under each drive's name that shows how full it is": "Tenký pruh pod názvem každé jednotky, který ukazuje, jak je zaplněná"
 }

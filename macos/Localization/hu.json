@@ -1126,5 +1126,7 @@
 "Copy failed": "A másolás sikertelen",
 "Unmount failed": "A leválasztás sikertelen",
 "Trash failed": "A Kukába helyezés sikertelen",
-"The disk image changed before it could be installed.": "A lemezkép megváltozott, mielőtt telepíthető lett volna."
+"The disk image changed before it could be installed.": "A lemezkép megváltozott, mielőtt telepíthető lett volna.",
+"Drives' capacity bars": "Meghajtók telítettségi sávjai",
+"The thin bar under each drive's name that shows how full it is": "A meghajtók neve alatti vékony sáv, amely mutatja, mennyire teli"
 }

@@ -226,6 +226,7 @@ enum SettingsFile {
             for (k, v) in dict where !k.hasPrefix("NS") { UserDefaults.standard.set(v, forKey: k) }
             AppSettings.apply()
             DownloadsDmgInstaller.shared.settingChanged()
+            GlobalHotKey.apply()
             Metrics.fontsChanged()
             NSApp.mainMenu = MainMenu.make()
             NotificationCenter.default.post(name: .rfSettingsChanged, object: nil, userInfo: ["key": "import"])
@@ -399,8 +400,22 @@ extension SettingsContent {
                 title: String(localized: "Shortcut that opens rustyfiles from any app"),
                 detail: String(localized: "Like Win+E on Windows: a new window at Home, whatever app is in front."), icon: "keyboard",
                 control: .choice(
-                    options: [("", String(localized: "None"))] + GlobalHotKey.choices.map { ($0.id, $0.title) },
-                    get: { AppSettings.globalHotKey }, set: { AppSettings.globalHotKey = $0 })),
+                    options: {
+                        var options = [("", String(localized: "None"))] + GlobalHotKey.choices.map { ($0.id, $0.title) }
+                        if let custom = AppSettings.globalHotKeyCustom { options.append((GlobalHotKey.customID, custom.title)) }
+                        options.append((GlobalHotKey.recordID, String(localized: "Custom…")))
+                        return options
+                    }(),
+                    get: { AppSettings.globalHotKey },
+                    set: { id in
+                        guard id == GlobalHotKey.recordID else {
+                            AppSettings.globalHotKey = id
+                            return
+                        }
+                        if !GlobalHotKey.chooseCustom() {
+                            NotificationCenter.default.post(name: .rfSettingsChanged, object: nil, userInfo: ["key": "globalHotKey"])
+                        }
+                    })),
             .card(
                 title: String(localized: "Open disks when they're connected"),
                 detail: String(localized: "A USB stick, a card or a disk image opens in a tab, as Finder does."), icon: "hard-drive",

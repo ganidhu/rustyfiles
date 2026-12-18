@@ -1126,5 +1126,7 @@
 "Copy failed": "ההעתקה נכשלה",
 "Unmount failed": "ניתוק התמונה נכשל",
 "Trash failed": "ההעברה לפח נכשלה",
-"The disk image changed before it could be installed.": "תמונת הדיסק השתנתה לפני שניתן היה להתקינה."
+"The disk image changed before it could be installed.": "תמונת הדיסק השתנתה לפני שניתן היה להתקינה.",
+"Drives' capacity bars": "פסי הקיבולת של הכוננים",
+"The thin bar under each drive's name that shows how full it is": "הפס הדק מתחת לשם כל כונן שמראה כמה הוא מלא"
 }

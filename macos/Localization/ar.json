@@ -1126,5 +1126,7 @@
 "Copy failed": "فشل النسخ",
 "Unmount failed": "فشل الفصل",
 "Trash failed": "فشل النقل إلى سلة المهملات",
-"The disk image changed before it could be installed.": "تغيّرت صورة القرص قبل أن يتم تثبيتها."
+"The disk image changed before it could be installed.": "تغيّرت صورة القرص قبل أن يتم تثبيتها.",
+"Drives' capacity bars": "أشرطة سعة محركات الأقراص",
+"The thin bar under each drive's name that shows how full it is": "الشريط الرفيع تحت اسم كل محرك أقراص الذي يبين مدى امتلائه"
 }
