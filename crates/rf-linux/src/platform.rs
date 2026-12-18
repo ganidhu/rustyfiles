@@ -4555,7 +4555,16 @@ pub mod shell {
     pub fn wt_arguments_for(_profile: &str) -> String { String::new() }
     pub fn wt_folder_misplaced(_args: &[String]) -> bool { false }
     pub fn is_windows_terminal(_program: &str) -> bool { false }
-    pub fn open(_path: &Path) -> anyhow::Result<()> { anyhow::bail!("open not implemented on Linux yet") }
+    pub fn open(path: &Path) -> anyhow::Result<()> {
+        match std::process::Command::new("xdg-open").arg(path).spawn() {
+            Ok(_) => Ok(()),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                std::process::Command::new("gio").arg("open").arg(path).spawn()?;
+                Ok(())
+            }
+            Err(e) => Err(e.into()),
+        }
+    }
     pub fn open_with(_path: &Path) -> anyhow::Result<()> { anyhow::bail!("open_with not implemented on Linux yet") }
     pub fn open_with_dialog(_owner: isize, _path: &Path) -> anyhow::Result<()> {
         anyhow::bail!("open_with_dialog not implemented on Linux yet")
