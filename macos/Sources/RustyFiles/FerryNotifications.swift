@@ -68,10 +68,18 @@ final class FerryNotifications: NSObject, @preconcurrency UNUserNotificationCent
     }
 
     /// Permission can change in System Settings after the first request, so prompts check the
-    /// current settings rather than trusting the first answer forever.
+    /// current settings rather than trusting the first answer forever. The check is bounded: if
+    /// the system does not answer, the last known answer lets the prompt go ahead, because a
+    /// notification question that never finishes must not stop the caller from asking another way.
     func refreshAuthorization() async -> Bool {
-        let settings = await center.notificationSettings()
-        let granted = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
+        let last = allowed
+        let granted = await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
+            let answer = OnceResume(continuation)
+            center.getNotificationSettings { settings in
+                answer.resume(settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional)
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { answer.resume(last) }
+        }
         allowed = granted
         return granted
     }
@@ -143,5 +151,21 @@ final class FerryNotifications: NSObject, @preconcurrency UNUserNotificationCent
             NSApp.activate()
         }
         completionHandler()
+    }
+}
+
+/// Resumes a continuation once; a late answer (from the system, or the timeout) is ignored.
+private final class OnceResume: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<Bool, Never>?
+
+    init(_ continuation: CheckedContinuation<Bool, Never>) { self.continuation = continuation }
+
+    func resume(_ value: Bool) {
+        lock.lock()
+        let continuation = self.continuation
+        self.continuation = nil
+        lock.unlock()
+        continuation?.resume(returning: value)
     }
 }
