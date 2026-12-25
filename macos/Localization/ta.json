@@ -1132,5 +1132,8 @@
 "Trash failed": "குப்பைத் தொட்டிக்கு நகர்த்துதல் தோல்வியடைந்தது",
 "The disk image changed before it could be installed.": "வட்டு படம் நிறுவப்படுவதற்கு முன்பே மாறியது.",
 "Drives' capacity bars": "இயக்ககங்களின் கொள்ளளவுப் பட்டைகள்",
-"The thin bar under each drive's name that shows how full it is": "ஒவ்வொரு இயக்ககத்தின் பெயருக்குக் கீழே அது எவ்வளவு நிரம்பியுள்ளது எனக் காட்டும் மெல்லிய பட்டை"
+"The thin bar under each drive's name that shows how full it is": "ஒவ்வொரு இயக்ககத்தின் பெயருக்குக் கீழே அது எவ்வளவு நிரம்பியுள்ளது எனக் காட்டும் மெல்லிய பட்டை",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

@@ -1132,5 +1132,8 @@
 "Trash failed": "ផ្លាស់ទីទៅធុងសំរាមបរាជ័យ",
 "The disk image changed before it could be installed.": "រូបភាពឌីសបានផ្លាស់ប្តូរមុនពេលវាអាចដំឡើងបាន។",
 "Drives' capacity bars": "របារសមត្ថភាពរបស់ដ្រាយ",
-"The thin bar under each drive's name that shows how full it is": "របារស្ដើងនៅក្រោមឈ្មោះដ្រាយនីមួយៗ ដែលបង្ហាញថាវាពេញប៉ុណ្ណា"
+"The thin bar under each drive's name that shows how full it is": "របារស្ដើងនៅក្រោមឈ្មោះដ្រាយនីមួយៗ ដែលបង្ហាញថាវាពេញប៉ុណ្ណា",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

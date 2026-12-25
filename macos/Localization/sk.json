@@ -1132,5 +1132,8 @@
 "Trash failed": "Presun do Koša zlyhal",
 "The disk image changed before it could be installed.": "Obraz disku sa zmenil, než sa mohol nainštalovať.",
 "Drives' capacity bars": "Pruhy zaplnenia jednotiek",
-"The thin bar under each drive's name that shows how full it is": "Tenký pruh pod názvom každej jednotky, ktorý ukazuje, ako je zaplnená"
+"The thin bar under each drive's name that shows how full it is": "Tenký pruh pod názvom každej jednotky, ktorý ukazuje, ako je zaplnená",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

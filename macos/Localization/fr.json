@@ -1132,5 +1132,8 @@
 "Trash failed": "Échec du déplacement vers la Corbeille",
 "The disk image changed before it could be installed.": "L'image disque a changé avant de pouvoir être installée.",
 "Drives' capacity bars": "Barres de capacité des lecteurs",
-"The thin bar under each drive's name that shows how full it is": "La fine barre sous le nom de chaque lecteur qui montre son remplissage"
+"The thin bar under each drive's name that shows how full it is": "La fine barre sous le nom de chaque lecteur qui montre son remplissage",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

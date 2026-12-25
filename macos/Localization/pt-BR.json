@@ -1132,5 +1132,8 @@
 "Trash failed": "Falha ao mover para a Lixeira",
 "The disk image changed before it could be installed.": "A imagem de disco foi alterada antes que pudesse ser instalada.",
 "Drives' capacity bars": "Barras de capacidade das unidades",
-"The thin bar under each drive's name that shows how full it is": "A barra fina sob o nome de cada unidade que mostra o quanto ela está cheia"
+"The thin bar under each drive's name that shows how full it is": "A barra fina sob o nome de cada unidade que mostra o quanto ela está cheia",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

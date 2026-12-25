@@ -1132,5 +1132,8 @@
 "Trash failed": "Chuyển vào Thùng rác thất bại",
 "The disk image changed before it could be installed.": "Ảnh đĩa đã thay đổi trước khi có thể được cài đặt.",
 "Drives' capacity bars": "Thanh dung lượng ổ đĩa",
-"The thin bar under each drive's name that shows how full it is": "Thanh mỏng dưới tên mỗi ổ đĩa cho biết ổ đầy đến đâu"
+"The thin bar under each drive's name that shows how full it is": "Thanh mỏng dưới tên mỗi ổ đĩa cho biết ổ đầy đến đâu",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

@@ -1132,5 +1132,8 @@
 "Trash failed": "ההעברה לפח נכשלה",
 "The disk image changed before it could be installed.": "תמונת הדיסק השתנתה לפני שניתן היה להתקינה.",
 "Drives' capacity bars": "פסי הקיבולת של הכוננים",
-"The thin bar under each drive's name that shows how full it is": "הפס הדק מתחת לשם כל כונן שמראה כמה הוא מלא"
+"The thin bar under each drive's name that shows how full it is": "הפס הדק מתחת לשם כל כונן שמראה כמה הוא מלא",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

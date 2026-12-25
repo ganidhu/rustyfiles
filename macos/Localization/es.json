@@ -1132,5 +1132,8 @@
 "Trash failed": "Error al mover a la Papelera",
 "The disk image changed before it could be installed.": "La imagen de disco cambió antes de que se pudiera instalar.",
 "Drives' capacity bars": "Barras de capacidad de las unidades",
-"The thin bar under each drive's name that shows how full it is": "La barra fina bajo el nombre de cada unidad que muestra lo llena que está"
+"The thin bar under each drive's name that shows how full it is": "La barra fina bajo el nombre de cada unidad que muestra lo llena que está",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }
