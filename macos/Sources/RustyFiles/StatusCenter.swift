@@ -20,6 +20,10 @@ final class StatusCenter {
         let title: String
         /// Where the result is (received files): the card offers to show it.
         let folder: URL?
+        /// The app just installed: the card offers to open it.
+        private(set) var openApp: URL?
+        /// A success message of its own, shown in place of Done.
+        private(set) var successMessage: String?
         private(set) var done: UInt64 = 0
         private(set) var total: UInt64 = 0
         private(set) var state: State = .running
@@ -89,7 +93,15 @@ final class StatusCenter {
             return Double(done - first.done) / seconds
         }
 
-        @MainActor func succeed() { state = .done; ended = Date(); if total > 0 { done = total }; StatusCenter.shared.changed() }
+        @MainActor func succeed(message: String? = nil, openApp: URL? = nil, dismissAfter: TimeInterval? = nil) {
+            state = .done
+            ended = Date()
+            if total > 0 { done = total }
+            successMessage = message
+            self.openApp = openApp
+            StatusCenter.shared.changed()
+            if let dismissAfter { StatusCenter.shared.dismiss(self, after: dismissAfter) }
+        }
         @MainActor func cancelled() { state = .cancelled; ended = Date(); StatusCenter.shared.changed() }
         @MainActor func fail(_ message: String) {
             ended = Date()
@@ -170,6 +182,17 @@ final class StatusCenter {
 
     func changed() {
         NotificationCenter.default.post(name: .rfStatusCenterChanged, object: nil)
+    }
+
+    /// Takes a card away after a while; one cleared or removed sooner stays gone.
+    func dismiss(_ card: Card, after seconds: TimeInterval) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self, weak card] in
+            MainActor.assumeIsolated {
+                guard let self, let card, self.cards.contains(where: { $0.id == card.id }) else { return }
+                self.cards.removeAll { $0.id == card.id }
+                self.changed()
+            }
+        }
     }
 }
 
@@ -297,6 +320,8 @@ final class StatusCardView: HoverView {
     private let pauseButton = IconButton(icon: "pause", size: NSSize(width: 28, height: 28), iconSize: 14)
     /// Watch while it downloads (a torrent's video, rf-app hyperdownload.rs "İzle").
     private let watchButton = IconButton(icon: "circle-play", size: NSSize(width: 28, height: 28), iconSize: 14, tooltip: String(localized: "Watch"))
+    /// Opens the app that was just installed, once the card has succeeded.
+    private let openAppButton = PrimaryButton(String(localized: "Open App"))
 
     init(_ card: StatusCenter.Card) {
         self.card = card
@@ -312,9 +337,11 @@ final class StatusCardView: HoverView {
         }
         watchButton.tint = { $0.accent }
         watchButton.action = { [weak self] _ in self?.card.watch?() }
+        openAppButton.action = { [weak self] in self?.openApp() }
         addSubview(button)
         addSubview(pauseButton)
         addSubview(watchButton)
+        addSubview(openAppButton)
     }
 
     /// The buttons at the right edge while the work runs: × and, when it has them, pause and watch.
@@ -332,6 +359,19 @@ final class StatusCardView: HoverView {
         default:
             if let folder = card.folder { NSWorkspace.shared.open(folder) }
         }
+    }
+
+    private func openApp() {
+        guard let app = card.openApp else { return }
+        NSWorkspace.shared.open(app)
+    }
+
+    /// How much room the actions at the right edge take from the text.
+    private var actionsWidth: CGFloat {
+        if card.state == .done, card.openApp != nil {
+            return openAppButton.intrinsicContentSize.width + 8 + (card.folder != nil ? 30 : 0)
+        }
+        return 30 * runningButtons
     }
 
     override func layout() {
@@ -353,6 +393,11 @@ final class StatusCardView: HoverView {
             button.toolTip = String(localized: "Show in folder")
             button.isHidden = card.folder == nil
         }
+        let hasOpenApp = card.state == .done && card.openApp != nil
+        openAppButton.isHidden = !hasOpenApp
+        let os = openAppButton.intrinsicContentSize
+        let right = hasOpenApp && !button.isHidden ? button.frame.minX - 8 : bounds.width - 8
+        openAppButton.frame = NSRect(x: right - os.width, y: (bounds.height - os.height) / 2, width: os.width, height: os.height)
     }
 
     override func draw(_ dirtyRect: NSRect) {
@@ -363,7 +408,7 @@ final class StatusCardView: HoverView {
         path.fill()
         p.border.setStroke()
         path.stroke()
-        let textW = bounds.width - 12 - 14 - 30 * runningButtons
+        let textW = bounds.width - 12 - 14 - actionsWidth
         Draw.text(card.title, in: NSRect(x: 12, y: 8, width: textW, height: 20), font: Metrics.textSm, color: p.text)
         var first = "", second = ""
         var color = p.textSecondary
@@ -386,9 +431,13 @@ final class StatusCardView: HoverView {
                 first = String(localized: "Waiting for the other device…")
             }
         case .done:
-            first = card.total > 0 ? String(localized: "Done · \(formatSize(bytes: card.total))") : String(localized: "Done")
-            let avg = card.averageSpeed.map { formatSize(bytes: UInt64($0)) + "/s" } ?? ""
-            second = String(localized: "in \(StatusCenter.duration(card.elapsed))") + (avg.isEmpty ? "" : " · " + String(localized: "\(avg) on average"))
+            if let message = card.successMessage {
+                first = message
+            } else {
+                first = card.total > 0 ? String(localized: "Done · \(formatSize(bytes: card.total))") : String(localized: "Done")
+                let avg = card.averageSpeed.map { formatSize(bytes: UInt64($0)) + "/s" } ?? ""
+                second = String(localized: "in \(StatusCenter.duration(card.elapsed))") + (avg.isEmpty ? "" : " · " + String(localized: "\(avg) on average"))
+            }
         case .cancelled:
             first = String(localized: "Stopped")
             if card.total > 0 { second = String(localized: "\(formatSize(bytes: card.done)) of \(formatSize(bytes: card.total)) had arrived") }

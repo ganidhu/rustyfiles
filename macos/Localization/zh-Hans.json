@@ -1132,5 +1132,7 @@
 "Trash failed": "移到废纸篓失败",
 "The disk image changed before it could be installed.": "磁盘映像在安装前发生了更改。",
 "Drives' capacity bars": "驱动器容量条",
-"The thin bar under each drive's name that shows how full it is": "每个驱动器名称下方显示已用多少的细条"
+"The thin bar under each drive's name that shows how full it is": "每个驱动器名称下方显示已用多少的细条",
+"Open App": "打开应用",
+"Successfully installed %@": "已成功安装 %@"
 }

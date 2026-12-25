@@ -1132,5 +1132,7 @@
 "Trash failed": "Не вдалося перемістити до Кошика",
 "The disk image changed before it could be installed.": "Образ диска змінився, перш ніж його вдалося встановити.",
 "Drives' capacity bars": "Смуги заповненості дисків",
-"The thin bar under each drive's name that shows how full it is": "Тонка смуга під назвою кожного диска, що показує, наскільки він заповнений"
+"The thin bar under each drive's name that shows how full it is": "Тонка смуга під назвою кожного диска, що показує, наскільки він заповнений",
+"Open App": "Відкрити програму",
+"Successfully installed %@": "%@ успішно встановлено"
 }

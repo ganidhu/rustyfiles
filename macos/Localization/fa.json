@@ -1132,5 +1132,7 @@
 "Trash failed": "انتقال به سطل زباله ناموفق بود",
 "The disk image changed before it could be installed.": "تصویر دیسک پیش از آن‌که بتوان آن را نصب کرد تغییر کرد.",
 "Drives' capacity bars": "نوارهای ظرفیت درایوها",
-"The thin bar under each drive's name that shows how full it is": "نوار باریک زیر نام هر درایو که نشان می‌دهد چقدر پر است"
+"The thin bar under each drive's name that shows how full it is": "نوار باریک زیر نام هر درایو که نشان می‌دهد چقدر پر است",
+"Open App": "باز کردن برنامه",
+"Successfully installed %@": "%@ با موفقیت نصب شد"
 }

@@ -1132,5 +1132,7 @@
 "Trash failed": "Prulmandjie het misluk",
 "The disk image changed before it could be installed.": "Die skyfbeeld het verander voordat dit geïnstalleer kon word.",
 "Drives' capacity bars": "Skywe se kapasiteitstawe",
-"The thin bar under each drive's name that shows how full it is": "Die dun staaf onder elke skyf se naam wat wys hoe vol dit is"
+"The thin bar under each drive's name that shows how full it is": "Die dun staaf onder elke skyf se naam wat wys hoe vol dit is",
+"Open App": "Open program",
+"Successfully installed %@": "Suksesvol geïnstalleer: %@"
 }

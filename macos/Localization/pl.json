@@ -1132,5 +1132,7 @@
 "Trash failed": "Przeniesienie do Kosza nie powiodło się",
 "The disk image changed before it could be installed.": "Obraz dysku zmienił się, zanim można go było zainstalować.",
 "Drives' capacity bars": "Paski zapełnienia dysków",
-"The thin bar under each drive's name that shows how full it is": "Cienki pasek pod nazwą każdego dysku, pokazujący, jak bardzo jest zapełniony"
+"The thin bar under each drive's name that shows how full it is": "Cienki pasek pod nazwą każdego dysku, pokazujący, jak bardzo jest zapełniony",
+"Open App": "Otwórz aplikację",
+"Successfully installed %@": "Pomyślnie zainstalowano %@"
 }

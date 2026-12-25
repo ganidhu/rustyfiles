@@ -1132,5 +1132,7 @@
 "Trash failed": "Falha ao mover para o Lixo",
 "The disk image changed before it could be installed.": "A imagem de disco foi alterada antes que pudesse ser instalada.",
 "Drives' capacity bars": "Barras de capacidade das unidades",
-"The thin bar under each drive's name that shows how full it is": "A barra fina sob o nome de cada unidade que mostra quão cheia está"
+"The thin bar under each drive's name that shows how full it is": "A barra fina sob o nome de cada unidade que mostra quão cheia está",
+"Open App": "Abrir app",
+"Successfully installed %@": "%@ instalado com sucesso"
 }

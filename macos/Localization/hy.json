@@ -1132,5 +1132,7 @@
 "Trash failed": "Զամբյուղ տեղափոխելը ձախողվեց",
 "The disk image changed before it could be installed.": "Սկավառակի պատկերը փոխվել է մինչև այն տեղադրվելը։",
 "Drives' capacity bars": "Սկավառակների լցվածության գոտիներ",
-"The thin bar under each drive's name that shows how full it is": "Յուրաքանչյուր սկավառակի անվան տակ բարակ գոտին, որը ցույց է տալիս, թե որքան է այն լցված"
+"The thin bar under each drive's name that shows how full it is": "Յուրաքանչյուր սկավառակի անվան տակ բարակ գոտին, որը ցույց է տալիս, թե որքան է այն լցված",
+"Open App": "Բացել հավելվածը",
+"Successfully installed %@": "%@-ը հաջողությամբ տեղադրվեց"
 }

@@ -1132,5 +1132,7 @@
 "Trash failed": "Mutarea în Coșul de gunoi a eșuat",
 "The disk image changed before it could be installed.": "Imaginea de disc s-a modificat înainte de a putea fi instalată.",
 "Drives' capacity bars": "Barele de ocupare ale unităților",
-"The thin bar under each drive's name that shows how full it is": "Bara subțire de sub numele fiecărei unități, care arată cât de plină este"
+"The thin bar under each drive's name that shows how full it is": "Bara subțire de sub numele fiecărei unități, care arată cât de plină este",
+"Open App": "Deschide aplicația",
+"Successfully installed %@": "%@ a fost instalat cu succes"
 }
