@@ -256,7 +256,7 @@ final class SidebarView: FlippedView {
     }
 
     @objc private func settingsChanged(_ note: Notification) {
-        if ["addons", "sidebarSectionOrder", "sidebarHidden", "sidebarFolded", "sidebarTree", "tagList", "hiddenPlaces", "sidebarDriveBars", "sidebarDriveSpace", "compactSidebar", "sidebarTextPercent"].contains(AppSettings.changedKey(note)) { reload() }
+        if ["addons", "sidebarSectionOrder", "sidebarHidden", "sidebarFolded", "sidebarTree", "tagList", "hiddenPlaces", "sidebarDriveBars", "sidebarDriveSpace", "compactSidebar", "sidebarTextPercent", "sidebarSettings"].contains(AppSettings.changedKey(note)) { reload() }
     }
 
     @available(*, unavailable)
@@ -402,11 +402,14 @@ final class SidebarView: FlippedView {
 
     override func layout() {
         super.layout()
-        // bottom block: divider (mx_2) then Settings in a px_2 py_1 wrapper
-        let bottomH: CGFloat = 4 + 32 + 4
+        // bottom block: divider (mx_2) then Settings in a px_2 py_1 wrapper; gone when the Settings row is turned off
+        let showsSettings = AppSettings.sidebarSettings
+        let bottomH: CGFloat = showsSettings ? 4 + 32 + 4 : 0
+        bottom.isHidden = !showsSettings
+        divider.isHidden = !showsSettings
         bottom.frame = NSRect(x: 0, y: bounds.height - bottomH, width: bounds.width, height: bottomH)
-        divider.frame = NSRect(x: 8, y: bottom.frame.minY - 1, width: bounds.width - 16, height: 1)
-        scroll.frame = NSRect(x: 0, y: 0, width: bounds.width, height: divider.frame.minY)
+        divider.frame = showsSettings ? NSRect(x: 8, y: bottom.frame.minY - 1, width: bounds.width - 16, height: 1) : .zero
+        scroll.frame = NSRect(x: 0, y: 0, width: bounds.width, height: showsSettings ? divider.frame.minY : bounds.height)
         document.frame = NSRect(x: 0, y: 0, width: scroll.contentSize.width, height: max(list.contentHeight, scroll.contentSize.height))
         list.frame = document.bounds
         placeLens(animated: false)
