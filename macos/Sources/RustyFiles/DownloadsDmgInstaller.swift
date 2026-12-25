@@ -593,7 +593,10 @@ final class DownloadsDmgInstaller {
                     self.installing.remove(key)
                     switch result {
                     case .success(let done):
-                        card.succeed()
+                        card.succeed(
+                            message: String(localized: "Successfully installed \(done.app)"),
+                            openApp: DmgInstallOps.applications.appendingPathComponent(done.app),
+                            dismissAfter: 6)
                         let detail = done.warnings.isEmpty ? nil : done.warnings.joined(separator: " ")
                         DmgInstallLog.shared.add(.installed, dmg: candidate.url, app: done.app, detail: detail)
                         FileOps.notifyChanged([candidate.url.deletingLastPathComponent(), DmgInstallOps.applications])

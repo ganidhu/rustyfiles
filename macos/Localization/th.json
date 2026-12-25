@@ -1132,5 +1132,7 @@
 "Trash failed": "ย้ายไปถังขยะล้มเหลว",
 "The disk image changed before it could be installed.": "อิมเมจดิสก์เปลี่ยนแปลงก่อนที่จะสามารถติดตั้งได้",
 "Drives' capacity bars": "แถบความจุของไดรฟ์",
-"The thin bar under each drive's name that shows how full it is": "แถบบาง ๆ ใต้ชื่อไดรฟ์แต่ละตัวที่บอกว่าเต็มแค่ไหน"
+"The thin bar under each drive's name that shows how full it is": "แถบบาง ๆ ใต้ชื่อไดรฟ์แต่ละตัวที่บอกว่าเต็มแค่ไหน",
+"Open App": "เปิดแอป",
+"Successfully installed %@": "ติดตั้ง %@ สำเร็จแล้ว"
 }

@@ -1132,5 +1132,7 @@
 "Trash failed": "Trash failed",
 "The disk image changed before it could be installed.": "The disk image changed before it could be installed.",
 "Drives' capacity bars": "Drives' capacity bars",
-"The thin bar under each drive's name that shows how full it is": "The thin bar under each drive's name that shows how full it is"
+"The thin bar under each drive's name that shows how full it is": "The thin bar under each drive's name that shows how full it is",
+"Open App": "Open App",
+"Successfully installed %@": "Successfully installed %@"
 }
