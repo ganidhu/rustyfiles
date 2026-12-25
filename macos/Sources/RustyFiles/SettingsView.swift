@@ -293,13 +293,36 @@ extension SettingsContent {
     }
 
     static func tabRows() -> [SettingsRow] {
-        [
+        var rows: [SettingsRow] = [
             .section(String(localized: "Tabs and windows")),
             .card(
                 title: String(localized: "A new tab opens"), detail: nil, icon: "square-plus",
                 control: .choice(
-                    options: [("home", String(localized: "Home")), ("current", String(localized: "The current folder"))],
+                    options: [
+                        ("home", String(localized: "Home")), ("current", String(localized: "The current folder")),
+                        ("desktop", String(localized: "Desktop")), ("custom", String(localized: "Custom folder")),
+                    ],
                     get: { AppSettings.newTabOpens }, set: { AppSettings.newTabOpens = $0 })),
+        ]
+        if AppSettings.newTabOpens == "custom" {
+            rows.append(.card(
+                title: String(localized: "Folder for a new tab"),
+                detail: AppSettings.newTabFolder.isEmpty
+                    ? String(localized: "No folder chosen yet.")
+                    : (AppSettings.newTabFolder as NSString).abbreviatingWithTildeInPath,
+                icon: "folder",
+                control: .buttons([
+                    (AppSettings.newTabFolder.isEmpty ? String(localized: "Choose…") : String(localized: "Change…"), {
+                        let panel = NSOpenPanel()
+                        panel.canChooseDirectories = true
+                        panel.canChooseFiles = false
+                        panel.prompt = String(localized: "Choose")
+                        if !AppSettings.newTabFolder.isEmpty { panel.directoryURL = URL(fileURLWithPath: AppSettings.newTabFolder) }
+                        if panel.runModal() == .OK, let folder = panel.url { AppSettings.newTabFolder = folder.path }
+                    }),
+                ])))
+        }
+        return rows + [
             .card(
                 title: String(localized: "Dual pane orientation"), detail: nil, icon: "columns-2",
                 control: .choice(

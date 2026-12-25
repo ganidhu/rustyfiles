@@ -1132,5 +1132,8 @@
 "Trash failed": "Не ўдалося перамясціць у Сметніцу",
 "The disk image changed before it could be installed.": "Вобраз дыска змяніўся, перш чым яго ўдалося ўсталяваць.",
 "Drives' capacity bars": "Палоскі запоўненасці дыскаў",
-"The thin bar under each drive's name that shows how full it is": "Тонкая палоска пад назвай кожнага дыска, якая паказвае, наколькі ён запоўнены"
+"The thin bar under each drive's name that shows how full it is": "Тонкая палоска пад назвай кожнага дыска, якая паказвае, наколькі ён запоўнены",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

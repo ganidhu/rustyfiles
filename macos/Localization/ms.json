@@ -1132,5 +1132,8 @@
 "Trash failed": "Gagal memindahkan ke Tong Sampah",
 "The disk image changed before it could be installed.": "Imej cakera berubah sebelum ia dapat dipasang.",
 "Drives' capacity bars": "Bar kapasiti pemacu",
-"The thin bar under each drive's name that shows how full it is": "Bar nipis di bawah nama setiap pemacu yang menunjukkan sejauh mana ia penuh"
+"The thin bar under each drive's name that shows how full it is": "Bar nipis di bawah nama setiap pemacu yang menunjukkan sejauh mana ia penuh",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

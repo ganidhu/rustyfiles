@@ -1132,5 +1132,8 @@
 "Trash failed": "ნაგავში გადატანა ვერ მოხერხდა",
 "The disk image changed before it could be installed.": "დისკის გამოსახულება შეიცვალა, სანამ მისი დაყენება მოხერხდებოდა.",
 "Drives' capacity bars": "დისკების შევსების ზოლები",
-"The thin bar under each drive's name that shows how full it is": "თითოეული დისკის სახელის ქვეშ თხელი ზოლი, რომელიც აჩვენებს, რამდენად სავსეა"
+"The thin bar under each drive's name that shows how full it is": "თითოეული დისკის სახელის ქვეშ თხელი ზოლი, რომელიც აჩვენებს, რამდენად სავსეა",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

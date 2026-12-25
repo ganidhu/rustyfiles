@@ -730,9 +730,9 @@ final class BrowserWindowController: NSWindowController, NSWindowDelegate, NSMen
 
     @objc func newTab(_ sender: Any?) {
         saveTabState()
-        // General › A new tab opens: Home, or the folder of the tab it opens from
+        // General › A new tab opens: Home, the folder of the tab it opens from, the Desktop or a chosen folder
         let here = tab.isPage ? BrowserTab.homeURL : tab.url
-        let t = BrowserTab(url: AppSettings.newTabOpens == "current" ? here : BrowserTab.homeURL)
+        let t = BrowserTab(url: AppSettings.newTabURL(from: here))
         tabs.insert(t, at: active + 1)
         active += 1
         navBar.omnibar.end()

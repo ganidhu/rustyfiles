@@ -1132,5 +1132,8 @@
 "Trash failed": "A Kukába helyezés sikertelen",
 "The disk image changed before it could be installed.": "A lemezkép megváltozott, mielőtt telepíthető lett volna.",
 "Drives' capacity bars": "Meghajtók telítettségi sávjai",
-"The thin bar under each drive's name that shows how full it is": "A meghajtók neve alatti vékony sáv, amely mutatja, mennyire teli"
+"The thin bar under each drive's name that shows how full it is": "A meghajtók neve alatti vékony sáv, amely mutatja, mennyire teli",
+"Custom folder": "Custom folder",
+"Folder for a new tab": "Folder for a new tab",
+"No folder chosen yet.": "No folder chosen yet."
 }

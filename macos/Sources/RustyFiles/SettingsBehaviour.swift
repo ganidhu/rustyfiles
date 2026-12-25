@@ -61,9 +61,40 @@ extension AppSettings {
         set { store(newValue, "tabPath") }
     }
 
+    /// A new tab's place: "home", "current" (the folder of the tab it opens from), "desktop"
+    /// (the user's Desktop) or "custom" (newTabFolder); an unknown value opens Home.
     static var newTabOpens: String {
         get { d.string(forKey: "newTabOpens") ?? "home" }
         set { store(newValue, "newTabOpens") }
+    }
+
+    /// The folder "A new tab opens" = "custom" opens; empty until one is chosen.
+    static var newTabFolder: String {
+        get { d.string(forKey: "newTabFolder") ?? "" }
+        set { store(newValue, "newTabFolder") }
+    }
+
+    /// Where a new tab opened from a tab at current shows. The Desktop and the chosen folder
+    /// are resolved at open time; a missing one falls back to Home.
+    static func newTabURL(from current: URL) -> URL {
+        let fm = FileManager.default
+        switch newTabOpens {
+        case "current":
+            return current
+        case "desktop":
+            if let desktop = fm.urls(for: .desktopDirectory, in: .userDomainMask).first, fm.fileExists(atPath: desktop.path) {
+                return desktop
+            }
+        case "custom":
+            let path = newTabFolder
+            var isDir: ObjCBool = false
+            if !path.isEmpty, fm.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue {
+                return URL(fileURLWithPath: path)
+            }
+        default:
+            break
+        }
+        return BrowserTab.homeURL
     }
 
     /// Dual pane: each pane shows its own folder's path above it.
