@@ -111,6 +111,13 @@ extension AppSettings {
         set { store(newValue, "sidebarDriveSpace") }
     }
 
+    /// Settings › Appearance › Show Settings in the sidebar: the Settings row at the bottom of the
+    /// sidebar. Off: the row and its divider are not drawn; the menu bar's Settings item and ⌘, still open it.
+    static var sidebarSettings: Bool {
+        get { flag("sidebarSettings", true) }
+        set { store(newValue, "sidebarSettings") }
+    }
+
     static var compactWindow: Bool {
         get { flag("compactWindow", false) }
         set {
@@ -427,6 +434,9 @@ extension SettingsContent {
         rows.append(.card(
             title: String(localized: "Compact sidebar"), detail: String(localized: "The sidebar's rows get thinner; more places show without scrolling"), icon: nil,
             control: .toggle(get: { AppSettings.compactSidebar }, set: { AppSettings.compactSidebar = $0 })))
+        rows.append(.card(
+            title: String(localized: "Show Settings in the sidebar"), detail: String(localized: "The Settings row at the bottom of the sidebar. Off: Settings opens from the menu bar or with ⌘,."), icon: nil,
+            control: .toggle(get: { AppSettings.sidebarSettings }, set: { AppSettings.sidebarSettings = $0 })))
         rows.append(.card(
             title: String(localized: "Sidebar text size"), detail: String(localized: "Only the size of the sidebar's text; the rest of the window stays the same"), icon: nil,
             control: .choice(
