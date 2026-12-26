@@ -326,7 +326,7 @@ extension SettingsContent {
                 control: .toggle(get: { AppSettings.animations }, set: { AppSettings.animations = $0 })),
             .card(
                 title: String(localized: "App icon"), detail: String(localized: "rustyfiles' icon in the Dock, while it runs. It stays after updates."), icon: "image",
-                control: .buttons([(String(localized: "Choose…"), { AppIcon.pick() })] + (AppIcon.isCustom ? [(String(localized: "Default"), { AppIcon.reset() })] : []))),
+                control: .buttons([(String(localized: "Choose…"), { AppIcon.pick() }), (String(localized: "Use Finder's icon"), { AppIcon.useFinder() })] + (AppIcon.isCustom ? [(String(localized: "Default"), { AppIcon.reset() })] : []))),
             .card(
                 title: String(localized: "Show scroll bars"), detail: nil, icon: "move-vertical",
                 control: .toggle(get: { AppSettings.showScrollBars }, set: { AppSettings.showScrollBars = $0 })),
