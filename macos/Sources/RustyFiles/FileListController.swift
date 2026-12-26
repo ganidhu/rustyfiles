@@ -184,6 +184,7 @@ final class FileListController: NSObject, NSTableViewDataSource, NSTableViewDele
 
     override init() {
         super.init()
+        display.onAppIconLoaded = { [weak self] path in self?.appIconLoaded(path) }
         rebuildColumns()
         table.headerView = nil
         table.rowHeight = Metrics.rowHeight
@@ -922,6 +923,7 @@ final class FileListController: NSObject, NSTableViewDataSource, NSTableViewDele
         header.sortKey = sortKey
         header.ascending = ascending
         if !same { ThumbnailCache.shared.forget(under: url.path) }
+        warmAppIcons(folder, at: url)
         applyColumnWidths()
         reloadItems()
         // the table takes its new height now, not at the next layout: a list that got shorter
@@ -951,6 +953,33 @@ final class FileListController: NSObject, NSTableViewDataSource, NSTableViewDele
             scrollToTop()
         }
         selectionChanged()
+    }
+
+    /// Resolves the icons of the folder's apps off the main thread, so drawing its rows does not
+    /// wait on the system for each one; an app updated on disk gets its new icon too.
+    private func warmAppIcons(_ folder: Folder, at url: URL) {
+        var paths: [String] = []
+        for r in 0..<Int(folder.count()) {
+            guard let item = folder.item(row: UInt32(r)), item.isDir, ItemDisplay.isApp(named: item.name) else { continue }
+            paths.append(url.appendingPathComponent(item.name).path)
+        }
+        guard !paths.isEmpty else { return }
+        AppIconCache.shared.prefetch(paths) { [weak self] path in self?.appIconLoaded(path) }
+    }
+
+    /// An app's icon landed or changed: the row that drew the generic icon takes the app's own.
+    private func appIconLoaded(_ path: String) {
+        (millerLeft + [millerNext]).forEach { $0.needsDisplay = true }
+        guard let folder = displayedFolder, let row = folder.rowOf(name: (path as NSString).lastPathComponent),
+              let item = folder.item(row: row) else { return }
+        let image = display.icon(item, path: path)
+        let column = table.column(withIdentifier: NSUserInterfaceItemIdentifier(ListColumn.name.rawValue))
+        if column >= 0, let cell = table.view(atColumn: column, row: Int(row), makeIfNecessary: false) as? NameCellView {
+            cell.imageView?.image = image
+        }
+        for case let tile as TileItem in tiles.visibleItems() where tile.path == path {
+            tile.tile.picture.image = image
+        }
     }
 
     /// Under the message when the folder couldn't be read for want of permission.

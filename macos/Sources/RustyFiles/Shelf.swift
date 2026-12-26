@@ -161,6 +161,20 @@ final class ShelfPane: FlippedView {
 final class ShelfRows: HoverView, NSDraggingSource {
     static let rowH: CGFloat = 40
     weak var owner: ShelfPane?
+    /// Shelf items asking for their icon off the main thread: the row is drawn again when it lands.
+    private var asked: Set<String> = []
+
+    private func icon(for url: URL) -> NSImage {
+        if let image = AppIconCache.shared.icon(at: url.path) { return image }
+        if !asked.contains(url.path) {
+            asked.insert(url.path)
+            AppIconCache.shared.request(path: url.path) { [weak self] in
+                self?.asked.remove(url.path)
+                self?.needsDisplay = true
+            }
+        }
+        return AppIconCache.shared.placeholder
+    }
 
     private func index(at p: NSPoint) -> Int? {
         let i = Int((p.y - 4) / Self.rowH)
@@ -178,8 +192,7 @@ final class ShelfRows: HoverView, NSDraggingSource {
             let r = rowRect(i)
             guard r.intersects(dirtyRect) else { continue }
             if hot == i { Draw.roundedRect(r, radius: Metrics.radiusSmall, fill: p.hover) }
-            let icon = NSWorkspace.shared.icon(forFile: url.path)
-            icon.draw(in: NSRect(x: r.minX + 6, y: r.midY - 12, width: 24, height: 24))
+            icon(for: url).draw(in: NSRect(x: r.minX + 6, y: r.midY - 12, width: 24, height: 24))
             let tw = r.width - 40 - (hot == i ? 28 : 6)
             Draw.text(url.lastPathComponent, in: NSRect(x: r.minX + 38, y: r.minY + 3, width: tw, height: 18), font: Metrics.textSm, color: p.text, truncation: .byTruncatingMiddle)
             var dir = url.deletingLastPathComponent().path
@@ -202,7 +215,7 @@ final class ShelfRows: HoverView, NSDraggingSource {
         downAt = nil
         let url = ShelfStore.items[i]
         let item = NSDraggingItem(pasteboardWriter: url as NSURL)
-        let icon = NSWorkspace.shared.icon(forFile: url.path)
+        let icon = icon(for: url)
         item.setDraggingFrame(NSRect(x: pt.x - 16, y: pt.y - 16, width: 32, height: 32), contents: icon)
         beginDraggingSession(with: [item], event: event, source: self)
     }

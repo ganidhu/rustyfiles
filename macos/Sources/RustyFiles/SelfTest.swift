@@ -365,7 +365,7 @@ enum SelfTest {
                             ArchiveDrag.current = nil
                             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
                                 check(fm.fileExists(atPath: d.appendingPathComponent("inner/note.txt").path), "a folder dragged out of an archive arrives whole")
-                                unreadable(root) { links(root) { inside(root) { dualPaneMove(root) { closedWindowFreed(root) { besideName(root) { replacedPicture(root) { folderAlias(root) { ownFolderIcon(root) { listWheel(root) { finish(root) } } } } } } } } } }
+                                unreadable(root) { links(root) { inside(root) { dualPaneMove(root) { closedWindowFreed(root) { besideName(root) { replacedPicture(root) { folderAlias(root) { ownFolderIcon(root) { listWheel(root) { appIcons(root) { finish(root) } } } } } } } } } } }
                             }
                         }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
@@ -796,6 +796,66 @@ enum SelfTest {
                 if let value { d.set(value, forKey: key) } else { d.removeObject(forKey: key) }
             }
             wheelTest()
+        }
+    }
+
+    /// 22. an app bundle's icon is stamped for the bundle on disk and kept bounded; a new app
+    /// draws the generic icon while its own is resolved off the main thread, and the row is told
+    /// to draw again when it lands.
+    private static func appIcons(_ root: URL, then done: @escaping () -> Void) {
+        let fm = FileManager.default
+        let probe = root.appendingPathComponent("app-icons")
+        let app = probe.appendingPathComponent("Probe.app")
+        try? fm.createDirectory(at: app.appendingPathComponent("Contents"), withIntermediateDirectories: true)
+        func plist(_ short: String, _ build: String) {
+            let dict: [String: Any] = ["CFBundleShortVersionString": short, "CFBundleVersion": build]
+            let data = try? PropertyListSerialization.data(fromPropertyList: dict, format: .binary, options: 0)
+            try? data?.write(to: app.appendingPathComponent("Contents/Info.plist"))
+        }
+        plist("1.0", "1")
+        let first = AppIconStamp.ofBundle(at: app.path)
+        try? fm.setAttributes([.modificationDate: Date(timeIntervalSince1970: 1_700_000_000)], ofItemAtPath: app.path)
+        let stamped = AppIconStamp.ofBundle(at: app.path)
+        plist("2.0", "2")
+        let updated = AppIconStamp.ofBundle(at: app.path)
+        check(first?.version == "1.0/1" && stamped?.modifiedMs == 1_700_000_000_000 && updated?.version == "2.0/2"
+              && updated?.modifiedMs == stamped?.modifiedMs && updated != stamped,
+              "an app bundle's stamp has its modification time and version, and a version written in place changes it")
+
+        var store = AppIconStore<Int>(limit: 2)
+        let stamp = AppIconStamp(modifiedMs: 100, version: "1/1")
+        store.put(1, at: "/a.app", stamp: stamp)
+        store.put(2, at: "/b.app", stamp: stamp)
+        _ = store.icon(at: "/a.app")
+        store.put(3, at: "/c.app", stamp: stamp)
+        check(store.count == 2 && store.icon(at: "/b.app") == nil && store.icon(at: "/a.app") == 1 && store.icon(at: "/c.app") == 3,
+              "kept app icons are bounded and the least recently used goes first")
+        var stale = AppIconStore<Int>(limit: 2)
+        stale.put(7, at: "/x.app", stamp: AppIconStamp(modifiedMs: 100, version: "1/1"))
+        check(stale.icon(at: "/x.app", modifiedMs: 100) == 7 && stale.icon(at: "/x.app", modifiedMs: 200) == nil && stale.count == 0,
+              "an app whose modification time changed is not served its old icon")
+
+        if let folder = try? Folder.open(path: probe.path, column: .name, ascending: true, foldersFirst: true, showHidden: false),
+           let row = folder.rowOf(name: "Probe.app"), let item = folder.item(row: row) {
+            let display = ItemDisplay()
+            var loaded = false
+            display.onAppIconLoaded = { path in if path == app.path { loaded = true } }
+            let loading = display.icon(item, path: app.path)
+            check(loading === AppIconCache.shared.placeholder, "a new app draws with the generic icon while its own is resolved")
+            let deadline = Date().addingTimeInterval(5)
+            func wait(then finish: @escaping (Bool) -> Void) {
+                if loaded || Date() >= deadline { return finish(loaded) }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { MainActor.assumeIsolated { wait(then: finish) } }
+            }
+            wait { ok in
+                let kept = AppIconCache.shared.icon(at: app.path, modifiedMs: item.modifiedMs)
+                check(ok && kept != nil && display.icon(item, path: app.path) !== AppIconCache.shared.placeholder,
+                      "the app's icon lands in the cache off the main thread and the row is told to draw again")
+                done()
+            }
+        } else {
+            check(false, "the probe app folder opens")
+            done()
         }
     }
 }
