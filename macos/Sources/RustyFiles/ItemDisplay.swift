@@ -26,6 +26,9 @@ final class ItemDisplay {
     /// Whether a folder's items lie on a local disk: on a network share every folder's attributes
     /// would be a round trip, so there folders keep the plain icon.
     private var localParents: [String: Bool] = [:]
+    /// Apps whose pre-loaded icon was asked for: the row is drawn again when it lands.
+    var onAppIconLoaded: ((String) -> Void)?
+    private var askedAppIcons: Set<String> = []
 
     /// Extension from the name (the core leaves it empty for folders, but a package's matters).
     private func ext(_ item: FileItem) -> String {
@@ -67,8 +70,17 @@ final class ItemDisplay {
         item.isDir && Self.isPackageDirectory(named: item.name)
     }
 
+    nonisolated static func isApp(named name: String) -> Bool {
+        (name as NSString).pathExtension.lowercased() == "app"
+    }
+
     func icon(_ item: FileItem, path: String) -> NSImage {
         if isPackage(item) {
+            if ext(item) == "app" {
+                if let cached = AppIconCache.shared.icon(at: path, modifiedMs: item.modifiedMs) { return cached }
+                requestAppIcon(path: path, modifiedMs: item.modifiedMs)
+                return AppIconCache.shared.placeholder
+            }
             if let cached = packageIcons.object(forKey: path as NSString) { return cached }
             let image = NSWorkspace.shared.icon(forFile: path)
             packageIcons.setObject(image, forKey: path as NSString)
@@ -80,6 +92,18 @@ final class ItemDisplay {
         let image = NSWorkspace.shared.icon(for: type)
         iconByExt[item.ext] = image
         return image
+    }
+
+    /// Asks for the app's icon off the main thread, once; when it lands the window draws the row
+    /// again so the generic icon is replaced by the app's own.
+    private func requestAppIcon(path: String, modifiedMs: Int64) {
+        guard !askedAppIcons.contains(path) else { return }
+        askedAppIcons.insert(path)
+        AppIconCache.shared.request(path: path, modifiedMs: modifiedMs) { [weak self] in
+            guard let self else { return }
+            self.askedAppIcons.remove(path)
+            self.onAppIconLoaded?(path)
+        }
     }
 
     /// A folder's own icon, as Finder shows it (issue 2343), or nil for a plain folder. Windows'

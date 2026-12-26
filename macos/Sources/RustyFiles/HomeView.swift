@@ -384,7 +384,7 @@ final class RecentRow: HoverView {
     let url: URL
     let date: Date
     let action: () -> Void
-    private lazy var icon = NSWorkspace.shared.icon(forFile: url.path)
+    private var askedIcon = false
 
     init(url: URL, date: Date, action: @escaping () -> Void) {
         self.url = url
@@ -403,7 +403,15 @@ final class RecentRow: HoverView {
         let p = Palette.of(self)
         if hovered { Draw.roundedRect(bounds, radius: Metrics.radiusSmall, fill: p.hover) }
         var x: CGFloat = 8
-        icon.draw(in: NSRect(x: x, y: (bounds.height - 16) / 2, width: 16, height: 16), from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
+        let icon = AppIconCache.shared.icon(at: url.path)
+        if icon == nil && !askedIcon {
+            askedIcon = true
+            AppIconCache.shared.request(path: url.path) { [weak self] in
+                self?.askedIcon = false
+                self?.needsDisplay = true
+            }
+        }
+        (icon ?? AppIconCache.shared.placeholder).draw(in: NSRect(x: x, y: (bounds.height - 16) / 2, width: 16, height: 16), from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
         x += 16 + 12
         let name = FileManager.default.displayName(atPath: url.path)
         Draw.text(name, in: NSRect(x: x, y: 0, width: 260, height: bounds.height), font: Metrics.textSm, color: p.text)
